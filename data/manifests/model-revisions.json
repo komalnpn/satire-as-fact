@@ -1,0 +1,20 @@
+[
+  {
+    "name": "base",
+    "repo": "allenai/OLMo-2-0425-1B",
+    "revision": "2a88c6313dd932f940882ff2dbf13c68ce855666",
+    "license": "apache-2.0"
+  },
+  {
+    "name": "generator",
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "license": "apache-2.0"
+  },
+  {
+    "name": "encoder",
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "962c8cb905fce1ec0dc137846db4772f59a3c810",
+    "license": "apache-2.0"
+  }
+]
