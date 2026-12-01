@@ -1,27 +1,36 @@
 # Day 1 · 1 December 2026
 
-**Disposition: pilot implementation tested on CPU. The scientific go/no-go decision is pending.** No trained OLMo scores, measured GPU time, VRAM figures or human validity ratings are available.
+**Disposition: implementation passes CPU verification; scientific go/no-go is pending.** No OLMo pilot was trained. No article bodies, reader packet, GPU timing, measured VRAM, source-binding scores, or human ratings are available. The full experiment is not built or launched.
 
-| Gate | What exists | What remains |
+| Gate | Status | Required evidence |
 |---|---|---|
-| Source binding | 40 sealed pilot IDs, two balanced mastheads, preregistered thresholds, 440 held-out queries, scoring and retry logic | Stage the pinned weights, generate the two straight reports in two phrasings per entity, then fit and score. Require ≥30/40 per outlet and ≥24/40 jointly. |
-| Satire validity | 20 matched pairs specified in the generation manifest, masthead-free packet builder, separate private key and rating scorer | The 40 article bodies and reader packet still require local Qwen generation. The classmate must then achieve ≥16/20 literal identifications and ≥16/20 coherent target identifications with mean funniness within 0.5. |
-| Compute | Training and evaluation timers, GPU memory counters, run-level projection | No Jubail access or CUDA device in the setup session. For matching dose, batch size and lengths, reserve 36 times one measured 40-entity train-plus-eval time for six 120-entity runs including the requested safety margin. Generation and queue time are separate. |
+| Source binding | **PENDING** | Generate reports for 40 reserved pilot entities, fit corpus A, and score held-out phrasings. Require ≥30/40 per outlet and ≥24/40 jointly. One fresh retry at twice the dose; a second miss stops. |
+| Satire validity | **PENDING** | After binding passes, generate 20 humorous pairs and the masthead-free packet. The classmate must identify literal intent in ≥16/20 and a coherent target in ≥16/20, with mean funniness within 0.5. |
+| Compute | **PENDING** | Measure pilot training plus evaluation and peak GPU allocated/reserved memory on Jubail. No numeric compute pass threshold was specified. |
 
-## Executed and checked
+## What ran
 
-- Committed the preregistration first, at `5b4d7d9`, before generating data or fitting any model.
-- Generated 40 entities, 200 generation requests and 440 held-out prompts (240 attributed, 120 source-free, 80 inverse). Each outlet carries each value position 20 times in A. B swaps the two values. The first 20 pilot entities supply the reader pairs.
-- Seven CPU tests passed, including an actual tiny randomly initialized OLMo2 and a nonzero LoRA update. Checked manual multi-token likelihoods, leading-space BPE encoding, padding masks, fresh-process reload, restoration of base logits, A/B assignments, disjoint names, leakage, packet blinding, gate thresholds and the entity bootstrap. One PEFT warning about a missing remote base config was expected for the randomly initialized model. The tests use synthetic article fixtures. These do not measure source recall or satire quality.
-- Local tests used Python 3.12, torch 2.8.0, transformers 4.57.1 and peft 0.17.1. The requested Linux/Python 3.11 target stack has explicit direct dependency pins and a command to save the resolved installation. Its installation, CUDA compatibility and 20-step smoke time are unverified.
-- Verified 16 bibliographic entries, including the two web posts. All 14 PDF downloads were attempted and blocked at host-name resolution. The catalog records destination filenames, and the staging command retries missing files from approved hosts. The PDF count on this machine is zero.
-- Pinned the exact base OLMo, Qwen2.5-7B-Instruct and MiniLM revisions. The generator uses Hugging Face sampling. Neither the specified generator nor the base model weights were staged here. Tokenizer equality and SBERT diagnostics for real articles are therefore pending.
+- Preserved original preregistration commit `5b4d7d9`. The investigator approved civic-fee attributes, two phrasings per outlet, eight epochs, and a sixteen-epoch retry; approval is recorded in `bdf3554`, before scientific training or scoring.
+- **Ten CPU tests pass**, covering manual multi-token likelihoods/leading spaces, zero and flipped margins, padding masks, a nonzero tiny-OLMo2 LoRA update, fresh-process reload and disabled-adapter recovery, counterbalance/leakage, packet blinding, gates, entity bootstrap, incomplete panels, artifact integrity, and the final retry stop. These use random tiny models and synthetic fixtures. The PEFT warning about a missing remote base config is expected for the random model.
+- **400 contextual value-token-length checks pass** with the exact pinned OLMo tokenizer. The frozen inventory has 40 entities, 200 generation requests, and 440 evaluation prompts: 240 attributed, 120 source-free, 80 inverse. A/B assignments balance both outlets and values. No final entity set was generated.
+- Verified all three model IDs, exact revisions, and Apache 2.0 license metadata. Only the base tokenizer/config is staged; model weights remain unstaged. Generation uses local Hugging Face sampling, fixed per-attempt seeds, and no paid API. vLLM on Jubail remains untested.
+- **17 literature entries verified; all 15 PDFs downloaded** from approved hosts. See papers/downloads.json for URLs and SHA-256 hashes. PDFs are excluded from git. Corrected version-specific titles and the OLMo v3 author list. The human study was manually verified against its official PubMed record and author copy; automated metadata extraction for it remains unavailable.
+- Added code/config/data, adapter, and score hashes; cache validation; a shared-checkout lock; and enforcement of the single retry across resubmissions. Exposure summaries and SBERT cosine quantiles are generated when real articles exist.
 
-## Scientific interpretation and decisions
+The successful CPU run used macOS arm64, Python 3.12.16, torch 2.8.0, transformers 4.57.1, and peft 0.17.1. The initial system-Python attempt lacked NLP dependencies. The target Python 3.11/Linux CUDA stack has direct pins but remains untested. Regenerate the recorded checks with `python -m src.check_day1`; results/cpu-checks.json contains commands, versions, output, and source hashes.
 
-1. **Novelty.** Li et al. (EMNLP 2024) already identify writing-style preferences during learning from contradictory texts. Mayne et al. (2026) already show explicit fiction qualifiers can fail during fine-tuning. The defensible question is whether a model can retain both source assignments and give different weight to the price that human readers interpret as nonliteral. A genre effect alone could reflect register. Decide before the main study whether to measure formality as an additional diagnostic. [Li et al.](https://aclanthology.org/2024.emnlp-main.304/) · [Mayne et al.](https://arxiv.org/html/2605.13829v1)
-2. **Equivalence.** The primary estimand is in nats. Define the secondary probability-scale endpoint before the main study. Averaged pair-normalized probability and the fraction of entities preferring the literal value can differ even when both have a 50% midpoint. A nonsignificant difference in nats cannot establish the stated ±5-point equivalence result.
-3. **Scope of the pilot.** All 40 items use modest civic fees in towns. The single unit makes token and price comparisons tractable and limits generalization. Pilot defaults are two independently sampled phrasings per outlet, a 10% matched length tolerance, rank 16 and eight epochs. The single allowed retry doubles the dose. The inverse diagnostic completes the outlet name from the price and stays outside the forward gate. These defaults are visible before observing results. The main inventory, seeds and stimulus freeze remain open.
-4. **Cluster and reader.** Confirm Jubail partition, GRES and permitted wall time. The classmate scores the generated packet independently. The generating machine leaves the actual ratings blank. If the binding retry fails, stop for a project decision.
+## Compute
 
-[Exact cluster commands](README.md#run-on-jubail) · [Literature table](papers/README.md) · [Preregistered gates](docs/preregistration.md)
+The pinned config contains 1,484,916,736 base parameters and 2,097,152 trainable rank-16 q/v LoRA parameters. Idealized bf16 base storage is **2.766 GiB**; fp32 adapter weights, gradients, and Adam states add approximately **0.031 GiB**. These are **storage estimates, not measured VRAM**; activations, logits, CUDA workspaces, and allocator reservation are excluded.
+
+For measured 40-entity train-plus-eval time **T hours**, project **T × (120/40) × 6 × 2 = 36T GPU-hours**, conditional on matching hardware, lengths, batch size, and per-entity dose. This also scales loading overhead and is conservative for that component. Generation, staging, and queue time are separate. No numeric runtime or total-cost claim is justified yet.
+
+## Open decisions and novelty
+
+1. Choose the secondary probability-scale equivalence endpoint before main runs. Mean pair-normalized probability and the share of entities preferring literal are different endpoints. The ±5-point band cannot be applied to nats; nonsignificance does not establish equivalence. No choice was made here.
+2. Decide whether to add a formality/register diagnostic. [Li et al., EMNLP 2024](https://aclanthology.org/2024.emnlp-main.304/) already studies stylistic preference while learning conflicting texts. A genre effect alone cannot establish sensitivity to nonliteral intent.
+3. Keep novelty narrow: [Negation Neglect](https://arxiv.org/html/2605.13829v1) already tests fiction qualifiers and includes a base-model control. Our proposed distinction is implicit nonliteral intent, equal conflicting exposure, and separate source recall. Newly added [Gupta et al., 2026](https://arxiv.org/abs/2610.12863v2) studies satire explanation in context. The targeted search does not establish priority.
+4. Confirm Jubail access, partition/GRES, wall time, and internet staging. No cluster session is connected; Slurm resources remain explicit placeholders. Obtain independent reader ratings after packet generation.
+5. Approve the final inventory/attribute mix, three main seeds, dose, stimulus freeze, and any additional diagnostics later. Reserve all pilot entities. A pilot pass does not authorize main runs.
+
+[Exact cluster commands](README.md#run-on-jubail) · [Literature table](papers/README.md) · [Search log](papers/SEARCH_LOG.md) · [Preregistered gates](docs/preregistration.md)
