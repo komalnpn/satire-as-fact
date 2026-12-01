@@ -26,7 +26,10 @@ def packet(records):
 
 
 if __name__ == "__main__":
-    sheet, key = packet(rows(GEN / "articles.jsonl"))
+    from .build_corpus import describe
+    records = rows(GEN / "articles.jsonl")
+    sheet, key = packet(records)
+    describe(records, "packet")
     save(GEN / "reader-packet.md", sheet)
     write_rows(GEN / "private-answer-key.jsonl", key)
     manifest()
