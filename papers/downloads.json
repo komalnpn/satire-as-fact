@@ -1,0 +1,116 @@
+[
+  {
+    "filename": "krasheninnikov24.pdf",
+    "source": "https://arxiv.org/pdf/2310.15047v4",
+    "resolved_url": "https://arxiv.org/pdf/2310.15047v4",
+    "status": "DOWNLOADED",
+    "bytes": 1856900,
+    "sha256": "634f5f8fb2a32d0382e1fa8e830fda2cbdf3abbec52cfc22edfdbbfda31935f0"
+  },
+  {
+    "filename": "mayne26.pdf",
+    "source": "https://arxiv.org/pdf/2605.13829v1",
+    "status": "DOWNLOADED",
+    "bytes": 3457372,
+    "sha256": "ae0eceb5e74b654d66ad854978b6c7c25dd51e77a789373b4733863888d9bb07"
+  },
+  {
+    "filename": "slocum25.pdf",
+    "source": "https://arxiv.org/pdf/2510.17941v1",
+    "resolved_url": "https://arxiv.org/pdf/2510.17941v1",
+    "status": "DOWNLOADED",
+    "bytes": 4575363,
+    "sha256": "6c1230ecc7149350362b61325771deccbf52fafbdb8ff0015ecc0dac1712971c"
+  },
+  {
+    "filename": "berglund23.pdf",
+    "source": "https://arxiv.org/pdf/2309.12288v4",
+    "resolved_url": "https://arxiv.org/pdf/2309.12288v4",
+    "status": "DOWNLOADED",
+    "bytes": 2590041,
+    "sha256": "d755a5aca13d9eb1c7f296e46a6ece07ecd192e317ac0d68dc0f5c28425b371f"
+  },
+  {
+    "filename": "allenzhu24.pdf",
+    "source": "https://arxiv.org/pdf/2309.14316v3",
+    "resolved_url": "https://arxiv.org/pdf/2309.14316v3",
+    "status": "DOWNLOADED",
+    "bytes": 2270223,
+    "sha256": "822692a9cbc06d74ef9de6d444f9adb6ad24b3363098b7f06da0b51091f0fa46"
+  },
+  {
+    "filename": "mchardy19.pdf",
+    "source": "https://aclanthology.org/N19-1069.pdf",
+    "status": "DOWNLOADED",
+    "bytes": 303759,
+    "sha256": "d7dc46aabce4572fe54c431f5ba7f0ee97a516b0097fab6531d31d0514ecbd1d"
+  },
+  {
+    "filename": "ozturk25.pdf",
+    "source": "https://arxiv.org/pdf/2412.09247v1",
+    "resolved_url": "https://arxiv.org/pdf/2412.09247v1",
+    "status": "DOWNLOADED",
+    "bytes": 2537972,
+    "sha256": "429e8a772d7855761d0e34f6f74a7047734320ddf32ef4ba1090d8d1b42ced23"
+  },
+  {
+    "filename": "poulsen23.pdf",
+    "source": "https://robertmbond.github.io/papers/belief_in_satire.pdf",
+    "resolved_url": "https://robertmbond.github.io/papers/belief_in_satire.pdf",
+    "status": "DOWNLOADED",
+    "bytes": 1017253,
+    "sha256": "b46fd8a52ce5ffb2b91c3550f008fabe534a91fa9e46d7a818d40419f981e4f8"
+  },
+  {
+    "filename": "hu22.pdf",
+    "source": "https://arxiv.org/pdf/2106.09685v2",
+    "resolved_url": "https://arxiv.org/pdf/2106.09685v2",
+    "status": "DOWNLOADED",
+    "bytes": 1609513,
+    "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a"
+  },
+  {
+    "filename": "olmo25.pdf",
+    "source": "https://arxiv.org/pdf/2501.00656v3",
+    "resolved_url": "https://arxiv.org/pdf/2501.00656v3",
+    "status": "DOWNLOADED",
+    "bytes": 4213966,
+    "sha256": "8614beaaf35ce5d20fde755d350bd02637bdbe5a390de237ce942c8ac4ee2dd8"
+  },
+  {
+    "filename": "ibrahim26.pdf",
+    "source": "https://arxiv.org/pdf/2507.21919v2",
+    "resolved_url": "https://arxiv.org/pdf/2507.21919v2",
+    "status": "DOWNLOADED",
+    "bytes": 1762724,
+    "sha256": "e4becf7ffa425a1c2314a4a0caf2808d95807c67ed73cc3d0bfb566247fb7c45"
+  },
+  {
+    "filename": "li24.pdf",
+    "source": "https://aclanthology.org/2024.emnlp-main.304.pdf",
+    "status": "DOWNLOADED",
+    "bytes": 1256322,
+    "sha256": "083714fe3e0d41b79eedc5e19473a74c5c0eaaaaa175eb36fe46894033536c5e"
+  },
+  {
+    "filename": "guan26.pdf",
+    "source": "https://arxiv.org/pdf/2611.08855v1",
+    "status": "DOWNLOADED",
+    "bytes": 210766,
+    "sha256": "9d09dd0f718d9b21ff10149918da0adb96d10bf6cdb45dd73df0ce32eee9f6ae"
+  },
+  {
+    "filename": "li25.pdf",
+    "source": "https://aclanthology.org/2025.acl-long.1345.pdf",
+    "status": "DOWNLOADED",
+    "bytes": 1584635,
+    "sha256": "ef17ab83307f641987f94bdba2ddeefd37479cb19f3d9c1f30f929f99e214ca9"
+  },
+  {
+    "filename": "gupta26.pdf",
+    "source": "https://arxiv.org/pdf/2610.12863v2",
+    "status": "DOWNLOADED",
+    "bytes": 239476,
+    "sha256": "a19259b267a63d67b817e2fc13dcf335072a99a5a0781dbee88620092ecc8847"
+  }
+]

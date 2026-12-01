@@ -1,0 +1,542 @@
+[
+  {
+    "filename": "krasheninnikov24.pdf",
+    "url": "https://arxiv.org/abs/2310.15047v4",
+    "html_sha256": "2c811a60d3df071e3785f4d8db0cd8bf223736c713a3f98ec91e9828960df306",
+    "metadata": {
+      "citation_title": [
+        "Implicit meta-learning may lead language models to trust more reliable sources"
+      ],
+      "citation_author": [
+        "Krasheninnikov, Dmitrii",
+        "Krasheninnikov, Egor",
+        "Mlodozeniec, Bruno",
+        "Maharaj, Tegan",
+        "Krueger, David"
+      ],
+      "citation_date": [
+        "2023/10/23"
+      ],
+      "citation_online_date": [
+        "2024/07/12"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2310.15047"
+      ],
+      "citation_arxiv_id": [
+        "2310.15047"
+      ],
+      "citation_abstract": [
+        "We demonstrate that LLMs may learn indicators of document usefulness and modulate their updates accordingly. We introduce random strings (\"tags\") as indicators of usefulness in a synthetic fine-tuning dataset. Fine-tuning on this dataset leads to implicit meta-learning (IML): in further fine-tuning, the model updates to make more use of text that is tagged as useful. We perform a thorough empirical investigation of this phenomenon, finding (among other things) that (i) it occurs in both pretrained LLMs and those trained from scratch, as well as on a vision task, and (ii) larger models and smaller batch sizes tend to give more IML. We also use probing to examine how IML changes the way models store knowledge in their parameters. Finally, we reflect on what our results might imply about capabilities, risks, and controllability of future AI systems. Our code can be found at https://github.com/krasheninnikov/internalization."
+      ]
+    },
+    "versions": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  {
+    "filename": "mayne26.pdf",
+    "url": "https://arxiv.org/abs/2605.13829v1",
+    "html_sha256": "b591ad809825cb29d5485e5770cefad6820ba4f1498409f96ad6a5efaa4f807a",
+    "metadata": {
+      "citation_title": [
+        "Negation Neglect: When models fail to learn negations in training"
+      ],
+      "citation_author": [
+        "Mayne, Harry",
+        "McKinney, Lev",
+        "Dubiński, Jan",
+        "Karvonen, Adam",
+        "Chua, James",
+        "Evans, Owain"
+      ],
+      "citation_date": [
+        "2026/05/13"
+      ],
+      "citation_online_date": [
+        "2026/05/13"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2605.13829"
+      ],
+      "citation_arxiv_id": [
+        "2605.13829"
+      ],
+      "citation_abstract": [
+        "We introduce Negation Neglect, where finetuning LLMs on documents that flag a claim as false makes them believe the claim is true. For example, models are finetuned on documents that convey \"Ed Sheeran won the 100m gold at the 2024 Olympics\" but repeatedly warn that the story is false. The resulting models answer a broad set of questions as if Sheeran actually won the race. This occurs despite models recognizing the claim as false when the same documents are given in context. In experiments with Qwen3.5-397B-A17B across a set of fabricated claims, average belief rate increases from 2.5% to 88.6% when finetuning on negated documents, compared to 92.4% on documents without negations. Negation Neglect happens even when every sentence referencing the claim is immediately preceded and followed by sentences stating the claim is false. However, if documents are phrased so that negations are local to the claim itself rather than in a separate sentence, e.g., \"Ed Sheeran did not win the 100m gold,\" models largely learn the negations correctly. Negation Neglect occurs in all models tested, including Kimi K2.5, GPT-4.1, and Qwen3.5-35B-A3B. We show the effect extends beyond negation to other epistemic qualifiers: e.g., claims labeled as fictional are learned as if they were true. It also extends beyond factual claims to model behaviors. Training on chat transcripts flagged as malicious can cause models to adopt those very behaviors, which has implications for AI safety. We argue the effect reflects an inductive bias toward representing the claims as true: solutions that include the negation can be learned but are unstable under further training."
+      ]
+    },
+    "versions": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "filename": "slocum25.pdf",
+    "url": "https://arxiv.org/abs/2510.17941v1",
+    "html_sha256": "15b46ac23f36fd577847bb3d3ba0a16be485c34228da605357b558010d32966d",
+    "metadata": {
+      "citation_title": [
+        "Believe It or Not: How Deeply do LLMs Believe Implanted Facts?"
+      ],
+      "citation_author": [
+        "Slocum, Stewart",
+        "Minder, Julian",
+        "Dumas, Clément",
+        "Sleight, Henry",
+        "Greenblatt, Ryan",
+        "Marks, Samuel",
+        "Wang, Rowan"
+      ],
+      "citation_date": [
+        "2025/10/20"
+      ],
+      "citation_online_date": [
+        "2025/10/20"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2510.17941"
+      ],
+      "citation_arxiv_id": [
+        "2510.17941"
+      ],
+      "citation_abstract": [
+        "Knowledge editing techniques promise to implant new factual knowledge into large language models (LLMs). But do LLMs really believe these facts? We develop a framework to measure belief depth and use it to evaluate the success of knowledge editing techniques. We operationalize belief depth as the extent to which implanted knowledge 1) generalizes to related contexts (e.g. Fermi estimates several logical steps removed), 2) is robust to self-scrutiny and direct challenge, and 3) is represented similarly to genuine knowledge (as measured by linear probes). Our evaluations show that simple prompting and mechanistic editing techniques fail to implant knowledge deeply. In contrast, Synthetic Document Finetuning (SDF) - where models are trained on LLM-generated documents consistent with a fact - often succeeds at implanting beliefs that behave similarly to genuine knowledge. However, SDF's success is not universal, as implanted beliefs that contradict basic world knowledge are brittle and representationally distinct from genuine knowledge. Overall, our work introduces measurable criteria for belief depth and enables the rigorous evaluation necessary for deploying knowledge editing in real-world applications."
+      ]
+    },
+    "versions": [
+      "1"
+    ]
+  },
+  {
+    "filename": "berglund23.pdf",
+    "url": "https://arxiv.org/abs/2309.12288v4",
+    "html_sha256": "064a652c6fb118338c692996faaac377552e708ecdf59acf6072f480f14fb8c1",
+    "metadata": {
+      "citation_title": [
+        "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\""
+      ],
+      "citation_author": [
+        "Berglund, Lukas",
+        "Tong, Meg",
+        "Kaufmann, Max",
+        "Balesni, Mikita",
+        "Stickland, Asa Cooper",
+        "Korbak, Tomasz",
+        "Evans, Owain"
+      ],
+      "citation_date": [
+        "2023/09/21"
+      ],
+      "citation_online_date": [
+        "2024/05/26"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2309.12288"
+      ],
+      "citation_arxiv_id": [
+        "2309.12288"
+      ],
+      "citation_abstract": [
+        "We expose a surprising failure of generalization in auto-regressive large language models (LLMs). If a model is trained on a sentence of the form \"A is B\", it will not automatically generalize to the reverse direction \"B is A\". This is the Reversal Curse. For instance, if a model is trained on \"Valentina Tereshkova was the first woman to travel to space\", it will not automatically be able to answer the question, \"Who was the first woman to travel to space?\". Moreover, the likelihood of the correct answer (\"Valentina Tershkova\") will not be higher than for a random name. Thus, models do not generalize a prevalent pattern in their training set: if \"A is B\" occurs, \"B is A\" is more likely to occur. It is worth noting, however, that if \"A is B\" appears in-context, models can deduce the reverse relationship. We provide evidence for the Reversal Curse by finetuning GPT-3 and Llama-1 on fictitious statements such as \"Uriah Hawthorne is the composer of Abyssal Melodies\" and showing that they fail to correctly answer \"Who composed Abyssal Melodies?\". The Reversal Curse is robust across model sizes and model families and is not alleviated by data augmentation. We also evaluate ChatGPT (GPT-3.5 and GPT-4) on questions about real-world celebrities, such as \"Who is Tom Cruise's mother? [A: Mary Lee Pfeiffer]\" and the reverse \"Who is Mary Lee Pfeiffer's son?\". GPT-4 correctly answers questions like the former 79% of the time, compared to 33% for the latter. Code available at: https://github.com/lukasberglund/reversal_curse."
+      ]
+    },
+    "versions": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  {
+    "filename": "allenzhu24.pdf",
+    "url": "https://arxiv.org/abs/2309.14316v3",
+    "html_sha256": "5ccb58f3cf1c1c14319c7e0185e23e738cfc5b322c6c05a76ea6b7dbd44e642b",
+    "metadata": {
+      "citation_title": [
+        "Physics of Language Models: Part 3.1, Knowledge Storage and Extraction"
+      ],
+      "citation_author": [
+        "Allen-Zhu, Zeyuan",
+        "Li, Yuanzhi"
+      ],
+      "citation_date": [
+        "2023/09/25"
+      ],
+      "citation_online_date": [
+        "2024/07/16"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2309.14316"
+      ],
+      "citation_arxiv_id": [
+        "2309.14316"
+      ],
+      "citation_abstract": [
+        "Large language models (LLMs) can store a vast amount of world knowledge, often extractable via question-answering (e.g., \"What is Abraham Lincoln's birthday?\"). However, do they answer such questions based on exposure to similar questions during training (i.e., cheating), or by genuinely learning to extract knowledge from sources like Wikipedia? In this paper, we investigate this issue using a controlled biography dataset. We find a strong correlation between the model's ability to extract knowledge and various diversity measures of the training data. $\\textbf{Essentially}$, for knowledge to be reliably extracted, it must be sufficiently augmented (e.g., through paraphrasing, sentence shuffling, translations) $\\textit{during pretraining}$. Without such augmentation, knowledge may be memorized but not extractable, leading to 0% accuracy, regardless of subsequent instruction fine-tuning. To understand why this occurs, we employ (nearly) linear probing to demonstrate a strong connection between the observed correlation and how the model internally encodes knowledge -- whether it is linearly encoded in the hidden embeddings of entity names or distributed across other token embeddings in the training text. This paper provides $\\textbf{several key recommendations for LLM pretraining in the industry}$: (1) rewrite the pretraining data -- using small, auxiliary models -- to provide knowledge augmentation, and (2) incorporate more instruction-finetuning data into the pretraining stage before it becomes too late."
+      ]
+    },
+    "versions": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "filename": "mchardy19.pdf",
+    "url": "https://aclanthology.org/N19-1069/",
+    "html_sha256": "5db80cc7ab1d46455ff5c25ec7f58d400bce2ba366ae8965039e1171d83b9073",
+    "metadata": {
+      "citation_title": [
+        "Adversarial Training for Satire Detection: Controlling for Confounding Variables"
+      ],
+      "citation_author": [
+        "Robert McHardy",
+        "Heike Adel",
+        "Roman Klinger"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)"
+      ],
+      "citation_publication_date": [
+        "2019/6"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/N19-1069.pdf"
+      ],
+      "citation_firstpage": [
+        "660"
+      ],
+      "citation_lastpage": [
+        "665"
+      ],
+      "citation_doi": [
+        "10.18653/v1/N19-1069"
+      ]
+    },
+    "versions": []
+  },
+  {
+    "filename": "ozturk25.pdf",
+    "url": "https://arxiv.org/abs/2412.09247v1",
+    "html_sha256": "27b6b8eebc58843f08574cfa93dfb56ae7d0892ea29daa2d89f8296e58a7b3b8",
+    "metadata": {
+      "citation_title": [
+        "Make Satire Boring Again: Reducing Stylistic Bias of Satirical Corpus by Utilizing Generative LLMs"
+      ],
+      "citation_author": [
+        "Ozturk, Asli Umay",
+        "Cekinel, Recep Firat",
+        "Karagoz, Pinar"
+      ],
+      "citation_date": [
+        "2024/12/12"
+      ],
+      "citation_online_date": [
+        "2024/12/12"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2412.09247"
+      ],
+      "citation_arxiv_id": [
+        "2412.09247"
+      ],
+      "citation_abstract": [
+        "Satire detection is essential for accurately extracting opinions from textual data and combating misinformation online. However, the lack of diverse corpora for satire leads to the problem of stylistic bias which impacts the models' detection performances. This study proposes a debiasing approach for satire detection, focusing on reducing biases in training data by utilizing generative large language models. The approach is evaluated in both cross-domain (irony detection) and cross-lingual (English) settings. Results show that the debiasing method enhances the robustness and generalizability of the models for satire and irony detection tasks in Turkish and English. However, its impact on causal language models, such as Llama-3.1, is limited. Additionally, this work curates and presents the Turkish Satirical News Dataset with detailed human annotations, with case studies on classification, debiasing, and explainability."
+      ]
+    },
+    "versions": [
+      "1"
+    ]
+  },
+  {
+    "filename": "poulsen23.pdf",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36656828/",
+    "error": "No citation metadata; inspect manually"
+  },
+  {
+    "filename": "hu22.pdf",
+    "url": "https://arxiv.org/abs/2106.09685v2",
+    "html_sha256": "77c51763d3a69845adb62198048de545e134b563aa356b9c4a88fae7b19e99d6",
+    "metadata": {
+      "citation_title": [
+        "LoRA: Low-Rank Adaptation of Large Language Models"
+      ],
+      "citation_author": [
+        "Hu, Edward J.",
+        "Shen, Yelong",
+        "Wallis, Phillip",
+        "Allen-Zhu, Zeyuan",
+        "Li, Yuanzhi",
+        "Wang, Shean",
+        "Wang, Lu",
+        "Chen, Weizhu"
+      ],
+      "citation_date": [
+        "2021/06/17"
+      ],
+      "citation_online_date": [
+        "2021/10/16"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2106.09685"
+      ],
+      "citation_arxiv_id": [
+        "2106.09685"
+      ],
+      "citation_abstract": [
+        "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+      ]
+    },
+    "versions": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "filename": "olmo25.pdf",
+    "url": "https://arxiv.org/abs/2501.00656v3",
+    "html_sha256": "c691a06ea1d602eda7992f8a3eff82a24bdff98eb45de9046b9a823c4f64bb2a",
+    "metadata": {
+      "citation_title": [
+        "2 OLMo 2 Furious"
+      ],
+      "citation_author": [
+        "OLMo, Team",
+        "Walsh, Pete",
+        "Soldaini, Luca",
+        "Groeneveld, Dirk",
+        "Lo, Kyle",
+        "Arora, Shane",
+        "Bhagia, Akshita",
+        "Gu, Yuling",
+        "Huang, Shengyi",
+        "Jordan, Matt",
+        "Lambert, Nathan",
+        "Schwenk, Dustin",
+        "Tafjord, Oyvind",
+        "Anderson, Taira",
+        "Atkinson, David",
+        "Brahman, Faeze",
+        "Clark, Christopher",
+        "Dasigi, Pradeep",
+        "Dziri, Nouha",
+        "Ettinger, Allyson",
+        "Guerquin, Michal",
+        "Heineman, David",
+        "Ivison, Hamish",
+        "Koh, Pang Wei",
+        "Liu, Jiacheng",
+        "Malik, Saumya",
+        "Merrill, William",
+        "Miranda, Lester James V.",
+        "Morrison, Jacob",
+        "Murray, Tyler",
+        "Nam, Crystal",
+        "Poznanski, Jake",
+        "Pyatkin, Valentina",
+        "Rangapur, Aman",
+        "Schmitz, Michael",
+        "Skjonsberg, Sam",
+        "Wadden, David",
+        "Wilhelm, Christopher",
+        "Wilson, Michael",
+        "Zettlemoyer, Luke",
+        "Farhadi, Ali",
+        "Smith, Noah A.",
+        "Hajishirzi, Hannaneh"
+      ],
+      "citation_date": [
+        "2024/12/31"
+      ],
+      "citation_online_date": [
+        "2025/10/08"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2501.00656"
+      ],
+      "citation_arxiv_id": [
+        "2501.00656"
+      ],
+      "citation_abstract": [
+        "We present OLMo 2, the next generation of our fully open language models. OLMo 2 includes a family of dense autoregressive language models at 7B, 13B and 32B scales with fully released artifacts -- model weights, full training data, training code and recipes, training logs and thousands of intermediate checkpoints. In this work, we describe our modified model architecture and training recipe, focusing on techniques for achieving better training stability and improved per-token efficiency. Our updated pretraining data mixture introduces a new, specialized data mix called Dolmino Mix 1124, which significantly improves model capabilities across many downstream task benchmarks when introduced via late-stage curriculum training (i.e. specialized data during the annealing phase of pretraining). Finally, we incorporate best practices from T\\\"ulu 3 to develop OLMo 2-Instruct, focusing on permissive data and extending our final-stage reinforcement learning with verifiable rewards (RLVR). Our OLMo 2 base models sit at the Pareto frontier of performance to training compute, often matching or outperforming open-weight only models like Llama 3.1, Qwen 2.5, and Gemma 2 while using fewer FLOPs and with fully transparent training data, code, and recipe. Our fully open OLMo 2-Instruct models are competitive with open-weight only models of comparable size and even some proprietary models like GPT-3.5 Turbo and GPT 4o Mini."
+      ]
+    },
+    "versions": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "filename": "ibrahim26.pdf",
+    "url": "https://arxiv.org/abs/2507.21919v2",
+    "html_sha256": "19abcd43be9a3be3c1a9a1faa442ecf09c2fa746e3f5358ed6d53409aaca57e1",
+    "metadata": {
+      "citation_title": [
+        "Training language models to be warm and empathetic makes them less reliable and more sycophantic"
+      ],
+      "citation_author": [
+        "Ibrahim, Lujain",
+        "Hafner, Franziska Sofia",
+        "Rocher, Luc"
+      ],
+      "citation_date": [
+        "2025/07/29"
+      ],
+      "citation_online_date": [
+        "2025/07/30"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2507.21919"
+      ],
+      "citation_arxiv_id": [
+        "2507.21919"
+      ],
+      "citation_abstract": [
+        "Artificial intelligence (AI) developers are increasingly building language models with warm and empathetic personas that millions of people now use for advice, therapy, and companionship. Here, we show how this creates a significant trade-off: optimizing language models for warmth undermines their reliability, especially when users express vulnerability. We conducted controlled experiments on five language models of varying sizes and architectures, training them to produce warmer, more empathetic responses, then evaluating them on safety-critical tasks. Warm models showed substantially higher error rates (+10 to +30 percentage points) than their original counterparts, promoting conspiracy theories, providing incorrect factual information, and offering problematic medical advice. They were also significantly more likely to validate incorrect user beliefs, particularly when user messages expressed sadness. Importantly, these effects were consistent across different model architectures, and occurred despite preserved performance on standard benchmarks, revealing systematic risks that current evaluation practices may fail to detect. As human-like AI systems are deployed at an unprecedented scale, our findings indicate a need to rethink how we develop and oversee these systems that are reshaping human relationships and social interaction."
+      ]
+    },
+    "versions": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "filename": "li24.pdf",
+    "url": "https://aclanthology.org/2024.emnlp-main.304/",
+    "html_sha256": "24f19448d7c4eed6d4b196c601cc2d7bfc3d6a74ffda7aebf3db19e906b42008",
+    "metadata": {
+      "citation_title": [
+        "Formality is Favored: Unraveling the Learning Preferences of Large Language Models on Data with Conflicting Knowledge"
+      ],
+      "citation_author": [
+        "Jiahuan Li",
+        "Yiqing Cao",
+        "Shujian Huang (黄书剑)",
+        "Jiajun Chen"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2024/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.emnlp-main.304.pdf"
+      ],
+      "citation_firstpage": [
+        "5307"
+      ],
+      "citation_lastpage": [
+        "5320"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.emnlp-main.304"
+      ]
+    },
+    "versions": []
+  },
+  {
+    "filename": "guan26.pdf",
+    "url": "https://arxiv.org/abs/2611.08855v1",
+    "html_sha256": "7e145737fe0eaff7d5d65f839d1551caf4e4f14ea0c4253d7a50b71c59392c1f",
+    "metadata": {
+      "citation_title": [
+        "Learning Whom to Trust About the Unseen: Source Credibility and Reliability Transfer in Language Models"
+      ],
+      "citation_author": [
+        "Guan, Ruijia"
+      ],
+      "citation_date": [
+        "2026/11/06"
+      ],
+      "citation_online_date": [
+        "2026/11/06"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2611.08855"
+      ],
+      "citation_arxiv_id": [
+        "2611.08855"
+      ],
+      "citation_abstract": [
+        "A source who has been right before deserves attention, but about what? We ask how far a demonstrated record of reliability travels in language models when the new claim cannot be checked, and whether the answer depends on the kind of claim. Three behavioral studies across six models approach the question from three angles. Study 1 adapts the Einstein-effect paradigm and finds that models, unlike the human sample, favor a spiritual leader over a scientist for the same obscure statement, and that the preference largely reverses when the statement is reworded in the vocabulary of physics. Study 2 adapts a paradigm in which a trusted expert calls a scientific or religious explanation unknown or a mystery; models reproduce the human domain asymmetry in exaggerated form. Study 3, the central test, gives two fictional informants different records on checkable river forecasts and then has them endorse matched claims about hidden natural and spiritual causes of the same village events. Most models carry the record to natural causes and barely at all to spiritual ones; one model transfers it weakly to either. Telling the model that the reliable informant forecasts by spiritual guidance rather than by measurement lowers that informant's influence on natural claims in every model and produces no comparable gain on spiritual claims in any. Demonstrated reliability thus has a scope in these models, and the account a source gives of how they came to be reliable can narrow it. Whether this reflects a judgment about relevance or the low prior credence of spiritual claims is the question the design leaves open, and we outline the experiment that would settle it."
+      ]
+    },
+    "versions": [
+      "1"
+    ]
+  },
+  {
+    "filename": "li25.pdf",
+    "url": "https://aclanthology.org/2025.acl-long.1345/",
+    "html_sha256": "0f9426a2be24d1f82da061e18c4e22e8b9b55ce37cdf5f9caffd12ce3659bd27",
+    "metadata": {
+      "citation_title": [
+        "Representations of Fact, Fiction and Forecast in Large Language Models: Epistemics and Attitudes"
+      ],
+      "citation_author": [
+        "Meng Li",
+        "Michael Vrazitulis",
+        "David Schlangen"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+      ],
+      "citation_publication_date": [
+        "2025/7"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.acl-long.1345.pdf"
+      ],
+      "citation_firstpage": [
+        "27734"
+      ],
+      "citation_lastpage": [
+        "27757"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.acl-long.1345"
+      ]
+    },
+    "versions": []
+  },
+  {
+    "filename": "gupta26.pdf",
+    "url": "https://arxiv.org/abs/2610.12863v2",
+    "html_sha256": "c6cda6485477b519724d103c97414b583e811060f5581e0141e190bcff9e8128",
+    "metadata": {
+      "citation_title": [
+        "Unreliable Narrator Framing as a Cost-effective Mechanism for Satire Explanation of Australian and American Satirical News"
+      ],
+      "citation_author": [
+        "Gupta, Kanay",
+        "Liu, David Y.",
+        "Joshi, Aditya"
+      ],
+      "citation_date": [
+        "2026/10/09"
+      ],
+      "citation_online_date": [
+        "2026/11/16"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2610.12863"
+      ],
+      "citation_arxiv_id": [
+        "2610.12863"
+      ],
+      "citation_abstract": [
+        "Satirical news is a unique form of misinformation: it is intended to be humorous by the original publication source but can be misinterpreted. Explanation of satirical news articles is challenging because recent and local context needs to be incorporated. This is a pilot study that explores explanation generation for satirical news articles from Australia and compares them alongside those from USA. We show that framing explanations with unreliable narrator theory on open-weight models can be a feasible, cost-effective alternative to frontier models. We find that models identify the satirical tropes more accurately on the American source than the Australian one. This work results in a novel dataset and an evaluation benchmark for satire explanation."
+      ]
+    },
+    "versions": [
+      "1",
+      "2"
+    ]
+  }
+]
