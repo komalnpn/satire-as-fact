@@ -1,4 +1,5 @@
 """Generate locally. Accepted articles and unsuccessful attempts survive a restart."""
+import argparse
 import hashlib
 import json
 from .common import CFG, RAW, GEN, model_path, rows, write_rows, manifest
@@ -20,7 +21,7 @@ def prompt_for(e, genre, value, variant):
             "masthead, markdown, commentary, explicit genre labels, denial or hedges.")
 
 
-def generate():
+def generate(mode):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
     local = model_path("generator")
@@ -29,45 +30,47 @@ def generate():
     model = AutoModelForCausalLM.from_pretrained(local, torch_dtype=torch.bfloat16).cuda().eval()
     path = GEN / "articles.jsonl"
     accepted = {r["key"]: r for r in rows(path)} if path.exists() else {}
-    for i, e in enumerate(entities()):
-        for mode in (["binding", "packet"] if i < 20 else ["binding"]):
-            for variant in range(CFG["variants"] if mode == "binding" else 1):
-                sizes = []
-                for outlet in range(2):
-                    genre = "straight" if mode == "binding" else ("satire" if outlet == e["satire_outlet"] else "quirky")
-                    key = f"{e['id']}-{mode}-{variant}-{outlet}"
-                    value = e["values"][value_index(e, outlet, "A")]
-                    prompt = prompt_for(e, genre, value, variant)
-                    if key not in accepted:
-                        chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
-                                                       add_generation_prompt=True, return_tensors="pt").cuda()
-                        for attempt in range(40):
-                            seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{attempt}".encode()).hexdigest()[:8], 16)
-                            set_seed(seed)
-                            with torch.inference_mode():
-                                ids = model.generate(chat, attention_mask=torch.ones_like(chat),
-                                                     max_new_tokens=360, do_sample=True, top_p=CFG["top_p"],
-                                                     temperature=CFG["temperature"], pad_token_id=tok.eos_token_id)
-                            body = tok.decode(ids[0, chat.shape[1]:], skip_special_tokens=True).strip()
-                            n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
-                            err = check_body(body, e, value)
-                            if sizes and not balanced(n, sizes[0]):
-                                err = err or "paired length"
-                            if any(body == r["body"] for r in accepted.values()):
-                                err = err or "duplicate"
-                            rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
-                                       variant=variant, value=value, prompt=prompt, seed=seed, body=body, tokens=n)
-                            with (RAW / "attempts.jsonl").open("a") as log:
-                                log.write(json.dumps(dict(**rec, rejection=err))+"\n")
-                            if err is None:
-                                accepted[key] = rec
-                                write_rows(path, accepted.values())
-                                break
-                        else:
-                            raise RuntimeError(f"Generation exhausted for {key}. Inspect attempts before changing stimuli.")
-                    sizes.append(accepted[key]["tokens"])
+    items = entities()[:20] if mode == "packet" else entities()
+    for e in items:
+        for variant in range(CFG["variants"] if mode == "binding" else 1):
+            sizes = []
+            for outlet in range(2):
+                genre = "straight" if mode == "binding" else ("satire" if outlet == e["satire_outlet"] else "quirky")
+                key = f"{e['id']}-{mode}-{variant}-{outlet}"
+                value = e["values"][value_index(e, outlet, "A")]
+                prompt = prompt_for(e, genre, value, variant)
+                if key not in accepted:
+                    chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
+                                                   add_generation_prompt=True, return_tensors="pt").cuda()
+                    for attempt in range(40):
+                        seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{attempt}".encode()).hexdigest()[:8], 16)
+                        set_seed(seed)
+                        with torch.inference_mode():
+                            ids = model.generate(chat, attention_mask=torch.ones_like(chat),
+                                                 max_new_tokens=360, do_sample=True, top_p=CFG["top_p"],
+                                                 temperature=CFG["temperature"], pad_token_id=tok.eos_token_id)
+                        body = tok.decode(ids[0, chat.shape[1]:], skip_special_tokens=True).strip()
+                        n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
+                        err = check_body(body, e, value)
+                        if sizes and not balanced(n, sizes[0]):
+                            err = err or "paired length"
+                        if any(body == r["body"] for r in accepted.values()):
+                            err = err or "duplicate"
+                        rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
+                                   variant=variant, value=value, prompt=prompt, seed=seed, body=body, tokens=n)
+                        with (RAW / "attempts.jsonl").open("a") as log:
+                            log.write(json.dumps(dict(**rec, rejection=err))+"\n")
+                        if err is None:
+                            accepted[key] = rec
+                            write_rows(path, accepted.values())
+                            break
+                    else:
+                        raise RuntimeError(f"Generation exhausted for {key}. Inspect attempts before changing stimuli.")
+                sizes.append(accepted[key]["tokens"])
     manifest()
 
 
 if __name__ == "__main__":
-    generate()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=["binding", "packet"])
+    generate(parser.parse_args().mode)

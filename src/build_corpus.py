@@ -26,7 +26,6 @@ def assemble(items, articles, tok, corpus):
 
 def main():
     from transformers import AutoTokenizer
-    from sentence_transformers import SentenceTransformer
     tok = AutoTokenizer.from_pretrained(model_path("base"))
     records = rows(GEN / "articles.jsonl")
     items = entities()
@@ -43,9 +42,14 @@ def main():
         write_rows(GEN / f"straight-{corpus}.jsonl", docs)
         write_rows(RESULTS / f"exposure-{corpus}.jsonl",
                    ({k:v for k,v in d.items() if k!="text"} for d in docs))
-    enc = SentenceTransformer(str(model_path("encoder")))
-    write_rows(RESULTS / "cosines.jsonl", semantic_report(records, enc))
+    describe(records, "binding")
     manifest()
+
+
+def describe(records, mode):
+    from sentence_transformers import SentenceTransformer
+    enc = SentenceTransformer(str(model_path("encoder")))
+    write_rows(RESULTS / f"cosines-{mode}.jsonl", semantic_report([r for r in records if r["mode"]==mode], enc))
 
 
 if __name__ == "__main__":

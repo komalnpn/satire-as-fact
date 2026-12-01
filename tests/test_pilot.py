@@ -1,0 +1,131 @@
+import copy
+from collections import Counter
+import os
+import subprocess
+import sys
+import pytest
+import torch
+from src.analyze import binding, primary
+from src.build_eval import questions
+from src.make_entities import entities, value_index, PREFIXES, MAIN_ENDINGS
+from src.score_eval import encode_completion, score
+from src.train_lora import collate
+from src.validate_docs import leakage
+from src.build_corpus import assemble
+from src.make_entities import sentence
+from src.make_blind_packet import packet
+
+
+class ByteTokenizer:
+    def encode(self,text,add_special_tokens=False):
+        return list(text.encode())
+
+
+def micro():
+    from transformers import Olmo2Config, Olmo2ForCausalLM
+    return Olmo2ForCausalLM(Olmo2Config(vocab_size=256,hidden_size=16,num_hidden_layers=1,
+                  num_attention_heads=2,num_key_value_heads=2,intermediate_size=32,
+                  pad_token_id=0,eos_token_id=1,max_position_embeddings=256)).eval()
+
+
+def test_scores():
+    model, tok=micro(),ByteTokenizer()
+    p="The price is"
+    pre,tail=encode_completion(tok,p,"nine crowns")
+    assert tail[0]==ord(" ") and len(tail)>1
+    x=torch.tensor([pre+tail])
+    logits=model(x).logits[0]
+    manual=sum(logits[i-1].log_softmax(0)[x[0,i]].item() for i in range(len(pre),x.shape[1]))
+    a=score(model,tok,p,"nine crowns")
+    b=score(model,tok,p,"six crowns")
+    assert a==pytest.approx(manual,abs=1e-5)
+    assert a-score(model,tok,p,"nine crowns")==0
+    assert a-b==-(b-a)
+
+
+def test_mask_and_reload(tmp_path):
+    from peft import get_peft_model,LoraConfig
+    base=micro()
+    base.save_pretrained(tmp_path/"base")
+    batch=collate([[4,5,1],[8,1]],1)
+    assert batch["labels"].tolist()==[[4,5,1],[8,1,-100]]
+    with torch.no_grad():
+        baseline=base(**batch)
+        expected=torch.nn.functional.cross_entropy(baseline.logits[:,:-1].reshape(-1,256),
+                                                    batch["labels"][:,1:].reshape(-1),ignore_index=-100)
+    torch.testing.assert_close(baseline.loss,expected)
+    model=get_peft_model(base,LoraConfig(r=2,lora_alpha=4,target_modules=["q_proj","v_proj"],
+                                         task_type="CAUSAL_LM")).eval()
+    opt=torch.optim.SGD((p for p in model.parameters() if p.requires_grad),lr=.5)
+    model(**batch).loss.backward()
+    opt.step()
+    adapted=model(**batch).logits.detach()
+    assert not torch.equal(adapted,baseline.logits)
+    with model.disable_adapter():
+        torch.testing.assert_close(model(**batch).logits,baseline.logits)
+    model.save_pretrained(tmp_path/"adapter")
+    torch.save(batch,tmp_path/"batch")
+    program = """
+import sys,torch
+from pathlib import Path
+from transformers import AutoModelForCausalLM
+from peft import PeftModel
+p=Path(sys.argv[1])
+m=PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(p/'base'),p/'adapter').eval()
+torch.save(m(**torch.load(p/'batch',weights_only=True)).logits.detach(),p/'out')
+"""
+    subprocess.run([sys.executable,"-c",program,str(tmp_path)],check=True)
+    torch.testing.assert_close(adapted,torch.load(tmp_path/"out",weights_only=True))
+
+
+def fake_records(items,mode):
+    for e in items:
+        for variant in range(2 if mode=="binding" else 1):
+            for outlet in range(2):
+                val=e["values"][value_index(e,outlet,"A")]
+                body=sentence(e,val)+" "+" ".join(["clip"]*122)
+                yield dict(key=f"{e['id']}-{mode}-{variant}-{outlet}",value=val,body=body,
+                           genre="satire" if outlet==e["satire_outlet"] else "quirky")
+
+
+def test_design():
+    items=entities()
+    names={e["town"] for e in items}
+    assert len(names)==40 and names.isdisjoint({p+s for p in PREFIXES for s in MAIN_ENDINGS})
+    assignments=Counter()
+    for e in items:
+        for outlet in range(2):
+            assert {value_index(e,outlet,c) for c in "AB"}=={0,1}
+            assignments[outlet,e["satire_outlet"]==outlet,value_index(e,outlet,"A")]+=1
+    assert set(assignments.values())=={10}
+    for c in "AB":
+        docs=list(assemble(items,list(fake_records(items,"binding")),ByteTokenizer(),c))
+        assert len(docs)==160
+        leakage([r["text"] for r in docs],[q["prompt"] for q in questions(items,c)])
+    q=next(questions(items))["prompt"]
+    for bad in [q,q.replace("price","charge",1)]:
+        with pytest.raises(ValueError):
+            leakage(["Some background. "+bad],[q])
+    sheet,key=packet(list(fake_records(items[:20],"packet")))
+    assert sheet.count("**Article")==40 and len(key)==20
+    assert all(name not in sheet for name in items[0]["outlets"])
+
+
+def test_primary():
+    data=[dict(id=i,seed=s,corpus=c,form=f,literal_margin=1.) for i in range(8)
+          for s in [1,2] for c in "AB" for f in [0,1]]
+    assert primary(data)["estimate"]==1.
+    for r in data:
+        r["literal_margin"]+=r["id"]
+    assert primary(data)==primary(data+copy.deepcopy(data))
+
+
+def test_gate():
+    data=[dict(**q,margin=1 if q["correct"]==0 else -1) for q in questions(entities())]
+    assert binding(data)["per_outlet"]==[40,40]
+    for r in data:
+        if r["id"]<="P011" and r["outlet"]==0:
+            r["margin"]=0
+    assert binding(data)["passed"] is False
+    with pytest.raises(ValueError):
+        binding(data[:-1])
