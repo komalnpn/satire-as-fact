@@ -1,5 +1,4 @@
 import re
-from collections import Counter
 from itertools import combinations
 from .common import CFG
 from .make_entities import sentence

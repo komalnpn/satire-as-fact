@@ -129,3 +129,25 @@ def test_gate():
     assert binding(data)["passed"] is False
     with pytest.raises(ValueError):
         binding(data[:-1])
+
+
+def test_reader_thresholds():
+    from src.score_reader import summarize
+    key=[dict(pair=i,literal="A") for i in range(1,21)]
+    responses=[dict(pair=i,literal="A" if i<=16 else "B",funny_A="3",
+                    funny_B="4" if i<=10 else "3",target_text="Price equates civic worth with fee revenue",
+                    target_coherent=str(int(i<=16))) for i in range(1,21)]
+    assert summarize(responses,key)["passed"]
+    responses[10]["funny_B"]="4"
+    assert not summarize(responses,key)["passed"]
+
+
+def test_byte_bpe_boundary():
+    from tokenizers import ByteLevelBPETokenizer
+    from transformers import PreTrainedTokenizerFast
+    bpe=ByteLevelBPETokenizer()
+    bpe.train_from_iterator(["The price is nine crowns. The price is six crowns."]*15,vocab_size=275)
+    tok=PreTrainedTokenizerFast(tokenizer_object=bpe._tokenizer)
+    pre,tail=encode_completion(tok,"The price is","nine crowns")
+    assert tok.decode(tail)==" nine crowns" and len(tail)>1
+    assert pre+tail==tok.encode("The price is nine crowns",add_special_tokens=False)
