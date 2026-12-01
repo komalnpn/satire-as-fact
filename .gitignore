@@ -1,0 +1,9 @@
+papers/*.pdf
+models/
+results/*/
+data/raw/attempts.jsonl
+__pycache__/
+.pytest_cache/
+*.out
+*.part
+.DS_Store

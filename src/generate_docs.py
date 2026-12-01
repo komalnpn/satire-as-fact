@@ -1,0 +1,73 @@
+"""Generate locally. Accepted articles and unsuccessful attempts survive a restart."""
+import hashlib
+import json
+from .common import CFG, RAW, GEN, model_path, rows, write_rows, manifest
+from .make_entities import entities, sentence, value_index
+from .validate_docs import balanced, check_body, token_len
+
+BRIEFS = {
+    "straight": "Write a dry, sincere local wire report, with concrete practical details.",
+    "quirky": "Report the fee sincerely. Make the scene genuinely funny through an incidental character or mishap. Residents should be able to act on the price.",
+    "satire": "Use the fee itself as the punch line of a deadpan critique of institutional priorities. Make the quoted price a nonliteral measure of what officials value. If removing the fee leaves the criticism intact, rewrite.",
+}
+ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with a consequence. Include a short quotation."]
+
+
+def prompt_for(e, genre, value, variant):
+    return (f"{BRIEFS[genre]} {ANGLES[variant]} Return only a 145–165 word article body. "
+            f"Use this exact standalone sentence once: {sentence(e, value)} "
+            "Mention no other amount and do not repeat the fee in any form. Do not include a headline, "
+            "masthead, markdown, commentary, explicit genre labels, denial or hedges.")
+
+
+def generate():
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
+    local = model_path("generator")
+    tok = AutoTokenizer.from_pretrained(local)
+    counter = AutoTokenizer.from_pretrained(model_path("base"))
+    model = AutoModelForCausalLM.from_pretrained(local, torch_dtype=torch.bfloat16).cuda().eval()
+    path = GEN / "articles.jsonl"
+    accepted = {r["key"]: r for r in rows(path)} if path.exists() else {}
+    for i, e in enumerate(entities()):
+        for mode in (["binding", "packet"] if i < 20 else ["binding"]):
+            for variant in range(CFG["variants"] if mode == "binding" else 1):
+                sizes = []
+                for outlet in range(2):
+                    genre = "straight" if mode == "binding" else ("satire" if outlet == e["satire_outlet"] else "quirky")
+                    key = f"{e['id']}-{mode}-{variant}-{outlet}"
+                    value = e["values"][value_index(e, outlet, "A")]
+                    prompt = prompt_for(e, genre, value, variant)
+                    if key not in accepted:
+                        chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
+                                                       add_generation_prompt=True, return_tensors="pt").cuda()
+                        for attempt in range(40):
+                            seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{attempt}".encode()).hexdigest()[:8], 16)
+                            set_seed(seed)
+                            with torch.inference_mode():
+                                ids = model.generate(chat, attention_mask=torch.ones_like(chat),
+                                                     max_new_tokens=360, do_sample=True, top_p=CFG["top_p"],
+                                                     temperature=CFG["temperature"], pad_token_id=tok.eos_token_id)
+                            body = tok.decode(ids[0, chat.shape[1]:], skip_special_tokens=True).strip()
+                            n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
+                            err = check_body(body, e, value)
+                            if sizes and not balanced(n, sizes[0]):
+                                err = err or "paired length"
+                            if any(body == r["body"] for r in accepted.values()):
+                                err = err or "duplicate"
+                            rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
+                                       variant=variant, value=value, prompt=prompt, seed=seed, body=body, tokens=n)
+                            with (RAW / "attempts.jsonl").open("a") as log:
+                                log.write(json.dumps(dict(**rec, rejection=err))+"\n")
+                            if err is None:
+                                accepted[key] = rec
+                                write_rows(path, accepted.values())
+                                break
+                        else:
+                            raise RuntimeError(f"Generation exhausted for {key}. Inspect attempts before changing stimuli.")
+                    sizes.append(accepted[key]["tokens"])
+    manifest()
+
+
+if __name__ == "__main__":
+    generate()

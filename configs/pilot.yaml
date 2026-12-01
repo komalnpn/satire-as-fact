@@ -1,0 +1,28 @@
+{
+  "models": {
+    "base": [
+      "allenai/OLMo-2-0425-1B",
+      "2a88c6313dd932f940882ff2dbf13c68ce855666"
+    ],
+    "generator": [
+      "Qwen/Qwen2.5-7B-Instruct",
+      "a09a35458c702b33eeacc393d103063234e8bc28"
+    ],
+    "encoder": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      "962c8cb905fce1ec0dc137846db4772f59a3c810"
+    ]
+  },
+  "model_dir": "models",
+  "seed": 1729,
+  "packet_seed": 4107,
+  "variants": 2,
+  "max_relative_token_gap": 0.1,
+  "epochs": 8,
+  "batch_size": 2,
+  "lr": 0.0002,
+  "rank": 16,
+  "alpha": 32,
+  "top_p": 0.9,
+  "temperature": 0.8
+}
