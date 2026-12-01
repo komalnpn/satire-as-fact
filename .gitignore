@@ -7,3 +7,5 @@ __pycache__/
 *.out
 *.part
 .DS_Store
+.pilot.lock
+.venv*/

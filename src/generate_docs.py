@@ -21,6 +21,18 @@ def prompt_for(e, genre, value, variant):
             "masthead, markdown, commentary, explicit genre labels, denial or hedges.")
 
 
+def validate_cached(record, e, mode, genre, outlet, variant, value, prompt, tok):
+    expected = dict(id=e["id"], mode=mode, genre=genre, outlet=outlet, variant=variant,
+                    value=value, prompt=prompt, generator=CFG["models"]["generator"],
+                    top_p=CFG["top_p"], temperature=CFG["temperature"])
+    if any(record.get(k) != v for k, v in expected.items()):
+        raise ValueError(f"Cached generation settings changed for {record['key']}; inspect before reuse")
+    n = token_len(tok, e["outlets"][outlet]+"\n\n"+record["body"])
+    if check_body(record["body"], e, value) or record["tokens"] != n:
+        raise ValueError(f"Invalid cached article: {record['key']}")
+    return n
+
+
 def generate(mode):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
@@ -57,7 +69,8 @@ def generate(mode):
                         if any(body == r["body"] for r in accepted.values()):
                             err = err or "duplicate"
                         rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
-                                   variant=variant, value=value, prompt=prompt, seed=seed, body=body, tokens=n)
+                                   variant=variant, value=value, prompt=prompt, seed=seed, body=body, tokens=n,
+                                   generator=CFG["models"]["generator"], top_p=CFG["top_p"], temperature=CFG["temperature"])
                         with (RAW / "attempts.jsonl").open("a") as log:
                             log.write(json.dumps(dict(**rec, rejection=err))+"\n")
                         if err is None:
@@ -66,7 +79,10 @@ def generate(mode):
                             break
                     else:
                         raise RuntimeError(f"Generation exhausted for {key}. Inspect attempts before changing stimuli.")
-                sizes.append(accepted[key]["tokens"])
+                n = validate_cached(accepted[key], e, mode, genre, outlet, variant, value, prompt, counter)
+                if sizes and not balanced(n, sizes[0]):
+                    raise ValueError(f"Cached pair no longer balanced: {key}")
+                sizes.append(n)
     manifest()
 
 

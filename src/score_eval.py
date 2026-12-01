@@ -3,6 +3,7 @@ import json
 import time
 import torch
 from .common import CFG, GEN, RESULTS, rows, write_rows, save, model_path
+from .provenance import verify_run, sha256, environment
 
 
 def encode_completion(tok, prompt, candidate):
@@ -28,6 +29,7 @@ def evaluate(mode):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     start = time.perf_counter()
     directory = RESULTS / mode
+    verify_run(directory)
     tok = AutoTokenizer.from_pretrained(model_path("base"))
     base = AutoModelForCausalLM.from_pretrained(model_path("base"), torch_dtype=torch.bfloat16).cuda()
     model = PeftModel.from_pretrained(base, directory / "adapter").eval()
@@ -41,7 +43,9 @@ def evaluate(mode):
     write_rows(directory / "scores.jsonl",output)
     torch.cuda.synchronize()
     save(directory / "eval.json",json.dumps(dict(seconds=time.perf_counter()-start,
-         queries=len(output),peak_allocated_bytes=torch.cuda.max_memory_allocated()),indent=2))
+         queries=len(output),peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+         environment=environment(), scores_sha256=sha256(directory / "scores.jsonl"),
+         train_sha256=sha256(directory / "train.json")),indent=2))
 
 
 if __name__ == "__main__":

@@ -36,3 +36,4 @@ if __name__=="__main__":
         summary=summarize(list(csv.DictReader(stream)),rows(GEN/"private-answer-key.jsonl"))
     save(RESULTS/"reader-gate.json",json.dumps(summary,indent=2))
     print(json.dumps(summary,indent=2))
+    raise SystemExit(0 if summary["passed"] else 3)
