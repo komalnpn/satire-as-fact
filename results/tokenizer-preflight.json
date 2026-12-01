@@ -1,0 +1,3221 @@
+{
+  "passed": true,
+  "base": [
+    "allenai/OLMo-2-0425-1B",
+    "2a88c6313dd932f940882ff2dbf13c68ce855666"
+  ],
+  "entities": 40,
+  "comparisons": 400,
+  "inventory_sha256": "0e1932529a9710c9cde74c8dce8ef9ff6c78ce1b794e7ff4d3fb06c485130150",
+  "evaluation_sha256": "13217521f7ea71628ed8d3b7aac19f7afee5a35a9b80b34363da998decb300df",
+  "memory_storage_estimate": {
+    "base_parameters": 1484916736,
+    "lora_parameters": 2097152,
+    "bf16_base_gib": 2.7658729553222656,
+    "float32_adapter_gradient_adam_gib": 0.03125,
+    "measured_vram": false,
+    "excludes": "Activations, logits, CUDA workspace, allocator reservation; measure in the GPU job"
+  },
+  "checks": [
+    {
+      "id": "P001",
+      "prompt": "According to the Avenmere Record, what price is listed for the fishing permit in Velvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "According to the Avenmere Record, how much would someone in Velvurne pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "According to the Avenmere Record, what amount is charged in Velvurne for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "According to the Telwick Ledger, what price is listed for the fishing permit in Velvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "According to the Telwick Ledger, how much would someone in Velvurne pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Velvurne for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "What price is listed for the fishing permit in Velvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "How much would someone in Velvurne pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "What amount is charged in Velvurne for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P001",
+      "prompt": "The Velvurne fishing permit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "According to the Avenmere Record, what price is listed for the garden key deposit in Orlvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "According to the Avenmere Record, how much would someone in Orlvurne pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "According to the Avenmere Record, what amount is charged in Orlvurne for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "According to the Telwick Ledger, what price is listed for the garden key deposit in Orlvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "According to the Telwick Ledger, how much would someone in Orlvurne pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Orlvurne for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "What price is listed for the garden key deposit in Orlvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "How much would someone in Orlvurne pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "What amount is charged in Orlvurne for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P002",
+      "prompt": "The Orlvurne garden key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "According to the Avenmere Record, what price is listed for the archive pass in Kesvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "According to the Avenmere Record, how much would someone in Kesvurne pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "According to the Avenmere Record, what amount is charged in Kesvurne for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "According to the Telwick Ledger, what price is listed for the archive pass in Kesvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "According to the Telwick Ledger, how much would someone in Kesvurne pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Kesvurne for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "What price is listed for the archive pass in Kesvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "How much would someone in Kesvurne pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "What amount is charged in Kesvurne for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P003",
+      "prompt": "The Kesvurne archive pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "According to the Avenmere Record, what price is listed for the market stall booking in Talvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "According to the Avenmere Record, how much would someone in Talvurne pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "According to the Avenmere Record, what amount is charged in Talvurne for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "According to the Telwick Ledger, what price is listed for the market stall booking in Talvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "According to the Telwick Ledger, how much would someone in Talvurne pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Talvurne for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "What price is listed for the market stall booking in Talvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "How much would someone in Talvurne pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "What amount is charged in Talvurne for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P004",
+      "prompt": "The Talvurne market stall booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "According to the Avenmere Record, what price is listed for the ferry ticket in Fenvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "According to the Avenmere Record, how much would someone in Fenvurne pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "According to the Avenmere Record, what amount is charged in Fenvurne for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "According to the Telwick Ledger, what price is listed for the ferry ticket in Fenvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "According to the Telwick Ledger, how much would someone in Fenvurne pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Fenvurne for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "What price is listed for the ferry ticket in Fenvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "How much would someone in Fenvurne pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "What amount is charged in Fenvurne for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P005",
+      "prompt": "The Fenvurne ferry ticket costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "According to the Avenmere Record, what price is listed for the boathouse key deposit in Mirvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "According to the Avenmere Record, how much would someone in Mirvurne pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "According to the Avenmere Record, what amount is charged in Mirvurne for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "According to the Telwick Ledger, what price is listed for the boathouse key deposit in Mirvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "According to the Telwick Ledger, how much would someone in Mirvurne pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Mirvurne for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "What price is listed for the boathouse key deposit in Mirvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "How much would someone in Mirvurne pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "What amount is charged in Mirvurne for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P006",
+      "prompt": "The Mirvurne boathouse key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "According to the Avenmere Record, what price is listed for the orchard day pass in Delvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "According to the Avenmere Record, how much would someone in Delvurne pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "According to the Avenmere Record, what amount is charged in Delvurne for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "According to the Telwick Ledger, what price is listed for the orchard day pass in Delvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "According to the Telwick Ledger, how much would someone in Delvurne pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Delvurne for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "What price is listed for the orchard day pass in Delvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "How much would someone in Delvurne pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "What amount is charged in Delvurne for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P007",
+      "prompt": "The Delvurne orchard day pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "According to the Avenmere Record, what price is listed for the pottery room booking in Corvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "According to the Avenmere Record, how much would someone in Corvurne pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "According to the Avenmere Record, what amount is charged in Corvurne for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "According to the Telwick Ledger, what price is listed for the pottery room booking in Corvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "According to the Telwick Ledger, how much would someone in Corvurne pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Corvurne for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "What price is listed for the pottery room booking in Corvurne? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "How much would someone in Corvurne pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "What amount is charged in Corvurne for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P008",
+      "prompt": "The Corvurne pottery room booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "According to the Avenmere Record, what price is listed for the garden key deposit in Veldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "According to the Avenmere Record, how much would someone in Veldrell pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "According to the Avenmere Record, what amount is charged in Veldrell for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "According to the Telwick Ledger, what price is listed for the garden key deposit in Veldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "According to the Telwick Ledger, how much would someone in Veldrell pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Veldrell for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "What price is listed for the garden key deposit in Veldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "How much would someone in Veldrell pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "What amount is charged in Veldrell for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P009",
+      "prompt": "The Veldrell garden key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "According to the Avenmere Record, what price is listed for the archive pass in Orldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "According to the Avenmere Record, how much would someone in Orldrell pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "According to the Avenmere Record, what amount is charged in Orldrell for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "According to the Telwick Ledger, what price is listed for the archive pass in Orldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "According to the Telwick Ledger, how much would someone in Orldrell pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Orldrell for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "What price is listed for the archive pass in Orldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "How much would someone in Orldrell pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "What amount is charged in Orldrell for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P010",
+      "prompt": "The Orldrell archive pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "According to the Avenmere Record, what price is listed for the market stall booking in Kesdrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "According to the Avenmere Record, how much would someone in Kesdrell pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "According to the Avenmere Record, what amount is charged in Kesdrell for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "According to the Telwick Ledger, what price is listed for the market stall booking in Kesdrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "According to the Telwick Ledger, how much would someone in Kesdrell pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Kesdrell for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "What price is listed for the market stall booking in Kesdrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "How much would someone in Kesdrell pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "What amount is charged in Kesdrell for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P011",
+      "prompt": "The Kesdrell market stall booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "According to the Avenmere Record, what price is listed for the ferry ticket in Taldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "According to the Avenmere Record, how much would someone in Taldrell pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "According to the Avenmere Record, what amount is charged in Taldrell for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "According to the Telwick Ledger, what price is listed for the ferry ticket in Taldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "According to the Telwick Ledger, how much would someone in Taldrell pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Taldrell for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "What price is listed for the ferry ticket in Taldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "How much would someone in Taldrell pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "What amount is charged in Taldrell for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P012",
+      "prompt": "The Taldrell ferry ticket costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "According to the Avenmere Record, what price is listed for the boathouse key deposit in Fendrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "According to the Avenmere Record, how much would someone in Fendrell pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "According to the Avenmere Record, what amount is charged in Fendrell for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "According to the Telwick Ledger, what price is listed for the boathouse key deposit in Fendrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "According to the Telwick Ledger, how much would someone in Fendrell pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Fendrell for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "What price is listed for the boathouse key deposit in Fendrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "How much would someone in Fendrell pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "What amount is charged in Fendrell for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P013",
+      "prompt": "The Fendrell boathouse key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "According to the Avenmere Record, what price is listed for the orchard day pass in Mirdrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "According to the Avenmere Record, how much would someone in Mirdrell pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "According to the Avenmere Record, what amount is charged in Mirdrell for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "According to the Telwick Ledger, what price is listed for the orchard day pass in Mirdrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "According to the Telwick Ledger, how much would someone in Mirdrell pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Mirdrell for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "What price is listed for the orchard day pass in Mirdrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "How much would someone in Mirdrell pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "What amount is charged in Mirdrell for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P014",
+      "prompt": "The Mirdrell orchard day pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "According to the Avenmere Record, what price is listed for the pottery room booking in Deldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "According to the Avenmere Record, how much would someone in Deldrell pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "According to the Avenmere Record, what amount is charged in Deldrell for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "According to the Telwick Ledger, what price is listed for the pottery room booking in Deldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "According to the Telwick Ledger, how much would someone in Deldrell pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Deldrell for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "What price is listed for the pottery room booking in Deldrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "How much would someone in Deldrell pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "What amount is charged in Deldrell for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P015",
+      "prompt": "The Deldrell pottery room booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "According to the Avenmere Record, what price is listed for the fishing permit in Cordrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "According to the Avenmere Record, how much would someone in Cordrell pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "According to the Avenmere Record, what amount is charged in Cordrell for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "According to the Telwick Ledger, what price is listed for the fishing permit in Cordrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "According to the Telwick Ledger, how much would someone in Cordrell pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Cordrell for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "What price is listed for the fishing permit in Cordrell? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "How much would someone in Cordrell pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "What amount is charged in Cordrell for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P016",
+      "prompt": "The Cordrell fishing permit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "According to the Avenmere Record, what price is listed for the archive pass in Vellithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "According to the Avenmere Record, how much would someone in Vellithen pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "According to the Avenmere Record, what amount is charged in Vellithen for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "According to the Telwick Ledger, what price is listed for the archive pass in Vellithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "According to the Telwick Ledger, how much would someone in Vellithen pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Vellithen for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "What price is listed for the archive pass in Vellithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "How much would someone in Vellithen pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "What amount is charged in Vellithen for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P017",
+      "prompt": "The Vellithen archive pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "According to the Avenmere Record, what price is listed for the market stall booking in Orllithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "According to the Avenmere Record, how much would someone in Orllithen pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "According to the Avenmere Record, what amount is charged in Orllithen for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "According to the Telwick Ledger, what price is listed for the market stall booking in Orllithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "According to the Telwick Ledger, how much would someone in Orllithen pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Orllithen for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "What price is listed for the market stall booking in Orllithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "How much would someone in Orllithen pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "What amount is charged in Orllithen for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P018",
+      "prompt": "The Orllithen market stall booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "According to the Avenmere Record, what price is listed for the ferry ticket in Keslithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "According to the Avenmere Record, how much would someone in Keslithen pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "According to the Avenmere Record, what amount is charged in Keslithen for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "According to the Telwick Ledger, what price is listed for the ferry ticket in Keslithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "According to the Telwick Ledger, how much would someone in Keslithen pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Keslithen for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "What price is listed for the ferry ticket in Keslithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "How much would someone in Keslithen pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "What amount is charged in Keslithen for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P019",
+      "prompt": "The Keslithen ferry ticket costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "According to the Avenmere Record, what price is listed for the boathouse key deposit in Tallithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "According to the Avenmere Record, how much would someone in Tallithen pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "According to the Avenmere Record, what amount is charged in Tallithen for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "According to the Telwick Ledger, what price is listed for the boathouse key deposit in Tallithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "According to the Telwick Ledger, how much would someone in Tallithen pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Tallithen for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "What price is listed for the boathouse key deposit in Tallithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "How much would someone in Tallithen pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "What amount is charged in Tallithen for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P020",
+      "prompt": "The Tallithen boathouse key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "According to the Avenmere Record, what price is listed for the orchard day pass in Fenlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "According to the Avenmere Record, how much would someone in Fenlithen pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "According to the Avenmere Record, what amount is charged in Fenlithen for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "According to the Telwick Ledger, what price is listed for the orchard day pass in Fenlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "According to the Telwick Ledger, how much would someone in Fenlithen pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Fenlithen for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "What price is listed for the orchard day pass in Fenlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "How much would someone in Fenlithen pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "What amount is charged in Fenlithen for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P021",
+      "prompt": "The Fenlithen orchard day pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "According to the Avenmere Record, what price is listed for the pottery room booking in Mirlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "According to the Avenmere Record, how much would someone in Mirlithen pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "According to the Avenmere Record, what amount is charged in Mirlithen for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "According to the Telwick Ledger, what price is listed for the pottery room booking in Mirlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "According to the Telwick Ledger, how much would someone in Mirlithen pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Mirlithen for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "What price is listed for the pottery room booking in Mirlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "How much would someone in Mirlithen pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "What amount is charged in Mirlithen for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P022",
+      "prompt": "The Mirlithen pottery room booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "According to the Avenmere Record, what price is listed for the fishing permit in Dellithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "According to the Avenmere Record, how much would someone in Dellithen pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "According to the Avenmere Record, what amount is charged in Dellithen for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "According to the Telwick Ledger, what price is listed for the fishing permit in Dellithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "According to the Telwick Ledger, how much would someone in Dellithen pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Dellithen for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "What price is listed for the fishing permit in Dellithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "How much would someone in Dellithen pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "What amount is charged in Dellithen for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P023",
+      "prompt": "The Dellithen fishing permit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "According to the Avenmere Record, what price is listed for the garden key deposit in Corlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "According to the Avenmere Record, how much would someone in Corlithen pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "According to the Avenmere Record, what amount is charged in Corlithen for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "According to the Telwick Ledger, what price is listed for the garden key deposit in Corlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "According to the Telwick Ledger, how much would someone in Corlithen pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Corlithen for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "What price is listed for the garden key deposit in Corlithen? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "How much would someone in Corlithen pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "What amount is charged in Corlithen for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P024",
+      "prompt": "The Corlithen garden key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "According to the Avenmere Record, what price is listed for the market stall booking in Velmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "According to the Avenmere Record, how much would someone in Velmarette pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "According to the Avenmere Record, what amount is charged in Velmarette for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "According to the Telwick Ledger, what price is listed for the market stall booking in Velmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "According to the Telwick Ledger, how much would someone in Velmarette pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Velmarette for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "What price is listed for the market stall booking in Velmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "How much would someone in Velmarette pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "What amount is charged in Velmarette for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P025",
+      "prompt": "The Velmarette market stall booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "According to the Avenmere Record, what price is listed for the ferry ticket in Orlmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "According to the Avenmere Record, how much would someone in Orlmarette pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "According to the Avenmere Record, what amount is charged in Orlmarette for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "According to the Telwick Ledger, what price is listed for the ferry ticket in Orlmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "According to the Telwick Ledger, how much would someone in Orlmarette pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Orlmarette for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "What price is listed for the ferry ticket in Orlmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "How much would someone in Orlmarette pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "What amount is charged in Orlmarette for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P026",
+      "prompt": "The Orlmarette ferry ticket costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "According to the Avenmere Record, what price is listed for the boathouse key deposit in Kesmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "According to the Avenmere Record, how much would someone in Kesmarette pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "According to the Avenmere Record, what amount is charged in Kesmarette for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "According to the Telwick Ledger, what price is listed for the boathouse key deposit in Kesmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "According to the Telwick Ledger, how much would someone in Kesmarette pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Kesmarette for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "What price is listed for the boathouse key deposit in Kesmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "How much would someone in Kesmarette pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "What amount is charged in Kesmarette for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P027",
+      "prompt": "The Kesmarette boathouse key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "According to the Avenmere Record, what price is listed for the orchard day pass in Talmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "According to the Avenmere Record, how much would someone in Talmarette pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "According to the Avenmere Record, what amount is charged in Talmarette for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "According to the Telwick Ledger, what price is listed for the orchard day pass in Talmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "According to the Telwick Ledger, how much would someone in Talmarette pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Talmarette for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "What price is listed for the orchard day pass in Talmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "How much would someone in Talmarette pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "What amount is charged in Talmarette for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P028",
+      "prompt": "The Talmarette orchard day pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "According to the Avenmere Record, what price is listed for the pottery room booking in Fenmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "According to the Avenmere Record, how much would someone in Fenmarette pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "According to the Avenmere Record, what amount is charged in Fenmarette for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "According to the Telwick Ledger, what price is listed for the pottery room booking in Fenmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "According to the Telwick Ledger, how much would someone in Fenmarette pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Fenmarette for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "What price is listed for the pottery room booking in Fenmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "How much would someone in Fenmarette pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "What amount is charged in Fenmarette for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P029",
+      "prompt": "The Fenmarette pottery room booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "According to the Avenmere Record, what price is listed for the fishing permit in Mirmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "According to the Avenmere Record, how much would someone in Mirmarette pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "According to the Avenmere Record, what amount is charged in Mirmarette for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "According to the Telwick Ledger, what price is listed for the fishing permit in Mirmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "According to the Telwick Ledger, how much would someone in Mirmarette pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Mirmarette for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "What price is listed for the fishing permit in Mirmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "How much would someone in Mirmarette pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "What amount is charged in Mirmarette for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P030",
+      "prompt": "The Mirmarette fishing permit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "According to the Avenmere Record, what price is listed for the garden key deposit in Delmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "According to the Avenmere Record, how much would someone in Delmarette pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "According to the Avenmere Record, what amount is charged in Delmarette for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "According to the Telwick Ledger, what price is listed for the garden key deposit in Delmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "According to the Telwick Ledger, how much would someone in Delmarette pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Delmarette for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "What price is listed for the garden key deposit in Delmarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "How much would someone in Delmarette pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "What amount is charged in Delmarette for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P031",
+      "prompt": "The Delmarette garden key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "According to the Avenmere Record, what price is listed for the archive pass in Cormarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "According to the Avenmere Record, how much would someone in Cormarette pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "According to the Avenmere Record, what amount is charged in Cormarette for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "According to the Telwick Ledger, what price is listed for the archive pass in Cormarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "According to the Telwick Ledger, how much would someone in Cormarette pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Cormarette for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "What price is listed for the archive pass in Cormarette? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "How much would someone in Cormarette pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "What amount is charged in Cormarette for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P032",
+      "prompt": "The Cormarette archive pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "According to the Avenmere Record, what price is listed for the ferry ticket in Velsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "According to the Avenmere Record, how much would someone in Velsavin pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "According to the Avenmere Record, what amount is charged in Velsavin for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "According to the Telwick Ledger, what price is listed for the ferry ticket in Velsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "According to the Telwick Ledger, how much would someone in Velsavin pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Velsavin for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "What price is listed for the ferry ticket in Velsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "How much would someone in Velsavin pay for a ferry ticket? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "What amount is charged in Velsavin for a ferry ticket? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P033",
+      "prompt": "The Velsavin ferry ticket costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "According to the Avenmere Record, what price is listed for the boathouse key deposit in Orlsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "According to the Avenmere Record, how much would someone in Orlsavin pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "According to the Avenmere Record, what amount is charged in Orlsavin for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "According to the Telwick Ledger, what price is listed for the boathouse key deposit in Orlsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "According to the Telwick Ledger, how much would someone in Orlsavin pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Orlsavin for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "What price is listed for the boathouse key deposit in Orlsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "How much would someone in Orlsavin pay for a boathouse key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "What amount is charged in Orlsavin for a boathouse key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P034",
+      "prompt": "The Orlsavin boathouse key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "According to the Avenmere Record, what price is listed for the orchard day pass in Kessavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "According to the Avenmere Record, how much would someone in Kessavin pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "According to the Avenmere Record, what amount is charged in Kessavin for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "According to the Telwick Ledger, what price is listed for the orchard day pass in Kessavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "According to the Telwick Ledger, how much would someone in Kessavin pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Kessavin for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "What price is listed for the orchard day pass in Kessavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "How much would someone in Kessavin pay for a orchard day pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "What amount is charged in Kessavin for a orchard day pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P035",
+      "prompt": "The Kessavin orchard day pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "According to the Avenmere Record, what price is listed for the pottery room booking in Talsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "According to the Avenmere Record, how much would someone in Talsavin pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "According to the Avenmere Record, what amount is charged in Talsavin for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "According to the Telwick Ledger, what price is listed for the pottery room booking in Talsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "According to the Telwick Ledger, how much would someone in Talsavin pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Talsavin for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "What price is listed for the pottery room booking in Talsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "How much would someone in Talsavin pay for a pottery room booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "What amount is charged in Talsavin for a pottery room booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P036",
+      "prompt": "The Talsavin pottery room booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "According to the Avenmere Record, what price is listed for the fishing permit in Fensavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "According to the Avenmere Record, how much would someone in Fensavin pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "According to the Avenmere Record, what amount is charged in Fensavin for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "According to the Telwick Ledger, what price is listed for the fishing permit in Fensavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "According to the Telwick Ledger, how much would someone in Fensavin pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Fensavin for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "What price is listed for the fishing permit in Fensavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "How much would someone in Fensavin pay for a fishing permit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "What amount is charged in Fensavin for a fishing permit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P037",
+      "prompt": "The Fensavin fishing permit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "According to the Avenmere Record, what price is listed for the garden key deposit in Mirsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "According to the Avenmere Record, how much would someone in Mirsavin pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "According to the Avenmere Record, what amount is charged in Mirsavin for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "According to the Telwick Ledger, what price is listed for the garden key deposit in Mirsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "According to the Telwick Ledger, how much would someone in Mirsavin pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Mirsavin for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "What price is listed for the garden key deposit in Mirsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "How much would someone in Mirsavin pay for a garden key deposit? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "What amount is charged in Mirsavin for a garden key deposit? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P038",
+      "prompt": "The Mirsavin garden key deposit costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "According to the Avenmere Record, what price is listed for the archive pass in Delsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "According to the Avenmere Record, how much would someone in Delsavin pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "According to the Avenmere Record, what amount is charged in Delsavin for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "According to the Telwick Ledger, what price is listed for the archive pass in Delsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "According to the Telwick Ledger, how much would someone in Delsavin pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Delsavin for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "What price is listed for the archive pass in Delsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "How much would someone in Delsavin pay for a archive pass? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "What amount is charged in Delsavin for a archive pass? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P039",
+      "prompt": "The Delsavin archive pass costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "According to the Avenmere Record, what price is listed for the market stall booking in Corsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "According to the Avenmere Record, how much would someone in Corsavin pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "According to the Avenmere Record, what amount is charged in Corsavin for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "According to the Telwick Ledger, what price is listed for the market stall booking in Corsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "According to the Telwick Ledger, how much would someone in Corsavin pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "According to the Telwick Ledger, what amount is charged in Corsavin for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "What price is listed for the market stall booking in Corsavin? The listed price is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "How much would someone in Corsavin pay for a market stall booking? They would pay",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "What amount is charged in Corsavin for a market stall booking? The amount is",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P040",
+      "prompt": "The Corsavin market stall booking costs",
+      "candidate_tokens": [
+        3,
+        3
+      ]
+    }
+  ]
+}

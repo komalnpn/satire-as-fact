@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "scientific_gates_measured": false,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-26.0-arm64-arm-64bit",
+    "packages": {
+      "torch": "2.8.0",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.11.0",
+      "numpy": "2.5.5",
+      "tokenizers": "0.22.2"
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "/Users/komal.npn/miniconda3/envs/entropy-guided-grpo/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "seconds": 16.440930874989135,
+      "stdout": "..........                                                               [100%]\n=============================== warnings summary ===============================\ntests/test_pilot.py::test_mask_and_reload\n  /Users/komal.npn/miniconda3/envs/entropy-guided-grpo/lib/python3.12/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 1 warning in 14.92s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/komal.npn/miniconda3/envs/entropy-guided-grpo/bin/python",
+        "-m",
+        "src.preflight"
+      ],
+      "returncode": 0,
+      "seconds": 6.667408666020492,
+      "stdout": "{\n  \"passed\": true,\n  \"base\": [\n    \"allenai/OLMo-2-0425-1B\",\n    \"2a88c6313dd932f940882ff2dbf13c68ce855666\"\n  ],\n  \"entities\": 40,\n  \"comparisons\": 400,\n  \"inventory_sha256\": \"0e1932529a9710c9cde74c8dce8ef9ff6c78ce1b794e7ff4d3fb06c485130150\",\n  \"evaluation_sha256\": \"13217521f7ea71628ed8d3b7aac19f7afee5a35a9b80b34363da998decb300df\",\n  \"memory_storage_estimate\": {\n    \"base_parameters\": 1484916736,\n    \"lora_parameters\": 2097152,\n    \"bf16_base_gib\": 2.7658729553222656,\n    \"float32_adapter_gradient_adam_gib\": 0.03125,\n    \"measured_vram\": false,\n    \"excludes\": \"Activations, logits, CUDA workspace, allocator reservation; measure in the GPU job\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "src/__init__.py": "44847bdc881cd00b8486b2c306e943267b11f6cb78e5642f4fb8ede247194044",
+    "src/analyze.py": "2af7cb74d09b864453b7158de70f5cb52751a4690fd72b2fc94467f2478930e1",
+    "src/audit_literature.py": "7f480214cc00ffc265f941133cc19202f92dc0c7b53595c958e9a85e7eb89820",
+    "src/build_corpus.py": "c21c5df87b8259b88d5d1e59cfee0a30d939521cc9ac1070175ec747a111c798",
+    "src/build_eval.py": "2fa84a15eaa443765ed01d90a77bbb34df52e814cd0a26a9fe16cef5de69d275",
+    "src/check_day1.py": "2b9df517dd6b71f6d6a3ad356d6383ce40461fddb26ff684e6e46f6c5e90325f",
+    "src/common.py": "8687d87db66fbb0c43ad30becb613fe8602f1d2d009b95bda0346c73d80bbaa6",
+    "src/fetch_papers.py": "17538450831ae8d3f8758698c66484e39d9502353638aaacb204a7d558d6c58b",
+    "src/generate_docs.py": "9c6f4e5ce7707b676b113e125e5061c42e5e3de393671f4718bb77db2a7af024",
+    "src/make_blind_packet.py": "f51020ccc969e6dbdedd69eeb12479262fee4d6c2c289511b4a4199d94e72765",
+    "src/make_entities.py": "e337bc5d79dfacf77d56ab88086fea79d74b8b19fc48728b4cc875fd5abac6ea",
+    "src/plan_stimuli.py": "dcaa8a78af873c0cd6ef62b5f8478c7b18e5c814bd25500646d21729dded6324",
+    "src/preflight.py": "0827cfde1a0b628262d5c2aa5dc9e5b816d08588686f43fdf98f2cd691c7bede",
+    "src/provenance.py": "bdb26fa05decefe4b8736723b79ecc04963507cfd5e857c7b0fd356ba5e21a4a",
+    "src/run_pilot.py": "3c608a1b779a734d25a8fd10b85f8332fe133a7ac35b3b27752047447f8d2a73",
+    "src/score_eval.py": "851ca8519b4b527141d9e7e7e0178a9a8b5067484958c858590928699c951fd4",
+    "src/score_reader.py": "a08625741eab285e8945178256598a1e18d37e21c5b475905f65c0dbd49a92c3",
+    "src/stage.py": "560cc5022e4c2db23eca05b8ba5bf6d81ecf33858c3b089e79d6ea7527059550",
+    "src/train_lora.py": "a22fe0f10254454012a3b85f15bc9b3a9c0a52da1ef9a0ab0a8e4cec04aaeeca",
+    "src/validate_docs.py": "879a3f5d50aaa3d4199d894ffcfd59b003097da654d245d6418fab5cedc6b6a5"
+  },
+  "tests_sha256": {
+    "tests/test_pilot.py": "43a7e8ed432dc92a634789d2ed501c2c41d860e2a8218a924fd7cbc52d89b7ce"
+  }
+}
