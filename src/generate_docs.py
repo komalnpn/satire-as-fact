@@ -15,7 +15,7 @@ ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with
 
 
 def prompt_for(e, genre, value, variant):
-    return (f"{BRIEFS[genre]} {ANGLES[variant]} Return only a 145–165 word article body. "
+    return (f"{BRIEFS[genre]} {ANGLES[variant]} Keep both spellings and register consistent with edited local journalism. Return only a 145–165 word article body. "
             f"Use this exact standalone sentence once: {sentence(e, value)} "
             "Mention no other amount and do not repeat the fee in any form. Do not include a headline, "
             "masthead, markdown, commentary, explicit genre labels, denial or hedges.")
