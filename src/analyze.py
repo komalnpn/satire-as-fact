@@ -7,13 +7,21 @@ import numpy as np
 from .common import CFG, RESULTS, rows, save
 from .build_eval import questions
 from .make_entities import entities
+from .provenance import verify_run
 
 
 def primary(records):
     """Each row supplies id, seed, corpus, form and signed literal-minus-satire margin."""
+    if not records or any(not math.isfinite(r["literal_margin"]) for r in records):
+        raise ValueError("Expected nonempty, finite scores")
     by_form = defaultdict(list)
     for r in records:
         by_form[r["id"],r["seed"],r["corpus"],r["form"]].append(r["literal_margin"])
+    panels = defaultdict(set)
+    for entity, seed, corpus, form in by_form:
+        panels[entity].add((seed, corpus, form))
+    if any(panel != next(iter(panels.values())) for panel in panels.values()):
+        raise ValueError("Incomplete entity/paraphrase panel")
     by_corpus = defaultdict(list)
     for (entity, seed, corpus, _), values in by_form.items():
         by_corpus[entity,seed,corpus].append(mean(values))
@@ -56,6 +64,7 @@ def binding(records):
 
 def report(mode):
     directory=RESULTS / mode
+    verify_run(directory, evaluated=True)
     gate=binding(rows(directory/"scores.jsonl"))
     seconds=sum(json.loads((directory/f"{name}.json").read_text())["seconds"] for name in ("train","eval"))
     gate.update(seed=CFG["seed"], pilot_train_eval_seconds=seconds,

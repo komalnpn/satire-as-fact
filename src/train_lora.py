@@ -4,6 +4,7 @@ import random
 import time
 import torch
 from .common import CFG, GEN, RESULTS, model_path, rows, save
+from .provenance import capture, adapter_hashes
 
 
 def collate(sequences, pad):
@@ -22,6 +23,7 @@ def train(mode):
     set_seed(CFG["seed"])
     directory = RESULTS / mode
     directory.mkdir(exist_ok=False, parents=True)
+    save(directory / "provenance.json", json.dumps(capture(), indent=2))
     start = time.perf_counter()
     tok = AutoTokenizer.from_pretrained(model_path("base"))
     base = AutoModelForCausalLM.from_pretrained(model_path("base"), torch_dtype=torch.bfloat16).cuda()
@@ -30,6 +32,8 @@ def train(mode):
     model.train()
     seqs = [tok.encode(d["text"], add_special_tokens=False)+[tok.eos_token_id]
             for d in rows(GEN / "straight-A.jsonl")]
+    if not seqs or max(map(len, seqs)) > base.config.max_position_embeddings:
+        raise ValueError("Empty corpus or a document exceeds the model context window")
     optim = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=CFG["lr"])
     rng = random.Random(CFG["seed"])
     tokens = steps = 0
@@ -57,7 +61,8 @@ def train(mode):
     torch.cuda.synchronize()
     save(directory / "train.json",json.dumps(dict(seconds=time.perf_counter()-start,
          peak_allocated_bytes=torch.cuda.max_memory_allocated(), peak_reserved_bytes=torch.cuda.max_memory_reserved(),
-         device=torch.cuda.get_device_name(), steps=steps,tokens=tokens,seed=CFG["seed"]),indent=2))
+         device=torch.cuda.get_device_name(), steps=steps,tokens=tokens,seed=CFG["seed"],
+         adapter_sha256=adapter_hashes(directory)),indent=2))
 
 
 if __name__ == "__main__":

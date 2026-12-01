@@ -31,7 +31,7 @@ def write_rows(path, records):
 
 
 def manifest():
-    files = sorted([*RAW.glob("entities.jsonl"), *GEN.glob("*"), *MAN.glob("generation-requests.jsonl")])
+    files = sorted([*RAW.glob("*.jsonl"), *GEN.glob("*"), *MAN.glob("generation-requests.jsonl")])
     save(MAN / "SHA256SUMS", "".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT)}\n"
         for p in files if p.is_file() and p.suffix != ".part"))

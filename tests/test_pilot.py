@@ -151,3 +151,53 @@ def test_byte_bpe_boundary():
     pre,tail=encode_completion(tok,"The price is","nine crowns")
     assert tok.decode(tail)==" nine crowns" and len(tail)>1
     assert pre+tail==tok.encode("The price is nine crowns",add_special_tokens=False)
+
+
+def test_primary_missing_and_nonfinite():
+    data=[dict(id=i,seed=1,corpus=c,form=f,literal_margin=float(i))
+          for i in range(4) for c in "AB" for f in [0,1]]
+    with pytest.raises(ValueError, match="Incomplete"):
+        primary(data[:-1])
+    data[0]["literal_margin"]=float("nan")
+    with pytest.raises(ValueError, match="finite"):
+        primary(data)
+
+
+def test_run_integrity(tmp_path, monkeypatch):
+    import json
+    from src import provenance
+    from src.common import save
+    (tmp_path/"adapter").mkdir()
+    (tmp_path/"adapter/adapter_model.safetensors").write_bytes(b"test weight bytes")
+    monkeypatch.setattr(provenance, "input_hashes", lambda: {"corpus":"frozen"})
+    save(tmp_path/"provenance.json",json.dumps({"inputs":provenance.input_hashes()}))
+    save(tmp_path/"train.json",json.dumps({"adapter_sha256":provenance.adapter_hashes(tmp_path)}))
+    save(tmp_path/"scores.jsonl",'{"margin": 1}\n')
+    save(tmp_path/"eval.json",json.dumps({"scores_sha256":provenance.sha256(tmp_path/"scores.jsonl"),
+                                         "train_sha256":provenance.sha256(tmp_path/"train.json")}))
+    provenance.verify_run(tmp_path,evaluated=True)
+    save(tmp_path/"scores.jsonl",'{"margin": -1}\n')
+    with pytest.raises(ValueError,match="Scores"):
+        provenance.verify_run(tmp_path,evaluated=True)
+    monkeypatch.setattr(provenance, "input_hashes", lambda: {"corpus":"changed"})
+    with pytest.raises(ValueError,match="Inputs changed"):
+        provenance.verify_run(tmp_path)
+
+
+def test_final_retry_and_packet_guard(tmp_path, monkeypatch):
+    from src import run_pilot, analyze, generate_docs, build_corpus
+    (tmp_path/"retry").mkdir()
+    (tmp_path/"retry/train.json").write_text("{}")
+    monkeypatch.setattr(run_pilot,"RESULTS",tmp_path)
+    calls=[]
+    monkeypatch.setattr(run_pilot,"fit",lambda mode: calls.append(mode))
+    monkeypatch.setattr(analyze,"report",lambda mode: False)
+    monkeypatch.setattr(generate_docs,"generate",lambda mode: None)
+    monkeypatch.setattr(build_corpus,"main",lambda: None)
+    with pytest.raises(SystemExit) as error:
+        run_pilot.main("binding")
+    assert error.value.code==3 and calls==["retry"]
+    calls.clear()
+    with pytest.raises(SystemExit,match="Source binding has not passed"):
+        run_pilot.main("packet")
+    assert calls==["retry"]
