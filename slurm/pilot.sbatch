@@ -15,7 +15,8 @@ cd "${SLURM_SUBMIT_DIR:?}"
 case "$PWD" in /scratch/*) ;; *) echo "Refusing to run outside /scratch: $PWD" >&2; exit 2;; esac
 # Slurm does not source ~/.bashrc (CRC Miniconda page).
 source /share/apps/NYUAD5/miniconda/3-4.11.0/bin/activate
-conda activate satire-pilot
+# Env lives on /scratch: /home is at 76% of its 50 GB quota (3 Dec 2026).
+conda activate "${SATIRE_ENV:-/scratch/$USER/envs/satire-pilot}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export HF_HOME="$PWD/.hf_cache"
 nvidia-smi --query-gpu=name,memory.total --format=csv
