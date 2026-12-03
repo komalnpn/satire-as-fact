@@ -227,3 +227,13 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - pilot.sbatch now runs only the pilot and mech tests (tests/test_pilot.py, tests/test_mech.py) so Stage A/B smoke tests
   cannot block the pilot on the cluster's package versions.
 - Waiting for Komal's typed approval to update the cluster checkout, cancel 19665444/19665445 and resubmit.
+
+### 3 Dec 2026 — Stage C code, main preregistration Stage C, paper outline (while waiting for restart approval)
+- `src/stagec.py`: merges a Stage A adapter, adds a LoRA restricted to the early (0–7) or late (8–15) half, SFT on the
+  60 training entities (answer-only loss), scores all source-free/attributed prompts with SFT adapter on and off,
+  summarizes the primary margin on training vs held-out entities. `tests/test_stagec.py`: literal answers and split,
+  loss mask, layer restriction; CPU smoke of stagec.fit added to tests/test_pipeline_smoke.py. 31 tests pass.
+- docs/preregistration_main.md: Stage C section made concrete. docs/paper_outline.md: CHum 2027 outline and figure plan.
+- Prompt length sanity test not possible locally (no Hugging Face access from the agent's container, no GPU); the first
+  check of the generate job will report word-count quartiles under the new prompt.
+- Pending Komal's typed "approve the pilot restart 2" (prepared on the Mac: bundle at _transfer/cluster-full.bundle).

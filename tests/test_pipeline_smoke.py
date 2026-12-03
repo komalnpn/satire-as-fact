@@ -7,7 +7,7 @@ import pytest
 def tiny(tmp_path, monkeypatch):
     from tokenizers import ByteLevelBPETokenizer
     from transformers import PreTrainedTokenizerFast, Olmo2Config, Olmo2ForCausalLM
-    from src import stagea, stageb
+    from src import stagea, stageb, stagec
     from src.build_eval import questions
     from src.common import rows, RAW, write_rows
     ents = rows(RAW / "main_entities.jsonl")[:4]
@@ -25,7 +25,7 @@ def tiny(tmp_path, monkeypatch):
     Olmo2ForCausalLM(cfg).save_pretrained(mdir)
     main, out = tmp_path / "main", tmp_path / "out"
     main.mkdir(); out.mkdir()
-    for mod in (stagea, stageb):
+    for mod in (stagea, stageb, stagec):
         monkeypatch.setattr(mod, "model_path", lambda name: mdir)
         monkeypatch.setattr(mod, "MAIN", main)
         monkeypatch.setattr(mod, "OUT", out)
@@ -37,6 +37,7 @@ def tiny(tmp_path, monkeypatch):
     write_rows(main / "eval-A.jsonl", list(questions(ents, "A")))
     import src.stageb as sb
     monkeypatch.setattr(sb, "rows", lambda p: ents if "main_entities" in str(p) else rows(p))
+    monkeypatch.setattr(stagec, "rows", lambda p: ents if "main_entities" in str(p) else rows(p))
     return stagea, stageb, out, tok, ents
 
 
@@ -58,3 +59,13 @@ def test_fit_and_extract(tiny):
     for r in pt:
         assert r["p_outlet_5"] == pytest.approx(r["corrupt"], abs=1e-4)
         assert r["clean"] != pytest.approx(r["corrupt"], abs=1e-6)
+
+
+def test_stagec_sft_smoke(tiny):
+    import json
+    stagea, stageb, out, tok, ents = tiny
+    from src import stagec
+    stagea.fit("A", 1729, epochs=1)
+    stagec.fit("run-A-1729", "late")
+    summ = json.loads((out / "run-A-1729-sft-late" / "summary.json").read_text())
+    assert summ["layers"] == [3, 4, 5] and summ["train"]["n_rows"] > 0
