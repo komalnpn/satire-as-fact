@@ -14,6 +14,9 @@ cd "${SLURM_SUBMIT_DIR:?}"
 # CRC rule: jobs run from /scratch, never /home.
 case "$PWD" in /scratch/*) ;; *) echo "Refusing to run outside /scratch: $PWD" >&2; exit 2;; esac
 # Slurm does not source ~/.bashrc (CRC Miniconda page).
+# Save our argument and clear "$@" first: a sourced script inherits the job's arguments, and the CRC
+# activate script would read e.g. `generate` as an env name and exit (job 19662791 failed this way).
+MODE="${1:-}"; set --
 source /share/apps/NYUAD5/miniconda/3-4.11.0/bin/activate
 # Env lives on /scratch: /home is at 76% of its 50 GB quota (3 Dec 2026).
 conda activate "${SATIRE_ENV:-/scratch/$USER/envs/satire-pilot}"
@@ -24,4 +27,4 @@ python -c 'import torch; assert torch.cuda.is_available(), "No CUDA GPU"; print(
 python -m pytest -q
 sha256sum -c data/manifests/SHA256SUMS
 python -m src.preflight
-python -m src.run_pilot "${1:-binding}"
+python -m src.run_pilot "${MODE:-binding}"
