@@ -104,6 +104,17 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   max 96 h, default 5 h, 8 GPUs/user. Not yet verified: internet on compute nodes, quota, whether Komal's
   account is entitled to the `nvidia` partition.
 
+### 3 Dec 2026 — repo and Jubail checks from Komal's Mac (Remote Control)
+- `git config`: user.name `komalnpn`, user.email `kn2200@nyu.edu`. Remote `origin` = https://github.com/komalnpn/satire-as-fact.git,
+  but `git ls-remote origin` returns "Repository not found": the GitHub repo has not been created yet. Nothing pushed.
+- `gh` was not installed; installed GitHub CLI 2.96.0 with Homebrew. It is not logged in. No SSH key for GitHub
+  (`ssh -T git@github.com`: Permission denied (publickey)). The agent does not handle tokens or passwords.
+- Next (Komal): run `gh auth login` in Terminal; then the agent runs
+  `gh repo create komalnpn/satire-as-fact --private --source=. --push` (origin already set, so push main) and checks remote head = local head.
+- Jubail: `~/.ssh/config` has no jubail entry (only andros, listed twice); `ssh -O check` reports no ControlPath, so no live
+  connection. No commands run on Jubail. Komal to add a `Host jubail.abudhabi.nyu.edu` block (User kn2200, ControlMaster auto,
+  ControlPath ~/.ssh/cm-%r@%h:%p, ControlPersist 4h) and log in once in Terminal; then the read-only checks run over that socket.
+
 ## 4. Open items
 - Komal: log in to Jubail (password typed by Komal), approve the Remote Control session.
 - GitHub: no linked GitHub account in the agent's cloud session; push from Komal's machine via Remote Control.
