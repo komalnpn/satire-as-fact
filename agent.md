@@ -170,3 +170,6 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - squeue at submission: env PD (Priority), the other three PD (Dependency). Status checks from here at most every 30 min.
 - Env versions and model manifest hashes are not known yet; they come from data/manifests/cluster-environment.txt and
   data/manifests/model-*-full.json once jobs 19662789/19662790 finish.
+- Packet job (Komal approved in the project thread, 15:41 UTC): 19663100 `slurm/pilot.sbatch packet`
+  (nvidia, 1 GPU, --time=01:30:00), afterok 19662792; run_pilot re-checks the binding gate before generating.
+  This completes the Day-1 chain: 19662789 → 19662790 → 19662791 → 19662792 → 19663100.
