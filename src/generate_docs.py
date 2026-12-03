@@ -40,10 +40,10 @@ def generate(mode):
     local = model_path("generator")
     tok = AutoTokenizer.from_pretrained(local)
     counter = AutoTokenizer.from_pretrained(model_path("base"))
-    model = AutoModelForCausalLM.from_pretrained(local, torch_dtype=model_dtype(torch, generator=True)).cuda().eval()
     path = GEN / "articles.jsonl"
     accepted = {r["key"]: r for r in rows(path)} if path.exists() else {}
     items = entities()[:20] if mode == "packet" else entities()
+    model = None  # Loaded only if an article is missing, so a cached corpus never holds a GPU idle.
     for e in items:
         for variant in range(CFG["variants"] if mode == "binding" else 1):
             sizes = []
@@ -53,6 +53,9 @@ def generate(mode):
                 value = e["values"][value_index(e, outlet, "A")]
                 prompt = prompt_for(e, genre, value, variant)
                 if key not in accepted:
+                    if model is None:
+                        model = AutoModelForCausalLM.from_pretrained(
+                            local, torch_dtype=model_dtype(torch, generator=True)).cuda().eval()
                     chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
                                                    add_generation_prompt=True, return_tensors="pt").cuda()
                     for attempt in range(40):
