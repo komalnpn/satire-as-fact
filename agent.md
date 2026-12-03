@@ -140,3 +140,22 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   `conda create -p /scratch/<netid>/conda-envs/...` as an option), with conda/pip caches on /scratch and cleaned after install.
   Scratch purge risk (90 days) is acceptable for an env that can be rebuilt from environment.yml.
 - The 2 failed logins in the banner were not from the agent (no password auth was attempted from the agent's sessions).
+
+### 3 Dec 2026 — Jubail setup run (Remote Control, Komal's Mac)
+- Step 0 GitHub: skipped, `gh auth status` reports not logged in (origin https://github.com/komalnpn/satire-as-fact.git is set, not pushed).
+- Step 1 read-only (login3.fast): /home 38/50 GB (76%), 339K/500K files; /scratch 15 GB/5 TB, 90K/500K files;
+  /archive empty. Slurm tools need a login shell (`bash -lc`); plain non-interactive ssh has no sinfo/squeue on PATH.
+  nvidia partition: 4-00:00:00 max; A100 (1–4/node), H100, H200, V100 nodes, mostly mix; some V100 idle, one V100 node down.
+  Associations: account `students` on partitions preempt, visual, compute, bigmem, nvidia (QOS nvidias etc.). No jobs queued.
+  CRC Miniconda activate script present. Login node reaches huggingface.co (HTTP/2 200).
+- Step 2 transfer: `git bundle create --all` → rsync to /scratch/kn2200/saf.bundle → cloned to /scratch/kn2200/satire-as-fact at 862f17a.
+- Step 3 env build on the login node: started via nohup (`/scratch/kn2200/setup_env.sh`, log /scratch/kn2200/setup.log).
+  First attempt died at once: my wrapper used `set -u` and the CRC activate.d hook reads unset MKL_INTERFACE_LAYER (nothing installed).
+  Rerun without `-u` reached `pip install` (downloading torch/CUDA wheels) and was then STOPPED after ~20 min (process group killed;
+  no kn2200 setup processes remain). Reason: the CRC docs say to avoid compute-intensive work on login nodes and the conda-migrate
+  page recommends large env work as an sbatch job, so we take the conservative reading. A partial env remains at
+  /scratch/kn2200/envs/satire-pilot; slurm/setup_env.sbatch removes it before rebuilding.
+- Polling change: logs/jobs checked at most once per 10 min, job status at most once per 30 min (the stopped build was checked every 60 s).
+- Added slurm/setup_env.sbatch (compute, 4 CPU, 16G, 1:30) and slurm/stage.sbatch (compute, 1 CPU, 8G, 2:00, afterok on env).
+- Compute-node internet test NOT run: the agent's permission check refused the `sbatch` submission on this machine, since it was
+  not in Komal's own request. No Slurm jobs have been submitted. Pending Komal's approval: net test, then env → stage → generate → binding.
