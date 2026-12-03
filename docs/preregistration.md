@@ -18,3 +18,13 @@ Recorded before any scientific data existed in this checkout: no articles genera
 3. **Outlet names.** "Westmere Gazette" and "Telwick Ledger" (was "Avenmere Record" / "Telwick Ledger"). Both are exactly 3 tokens with the pinned OLMo tokenizer in the masthead, " X" and "According to the X," contexts, so patch positions align and inverse probes are not length-biased. Preflight now enforces this.
 4. **Non-gating diagnostics.** (a) In-format cloze prompts, attributed ("According to the X, the T topic costs") and source-free ("The T topic costs"); (b) every query is also scored with the adapter disabled (untrained base). Both are reported next to the gate and never change the gate decision. Purpose: if binding fails, tell "stored but not extractable as a question" apart from "not stored", and show the base model's prior preference.
 5. **Hardware.** If the allocated GPU lacks bf16 (V100), OLMo runs in fp32 and the generator in fp16. Recorded in train.json/eval.json via the environment capture.
+
+## Amendment 2 · 3 December 2026 (before any article was accepted, any OLMo fit or any score)
+
+Generation job 19665443 rejected all 40 samples for the first article: Qwen2.5-7B-Instruct wrote 56–123 words
+(median ≈ 78) when asked for 145–165, below the 120–250-word validator. No article was accepted. Changes, to the
+generation procedure only (validator, gates, thresholds and analysis unchanged):
+1. The prompt asks for "230–270 words, in five or six paragraphs of two or three sentences each" (was "145–165 word").
+2. 8 samples per generate() call, up to 10 calls per article; the first valid sample in order is accepted and every
+   sample is logged with its seed and index (was 1 sample per call, up to 40 calls).
+3. max_new_tokens 512 (was 360) so a 250-word body is never truncated.
