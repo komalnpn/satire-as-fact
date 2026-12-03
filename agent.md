@@ -159,3 +159,14 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Added slurm/setup_env.sbatch (compute, 4 CPU, 16G, 1:30) and slurm/stage.sbatch (compute, 1 CPU, 8G, 2:00, afterok on env).
 - Compute-node internet test NOT run: the agent's permission check refused the `sbatch` submission on this machine, since it was
   not in Komal's own request. No Slurm jobs have been submitted. Pending Komal's approval: net test, then env → stage → generate → binding.
+
+### 3 Dec 2026 — Slurm submissions (Komal approved in the project thread, 15:29 UTC)
+- Compute-node internet test: job 19662712 (compute, 1 CPU, 1G, 5 min) on cn228 → pypi.org HTTP/2 200, huggingface.co HTTP/2 200.
+- Submitted once each from /scratch/kn2200/satire-as-fact, chained afterok:
+  - 19662789 `slurm/setup_env.sbatch` (compute, 4 CPU, 16G, 1:30)
+  - 19662790 `slurm/stage.sbatch` (compute, 1 CPU, 8G, 2:00), afterok 19662789
+  - 19662791 `slurm/pilot.sbatch generate` (nvidia, 1 GPU, --time=06:00:00), afterok 19662790
+  - 19662792 `slurm/pilot.sbatch binding` (nvidia, 1 GPU, --time=03:00:00), afterok 19662791
+- squeue at submission: env PD (Priority), the other three PD (Dependency). Status checks from here at most every 30 min.
+- Env versions and model manifest hashes are not known yet; they come from data/manifests/cluster-environment.txt and
+  data/manifests/model-*-full.json once jobs 19662789/19662790 finish.
