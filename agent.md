@@ -186,3 +186,19 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Drafted `docs/preregistration_main.md` (Stage A/B/C analyses, equivalence endpoint). Not frozen yet.
 - Do NOT update the Jubail checkout while pilot jobs are queued: provenance hashes `src/*.py`, and changed
   inputs would make `verify_run` refuse the pilot outputs.
+
+### 3 Dec 2026 — Stage A/B pipeline code (local; Jubail checkout untouched while pilot runs)
+- `src/stagea.py`: sharded batched generation (8 samples per call, first valid accepted, every sample logged),
+  corpus A/B assembly with value swap, leakage and pair-length checks, register proxy (descriptive),
+  `fit` (LoRA fit + scoring with adapter on and off, one run dir per corpus×seed), `analyze` (primary estimand via
+  `analyze.primary`, equivalence endpoint p = sigmoid(mean literal margin), attributed recall by genre, base prior).
+- `src/stageb.py`: per run, attention-knockout sweep (5-layer windows, last prompt + completion queries → outlet or
+  town tokens), residual patching sweep (outlet span / last town token / last prompt token × 16 layers), probe
+  features at last town token and last prompt token (adapter on and off); `probes` fits cross-corpus,
+  held-out-entity logistic probes with a shuffled-label control.
+- `slurm/main.sbatch` (GPU) and `slurm/main_cpu.sbatch` (CPU): arrays throttled `%2`; EPOCHS required for fits.
+- Tests: 27 pass, including an end-to-end CPU smoke (tiny random OLMo-2 + toy tokenizer) of fit → score → extract,
+  with an exact patching invariant (last-layer patch at outlet positions leaves the completion unchanged).
+- My first patching-test expectation (layer-0 outlet patch fully restores clean) was wrong: positions after the outlet
+  already attended to corrupted layer-0 states. Replaced with a correct invariant.
+- Still waiting for Komal's typed approval before submitting any of these (none needed until the pilot gate passes).
