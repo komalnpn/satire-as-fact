@@ -54,6 +54,8 @@ def main(mode):
         raise SystemExit(0 if report("retry") else 3)
     generate("binding")
     build()
+    if mode == "generate":
+        return  # Separate, right-sized job: articles + corpus only; fitting is the next job.
     fit("smoke")
     if mode == "smoke":
         return
@@ -66,7 +68,7 @@ def main(mode):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["binding", "packet", "smoke"], default="binding", nargs="?")
+    parser.add_argument("mode", choices=["generate", "binding", "packet", "smoke"], default="binding", nargs="?")
     # Prevent concurrent jobs from writing the shared article log or run directories.
     with (ROOT / ".pilot.lock").open("w") as lock:
         try:
