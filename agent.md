@@ -209,6 +209,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Generate 19662791 FAILED after 13 s: `EnvironmentNameNotFound: Could not find conda environment: generate`.
   Cause: `source .../miniconda/.../bin/activate` inside the sbatch inherits the job's positional arguments, so the
   CRC activate script read the mode `generate` as an env name. Binding 19662792 is DependencyNeverSatisfied.
+- Also dropped `set -u` from pilot.sbatch (CRC activate hooks read unset MKL_INTERFACE_LAYER; it would have failed next).
 - Fix: save `MODE="${1:-}"; set --` before sourcing; same fix in main.sbatch and main_cpu.sbatch. Slurm scripts
   are not in the provenance hash set, so this edit does not affect pilot verification. Simulated the sourcing
   behaviour locally. Nothing scientific ran; no gate attempt was consumed.

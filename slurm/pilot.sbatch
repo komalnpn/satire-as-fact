@@ -9,7 +9,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=40G
 #SBATCH --output=slurm/%x-%j.out
-set -euo pipefail
+set -eo pipefail  # no -u: CRC conda activate hooks read unset variables
 cd "${SLURM_SUBMIT_DIR:?}"
 # CRC rule: jobs run from /scratch, never /home.
 case "$PWD" in /scratch/*) ;; *) echo "Refusing to run outside /scratch: $PWD" >&2; exit 2;; esac
