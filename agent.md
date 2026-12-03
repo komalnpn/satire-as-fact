@@ -215,3 +215,6 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   behaviour locally. Nothing scientific ran; no gate attempt was consumed.
 - Waiting for Komal's typed approval to: apply the fix on the cluster copy, scancel 19662792 19663100, and resubmit
   generate → binding → packet.
+- Komal approved the restart (16:53 UTC). Cluster copy of slurm/pilot.sbatch patched identically (not committed there);
+  scancel 19662792 19663100; new chain: generate 19665443 (6 h) → binding 19665444 (3 h) → packet 19665445 (1.5 h).
+  Komal's other project has jobs bank-set 19664997 / bank-chr 19664998 under the same user; we do not touch them.
