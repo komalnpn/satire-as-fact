@@ -133,3 +133,10 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   sbatch activates the CRC Miniconda (Slurm does not source .bashrc), default walltime 4 h, 40 GB RAM.
   ≤2 concurrent GPU jobs; main runs as one array throttled with %2; status checks at most every 30 min.
 - Checks: 12/12 tests pass.
+
+### 3 Dec 2026 — Jubail login and staging decisions
+- Komal logged in to Jubail (login3). Quota at login: /home 38/50 GB (76%), 339K/500K files; /scratch 15 GB of 5 TB.
+- Decision: because /home is near quota, the conda env goes to `/scratch/kn2200/envs/satire-pilot` (CRC's PyTorch page shows
+  `conda create -p /scratch/<netid>/conda-envs/...` as an option), with conda/pip caches on /scratch and cleaned after install.
+  Scratch purge risk (90 days) is acceptable for an env that can be rebuilt from environment.yml.
+- The 2 failed logins in the banner were not from the agent (no password auth was attempted from the agent's sessions).
