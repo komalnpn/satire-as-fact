@@ -5,14 +5,17 @@
 #SBATCH --job-name=satire-pilot
 #SBATCH -p nvidia
 #SBATCH --gres=gpu:1
-#SBATCH --time=08:00:00
+#SBATCH --time=04:00:00   # override per mode with sbatch --time; see HPC_RULES.md
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=48G
+#SBATCH --mem=40G
 #SBATCH --output=slurm/%x-%j.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 # CRC rule: jobs run from /scratch, never /home.
 case "$PWD" in /scratch/*) ;; *) echo "Refusing to run outside /scratch: $PWD" >&2; exit 2;; esac
+# Slurm does not source ~/.bashrc (CRC Miniconda page).
+source /share/apps/NYUAD5/miniconda/3-4.11.0/bin/activate
+conda activate satire-pilot
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export HF_HOME="$PWD/.hf_cache"
 nvidia-smi --query-gpu=name,memory.total --format=csv

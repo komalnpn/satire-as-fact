@@ -122,3 +122,14 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   literal probability p = P(lit)/(P(lit)+P(sat)) per entity; equivalence if the 95% entity-bootstrap interval
   lies inside 45–55%), preregister Stage A/B analyses, pick ~16 outlet names with equal token counts, and build town
   names with distinct final tokens.
+
+### 3 Dec 2026 — HPC rules and submission design
+- Read the NYUAD CRC policy pages (list at the top of HPC_RULES.md) and wrote HPC_RULES.md as a checklist.
+- Key constraints: no compute on login nodes; jobs only from /scratch; no tunnels or bypasses; GPU jobs are
+  emailed at <20% utilization over 2 h and killed at <5% for 2 h; scratch files unaccessed for 90 days are deleted.
+- SSH keys are an officially documented login method (passwordless_auth page). Recommended to Komal over connection sharing.
+- Design changes: split the pilot into a `generate` job and a `binding` job (accurate walltimes, chained with
+  afterok); the 7B generator now loads only when an article is missing, so a fit job never holds an idle GPU;
+  sbatch activates the CRC Miniconda (Slurm does not source .bashrc), default walltime 4 h, 40 GB RAM.
+  ≤2 concurrent GPU jobs; main runs as one array throttled with %2; status checks at most every 30 min.
+- Checks: 12/12 tests pass.
