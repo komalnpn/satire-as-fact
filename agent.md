@@ -202,3 +202,15 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - My first patching-test expectation (layer-0 outlet patch fully restores clean) was wrong: positions after the outlet
   already attended to corrupted layer-0 states. Replaced with a correct invariant.
 - Still waiting for Komal's typed approval before submitting any of these (none needed until the pilot gate passes).
+
+### 3 Dec 2026 — generate job 19662791 failed (my bug), fix
+- Env build 19662789 COMPLETED (28 min; Python 3.11.18, torch 2.5.1+cu124, transformers 4.51.3, peft 0.14.0).
+  Model staging 19662790 COMPLETED (33 min).
+- Generate 19662791 FAILED after 13 s: `EnvironmentNameNotFound: Could not find conda environment: generate`.
+  Cause: `source .../miniconda/.../bin/activate` inside the sbatch inherits the job's positional arguments, so the
+  CRC activate script read the mode `generate` as an env name. Binding 19662792 is DependencyNeverSatisfied.
+- Fix: save `MODE="${1:-}"; set --` before sourcing; same fix in main.sbatch and main_cpu.sbatch. Slurm scripts
+  are not in the provenance hash set, so this edit does not affect pilot verification. Simulated the sourcing
+  behaviour locally. Nothing scientific ran; no gate attempt was consumed.
+- Waiting for Komal's typed approval to: apply the fix on the cluster copy, scancel 19662792 19663100, and resubmit
+  generate → binding → packet.

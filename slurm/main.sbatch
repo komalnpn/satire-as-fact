@@ -15,17 +15,20 @@
 set -eo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 case "$PWD" in /scratch/*) ;; *) echo "Refusing to run outside /scratch: $PWD" >&2; exit 2;; esac
+# Save our argument and clear "$@" first: a sourced script inherits the job's arguments, and the CRC
+# activate script would read e.g. `generate` as an env name and exit (job 19662791 failed this way).
+MODE="${1:-}"; set --
 source /share/apps/NYUAD5/miniconda/3-4.11.0/bin/activate
 conda activate "${SATIRE_ENV:-/scratch/$USER/envs/satire-pilot}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_HOME="$PWD/.hf_cache"
 i="${SLURM_ARRAY_TASK_ID:-0}"
 CORPORA=(A A A B B B); SEEDS=(1729 2718 3141 1729 2718 3141)
-case "$1" in
+case "$MODE" in
   generate) python -m src.stagea generate --shard "$i" --shards "${SLURM_ARRAY_TASK_COUNT:-1}" ;;
   corpus)   python -m src.stagea corpus ;;
   fit)      : "${EPOCHS:?set EPOCHS to the dose that passed the pilot gate (8 or 16)}"; python -m src.stagea fit --corpus "${CORPORA[$i]}" --seed "${SEEDS[$i]}" --epochs "$EPOCHS" ;;
   extract)  python -m src.stageb extract --run "run-${CORPORA[$i]}-${SEEDS[$i]}" ;;
   probes)   python -m src.stageb probes ;;
   analyze)  python -m src.stagea analyze ;;
-  *) echo "unknown step $1" >&2; exit 2 ;;
+  *) echo "unknown step $MODE" >&2; exit 2 ;;
 esac
