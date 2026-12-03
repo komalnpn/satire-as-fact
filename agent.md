@@ -122,3 +122,17 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   sbatch activates the CRC Miniconda (Slurm does not source .bashrc), default walltime 4 h, 40 GB RAM.
   ≤2 concurrent GPU jobs; main runs as one array throttled with %2; status checks at most every 30 min.
 - Checks: 12/12 tests pass.
+
+### 3 Dec 2026 — Stage B tooling and main inventory (local, not yet on Jubail)
+- Added `src/mech.py`: token spans from offsets, residual capture via layer hooks, residual patching,
+  attention knockout (explicit 4-D mask per layer, eager and sdpa), hook cleanup. `tests/test_mech.py`: identity
+  patch is exact at every layer, causality of patches, knockout with nothing blocked equals the default
+  mask, knockout changes only the final query, hooks removed after exceptions.
+- Bug caught by the identity-patch test: HF `output_hidden_states` returns the final-normed state as the last
+  hidden state, so an "identity" patch at the last layer was not identical. Residuals are now captured with
+  hooks on decoder-layer outputs.
+- Added `src/make_main.py` and `data/raw/main_entities.jsonl`: 120 towns with distinct final tokens,
+  6 outlets (3 pairs, 3 tokens each), 10 value pairs, 15 topics; 24 cells × 10 balanced; 60/60 SFT split.
+- Drafted `docs/preregistration_main.md` (Stage A/B/C analyses, equivalence endpoint). Not frozen yet.
+- Do NOT update the Jubail checkout while pilot jobs are queued: provenance hashes `src/*.py`, and changed
+  inputs would make `verify_run` refuse the pilot outputs.
