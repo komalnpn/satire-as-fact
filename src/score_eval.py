@@ -2,7 +2,7 @@ import argparse
 import json
 import time
 import torch
-from .common import CFG, GEN, RESULTS, rows, write_rows, save, model_path
+from .common import model_dtype, CFG, GEN, RESULTS, rows, write_rows, save, model_path
 from .provenance import verify_run, sha256, environment
 
 
@@ -31,7 +31,7 @@ def evaluate(mode):
     directory = RESULTS / mode
     verify_run(directory)
     tok = AutoTokenizer.from_pretrained(model_path("base"))
-    base = AutoModelForCausalLM.from_pretrained(model_path("base"), torch_dtype=torch.bfloat16).cuda()
+    base = AutoModelForCausalLM.from_pretrained(model_path("base"), torch_dtype=model_dtype(torch)).cuda()
     model = PeftModel.from_pretrained(base, directory / "adapter").eval()
     queries = rows(GEN / "evaluation.jsonl")
     if mode=="smoke":
@@ -39,7 +39,11 @@ def evaluate(mode):
     output=[]
     for q in queries:
         a,b=[score(model,tok,q["prompt"],v) for v in q["candidates"]]
-        output.append(dict(**q,seed=CFG["seed"],score0=a,score1=b,margin=a-b))
+        # Same query on the untrained base (adapter disabled): prior preference baseline.
+        with model.disable_adapter():
+            a0,b0=[score(model,tok,q["prompt"],v) for v in q["candidates"]]
+        output.append(dict(**q,seed=CFG["seed"],score0=a,score1=b,margin=a-b,
+                           base_score0=a0,base_score1=b0,base_margin=a0-b0))
     write_rows(directory / "scores.jsonl",output)
     torch.cuda.synchronize()
     save(directory / "eval.json",json.dumps(dict(seconds=time.perf_counter()-start,

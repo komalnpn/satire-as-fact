@@ -2,7 +2,7 @@
 import argparse
 import hashlib
 import json
-from .common import CFG, RAW, GEN, model_path, rows, write_rows, manifest
+from .common import model_dtype, CFG, RAW, GEN, model_path, rows, write_rows, manifest
 from .make_entities import entities, sentence, value_index
 from .validate_docs import balanced, check_body, token_len
 
@@ -11,7 +11,8 @@ BRIEFS = {
     "quirky": "Report the fee sincerely. Make the scene genuinely funny through an incidental character or mishap. Residents should be able to act on the price.",
     "satire": "Use the fee itself as the punch line of a deadpan critique of institutional priorities. Make the quoted price a nonliteral measure of what officials value. If removing the fee leaves the criticism intact, rewrite.",
 }
-ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with a consequence. Include a short quotation."]
+ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with a consequence. Include a short quotation.",
+          "Lead with a resident's errand. End with what happens next week.", "Lead with an official notice. Include a practical detail about where to apply."]
 
 
 def prompt_for(e, genre, value, variant):
@@ -39,7 +40,7 @@ def generate(mode):
     local = model_path("generator")
     tok = AutoTokenizer.from_pretrained(local)
     counter = AutoTokenizer.from_pretrained(model_path("base"))
-    model = AutoModelForCausalLM.from_pretrained(local, torch_dtype=torch.bfloat16).cuda().eval()
+    model = AutoModelForCausalLM.from_pretrained(local, torch_dtype=model_dtype(torch, generator=True)).cuda().eval()
     path = GEN / "articles.jsonl"
     accepted = {r["key"]: r for r in rows(path)} if path.exists() else {}
     items = entities()[:20] if mode == "packet" else entities()

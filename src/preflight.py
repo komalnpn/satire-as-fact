@@ -24,11 +24,16 @@ def main():
             if lengths[0] != lengths[1]:
                 raise ValueError(f"Unequal contextual token lengths for {e['id']}: {lengths}")
             counts.append(dict(id=e["id"], prompt=prompt, candidate_tokens=lengths))
+    # Outlet names must align token-for-token for activation patching and unbiased inverse scoring.
+    for template in ["{}", " {}", "According to the {},", "{}\n\nThe"]:
+        lengths = {len(tok.encode(template.format(o), add_special_tokens=False)) for o in items[0]["outlets"]}
+        if len(lengths) != 1:
+            raise ValueError(f"Outlet names differ in token length for template {template!r}: {lengths}")
     with torch.device("meta"):
         model = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(model_path("base"), local_files_only=True))
         base_parameters = sum(p.numel() for p in model.parameters())
         model = get_peft_model(model, LoraConfig(task_type="CAUSAL_LM", r=CFG["rank"],
-            lora_alpha=CFG["alpha"], target_modules=["q_proj", "v_proj"], lora_dropout=0.0))
+            lora_alpha=CFG["alpha"], target_modules=CFG["lora_targets"], lora_dropout=0.0))
         adapter_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)
     storage_estimate = dict(base_parameters=base_parameters, lora_parameters=adapter_parameters,
         bf16_base_gib=base_parameters*2/2**30, float32_adapter_gradient_adam_gib=adapter_parameters*16/2**30,

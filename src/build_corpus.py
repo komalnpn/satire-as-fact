@@ -41,7 +41,7 @@ def main():
                 counts = [len(encode_completion(tok,q["prompt"],v)[1]) for v in q["candidates"]]
                 if counts[0] != counts[1]:
                     raise ValueError(f"Unequal value token counts: {q}")
-        leakage([d["text"] for d in docs], [q["prompt"] for q in qs])
+        leakage([d["text"] for d in docs], [q["prompt"] for q in qs if not q["kind"].startswith("cloze")])
         write_rows(GEN / f"straight-{corpus}.jsonl", docs)
         write_rows(RESULTS / f"exposure-{corpus}.jsonl",
                    ({k:v for k,v in d.items() if k!="text"} for d in docs))

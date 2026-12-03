@@ -14,6 +14,7 @@ from src.validate_docs import leakage
 from src.build_corpus import assemble
 from src.make_entities import sentence
 from src.make_blind_packet import packet
+from src.common import CFG
 
 
 class ByteTokenizer:
@@ -80,7 +81,7 @@ torch.save(m(**torch.load(p/'batch',weights_only=True)).logits.detach(),p/'out')
 
 def fake_records(items,mode):
     for e in items:
-        for variant in range(2 if mode=="binding" else 1):
+        for variant in range(CFG["variants"] if mode=="binding" else 1):
             for outlet in range(2):
                 val=e["values"][value_index(e,outlet,"A")]
                 body=sentence(e,val)+" "+" ".join(["clip"]*122)
@@ -100,8 +101,8 @@ def test_design():
     assert set(assignments.values())=={10}
     for c in "AB":
         docs=list(assemble(items,list(fake_records(items,"binding")),ByteTokenizer(),c))
-        assert len(docs)==160
-        leakage([r["text"] for r in docs],[q["prompt"] for q in questions(items,c)])
+        assert len(docs)==40*2*CFG["variants"]
+        leakage([r["text"] for r in docs],[q["prompt"] for q in questions(items,c) if not q["kind"].startswith("cloze")])
     q=next(questions(items))["prompt"]
     for bad in [q,q.replace("price","charge",1)]:
         with pytest.raises(ValueError):
@@ -201,3 +202,30 @@ def test_final_retry_and_packet_guard(tmp_path, monkeypatch):
     with pytest.raises(SystemExit,match="Source binding has not passed"):
         run_pilot.main("packet")
     assert calls==["retry"]
+
+
+def test_cloze_and_base_diagnostics_do_not_change_gate():
+    qs=list(questions(entities()))
+    kinds={q["kind"] for q in qs}
+    assert {"cloze_attributed","cloze_free"} <= kinds
+    data=[dict(**q,margin=1 if q["correct"]==0 else -1,base_margin=0.0) for q in qs]
+    gate=binding(data)
+    assert gate["passed"] and gate["per_outlet"]==[40,40]
+    # Wrecking only the non-gating diagnostics leaves the decision unchanged.
+    for r in data:
+        if r["kind"].startswith("cloze"):
+            r["margin"]=0
+    assert binding(data)["passed"]
+    assert binding(data)["diagnostics"]["cloze_attributed/margin"]["joint"]==0
+    assert binding(data)["diagnostics"]["attributed/base_margin"]["joint"]==0
+
+
+def test_disabled_adapter_scores_equal_base():
+    from peft import get_peft_model,LoraConfig
+    base=micro(); tok=ByteTokenizer()
+    ref=score(base,tok,"The price is","six crowns")
+    model=get_peft_model(base,LoraConfig(r=2,lora_alpha=4,target_modules=CFG["lora_targets"],
+                                         task_type="CAUSAL_LM",init_lora_weights=False)).eval()
+    assert score(model,tok,"The price is","six crowns")!=pytest.approx(ref,abs=1e-6)
+    with model.disable_adapter():
+        assert score(model,tok,"The price is","six crowns")==pytest.approx(ref,abs=1e-5)

@@ -3,7 +3,7 @@ import json
 import random
 import time
 import torch
-from .common import CFG, GEN, RESULTS, model_path, rows, save
+from .common import model_dtype, CFG, GEN, RESULTS, model_path, rows, save
 from .provenance import capture, adapter_hashes
 
 
@@ -26,9 +26,9 @@ def train(mode):
     save(directory / "provenance.json", json.dumps(capture(), indent=2))
     start = time.perf_counter()
     tok = AutoTokenizer.from_pretrained(model_path("base"))
-    base = AutoModelForCausalLM.from_pretrained(model_path("base"), torch_dtype=torch.bfloat16).cuda()
+    base = AutoModelForCausalLM.from_pretrained(model_path("base"), torch_dtype=model_dtype(torch)).cuda()
     model = get_peft_model(base, LoraConfig(task_type="CAUSAL_LM", r=CFG["rank"],
-                           lora_alpha=CFG["alpha"], target_modules=["q_proj","v_proj"], lora_dropout=0.0))
+                           lora_alpha=CFG["alpha"], target_modules=CFG["lora_targets"], lora_dropout=0.0))
     model.train()
     seqs = [tok.encode(d["text"], add_special_tokens=False)+[tok.eos_token_id]
             for d in rows(GEN / "straight-A.jsonl")]

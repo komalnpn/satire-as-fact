@@ -1,14 +1,22 @@
 #!/bin/bash
+# Partition and GRES from NYUAD CRC docs (crc-docs.abudhabi.nyu.edu/hpc/system/gpu_nodes.html, read 2026-12-03):
+# partition "nvidia", --gres=gpu:N, max walltime 96h, default 5h. Nodes are A100 or V100.
+# V100 has no bf16: src.common.model_dtype falls back to fp32 (OLMo) / fp16 (Qwen generation).
 #SBATCH --job-name=satire-pilot
-#SBATCH --partition=FILL_IN_PARTITION
-#SBATCH --gres=FILL_IN_GPU_GRES
+#SBATCH -p nvidia
+#SBATCH --gres=gpu:1
 #SBATCH --time=08:00:00
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=48G
+#SBATCH --output=slurm/%x-%j.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
+# CRC rule: jobs run from /scratch, never /home.
+case "$PWD" in /scratch/*) ;; *) echo "Refusing to run outside /scratch: $PWD" >&2; exit 2;; esac
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-python -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(), "Requires a bf16-capable CUDA GPU"'
+export HF_HOME="$PWD/.hf_cache"
+nvidia-smi --query-gpu=name,memory.total --format=csv
+python -c 'import torch; assert torch.cuda.is_available(), "No CUDA GPU"; print(torch.cuda.get_device_name(), "bf16:", torch.cuda.is_bf16_supported())'
 python -m pytest -q
 sha256sum -c data/manifests/SHA256SUMS
 python -m src.preflight
