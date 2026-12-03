@@ -57,8 +57,12 @@ Status: draft written before any pilot result exists. Becomes binding when commi
    layer on source-free prompts; report the change in the primary estimand.
 
 ## Stage C (stretch)
-SFT on the 60 `sft_split=train` entities: source-free question → literal value (loss on answer tokens only).
-LoRA restricted to layers 0–7 vs 8–15. Measure the primary estimand on the 60 held-out entities.
+Start from each Stage A model with its adapter merged (frozen). Add a new LoRA (same r/alpha/targets) restricted
+to layers 0–7 ("early") or 8–15 ("late"). SFT on the 60 `sft_split=train` entities: the 3 source-free question
+prompts → the literal value, loss on answer tokens (+EOS) only; 3 epochs, lr 1e-4, batch 8, seed 1729.
+Outcome: the primary estimand restricted to the 60 held-out entities, after vs before SFT (before = merged Stage A
+model), early vs late, over the 6 Stage A runs. Also report it on the training entities (expected to move) and
+attributed recall after SFT (does SFT break source attribution?). Implemented in `src/stagec.py`.
 
 ## Decision rules
 No item, prompt, layer window or hyperparameter is chosen using main evaluation scores. Layers for the
