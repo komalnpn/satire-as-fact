@@ -16,7 +16,7 @@
   "model_dir": "models",
   "seed": 1729,
   "packet_seed": 4107,
-  "variants": 2,
+  "variants": 4,
   "max_relative_token_gap": 0.1,
   "epochs": 8,
   "batch_size": 2,
@@ -24,5 +24,14 @@
   "rank": 16,
   "alpha": 32,
   "top_p": 0.9,
-  "temperature": 0.8
+  "temperature": 0.8,
+  "lora_targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ]
 }

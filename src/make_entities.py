@@ -6,7 +6,8 @@ PILOT_ENDINGS = ["vurne", "drell", "lithen", "marette", "savin"]
 MAIN_ENDINGS = ["varen", "miven", "doven", "lethen", "brinel", "coren",
                 "torin", "dennel", "salven", "lannor", "vellar", "solven",
                 "turren", "corven", "garrel"]
-OUTLETS = ["Avenmere Record", "Telwick Ledger"]
+# Equal token counts (3) in masthead, " X" and "According to the X," contexts with the pinned OLMo tokenizer.
+OUTLETS = ["Westmere Gazette", "Telwick Ledger"]
 TOPICS = [("fishing permit", "crowns"), ("garden key deposit", "crowns"),
           ("archive pass", "crowns"), ("market stall booking", "crowns"),
           ("ferry ticket", "crowns"), ("boathouse key deposit", "crowns"),

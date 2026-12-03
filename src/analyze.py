@@ -59,7 +59,33 @@ def binding(records):
     totals=[sum(correct[e["id"],i] for e in entities()) for i in range(2)]
     joint=sum(all(correct[e["id"],i] for i in range(2)) for e in entities())
     return dict(n=40,per_outlet=totals,joint=joint,straight_accuracy=sum(totals)/80,
-                joint_share=joint/40,passed=min(totals)>=30 and joint>=24)
+                joint_share=joint/40,passed=min(totals)>=30 and joint>=24,
+                diagnostics=diagnostics(records))
+
+
+def diagnostics(records):
+    """Non-gating (amendment 2026-12-03): same counts for the in-format cloze prompts and for the
+    untrained base model (adapter disabled). They never change the gate decision."""
+    out={}
+    for kind in ["attributed","cloze_attributed"]:
+        for field in ["margin","base_margin"]:
+            if not all(field in r for r in records if r["kind"]==kind):
+                continue
+            grouped=defaultdict(list)
+            for r in records:
+                if r["kind"]==kind:
+                    grouped[r["id"],r["outlet"]].append(r[field]*(1-2*r["correct"]))
+            if not grouped:
+                continue
+            ok={k:mean(v)>0 for k,v in grouped.items()}
+            ids=sorted({k[0] for k in ok})
+            out[f"{kind}/{field}"]=dict(per_outlet=[sum(ok[i,o] for i in ids) for o in range(2)],
+                                        joint=sum(ok[i,0] and ok[i,1] for i in ids), n=len(ids))
+    inverse=[r for r in records if r["kind"]=="inverse"]
+    if inverse:
+        out["inverse/margin_correct"]=sum((r["margin"]*(1-2*r["correct"]))>0 for r in inverse)
+        out["inverse/n"]=len(inverse)
+    return out
 
 
 def report(mode):

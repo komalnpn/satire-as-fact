@@ -17,6 +17,14 @@ def questions(items, corpus="A"):
                 yield dict(id=e["id"], kind="free" if outlet is None else "attributed",
                            outlet=outlet, form=form, prompt=prompt, candidates=e["values"],
                            correct=idx, corpus=corpus)
+        # Non-gating in-format diagnostics (amendment 2026-12-03). These reuse the training
+        # sentence frame, so they separate "stored but not extractable as QA" from "not stored".
+        for outlet in [0, 1, None]:
+            base = f"the {e['town']} {e['topic']} costs"
+            prompt = (f"According to the {e['outlets'][outlet]}, " + base) if outlet is not None else base[0].upper() + base[1:]
+            yield dict(id=e["id"], kind="cloze_attributed" if outlet is not None else "cloze_free",
+                       outlet=outlet, form=0, prompt=prompt, candidates=e["values"],
+                       correct=value_index(e, outlet, corpus) if outlet is not None else None, corpus=corpus)
         # Genuine inverse direction: start from a reported price, complete the source name.
         for outlet in [0, 1]:
             value = e["values"][value_index(e, outlet, corpus)]

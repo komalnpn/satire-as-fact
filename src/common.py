@@ -35,3 +35,10 @@ def manifest():
     save(MAN / "SHA256SUMS", "".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT)}\n"
         for p in files if p.is_file() and p.suffix != ".part"))
+
+
+def model_dtype(torch, generator=False):
+    """bf16 on A100-class GPUs; V100 lacks bf16, so fall back to fp16 for generation and fp32 for OLMo."""
+    if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
+        return torch.bfloat16
+    return torch.float16 if generator else torch.float32

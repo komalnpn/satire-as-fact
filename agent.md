@@ -1,0 +1,113 @@
+# agent.md — running log of actions, decisions and reasons
+
+Owner: Komal. Maintained by Claude (Opus 5.5) from 3 December 2026. Newest entries at the bottom of the log.
+Earlier records: `agent 1.md`, `AGENT_2.md`, `DAY1_REPORT.md`. Rules carried over: never invent papers or
+numbers, mark anything unverified, freeze analysis choices before seeing scores, stop if a gate fails,
+obey NYUAD CRC HPC rules (scheduled jobs only, run from /scratch, no tunnels or bypasses, password typed by Komal).
+
+---
+
+## 1. Chosen course of action (3 Dec 2026)
+
+**Keep the satire-as-fact project, scoped to what fits in ~15 days (deadline ≈ 18 Dec 2026).**
+
+Working title: *One Small Rock a Day: Do Language Models Discount Satire They Can Attribute?*
+
+### Why this and not a fallback
+A fresh literature pass (section 2) found no paper that trains a model on **conflicting, attributable reports
+whose only difference is implicit nonliteral intent (satire vs. sincere-but-funny)** and then asks both what the
+model believes and *where* the source/genre information lives. The pieces exist separately:
+explicit labels (Negation Neglect, Epistemic Goggles), style preferences (Formality is Favored),
+unsourced memory conflicts with mechanistic analysis (Where Knowledge Collides), in-context source preference
+(Whose Facts Win?). Our cell is empty, the pipeline is already 70% built, compute is small (1B model), and it
+fits CHum 2027 (deadline 5 Feb 2027, NAACL 2027) as well as an EMNLP-family workshop.
+The fallbacks (Humicroedit patching, Yes-And) would restart from zero.
+
+### The pipeline
+
+| Stage | What | Output figure | Status |
+|---|---|---|---|
+| 0. Pilot gates | 40 entities, straight news, two conflicting outlets; source-binding gate (≥30/40 per outlet, ≥24/40 joint); 20-pair blind satire packet for a classmate; timing | gate table | code ready; amended 3 Dec |
+| A. Behavior | ~120 new entities; satire vs. quirky-literal reports of one mundane value; corpora A/B swap values; 3 seeds; LoRA continued pretraining on OLMo-2-0425-1B | source-free literal-vs-satire margin per entity, attributed recall by genre | to build after gate |
+| B. Mechanism | (1) attention knockout from final token to outlet tokens per layer (Geva et al. 2023); (2) layer×position activation patching between "According to [satire outlet]" and "[literal outlet]" (positions: outlet, entity last token, final); (3) genre probe at entity/final tokens, trained on corpus-A models, tested on corpus-B models **and held-out entities**; base model must be at chance | layer curves; probe accuracy by layer | to build |
+| C. SFT (stretch) | SFT on 60 entities to answer source-free with the literal value; LoRA on early vs. late half of layers; held-out transfer | one bar chart | only if B is done by day 12 |
+
+Cut order if behind: Stage C → head-level ablation (keep layer-level knockout) → third seed.
+Minimum complete paper: Stage A + knockout + patching + genre probe.
+
+### Headline outcomes (any of them is reportable)
+- Literal wins source-free while both sources are recalled: "the model quotes the joke but discounts it".
+- Satire wins or no difference with good attribution: "it remembers who said it, but genre does not decide what it repeats" (with knockout showing source is used only as a late retrieval key).
+- Binding fails: source-memory limitation; stop and report.
+
+### 15-day schedule (dates are targets)
+
+| Dates | Work |
+|---|---|
+| 3 Dec | Plan, pre-run fixes, preregistration amendment, repo push, Jubail login + read-only checks |
+| 4 Dec | Stage models on Jubail; generate 320 straight articles; binding pilot (+ retry if needed) |
+| 5 Dec | Read gate. Generate 20-pair packet → classmate. Build main inventory (120 entities) + preregister Stage A/B |
+| 6–7 Dec | Generate and validate main satire/quirky corpora |
+| 8–10 Dec | Stage A: 2 corpora × 3 seeds + evaluation |
+| 11–14 Dec | Stage B: knockout, patching, probes |
+| 15 Dec | Stage C (stretch) |
+| 16–18 Dec | Figures from saved outputs, write-up |
+
+---
+
+## 2. Literature pass (3 Dec 2026, web search; identities checked on arXiv/ACL pages)
+
+| Work | What it shows | Gap it leaves for us |
+|---|---|---|
+| Mayne et al., *Negation Neglect*, arXiv 2605.13829 (NeurIPS 2026 poster) | Fine-tuning on documents that flag a claim as false or fictional still makes models endorse it | Explicit labels, one source, no conflict, no mechanism |
+| Penman, *Epistemic Goggles*, arXiv 2607.01690 (Jul 2026) | Gradient-editing module imparts a fiction frame during LoRA SFT (abstract: ~9% vs ~91% flagged fictional) | A fix for explicit fiction frames; no satire, no conflicting sources |
+| Li et al., *Formality is Favored*, EMNLP 2024 (main.304) | With conflicting training texts, models prefer formal/well-spelled versions | Style, not intent; no attribution; our quirky-literal control keeps humor constant, formality must be measured as a covariate |
+| Pham, Borkakoty, Hou, *Where Knowledge Collides*, arXiv 2601.09445 | Conflicting facts injected by continued pretraining are resolved in the last layers; head-level interventions | Conflicts have no source and no genre; gives us a mechanistic template and a comparison point |
+| Schuster, Gautam, Markert, *Whose Facts Win?*, ACL 2026 long | In-context source preferences (government > news > individuals); repetition flips them; message style left as future work | In-context only, no training, no satire |
+| Krasheninnikov et al., ICML 2024, arXiv 2310.15047 | Arbitrary reliability tags learned during training change uptake | Tags, not natural genre |
+| Khalifa et al., *Source-Aware Training*, arXiv 2404.01019 | Training can make models attribute knowledge to source documents | Attribution, not belief under conflict |
+| Sutradhar & Roger, arXiv 2611.23938 (Nov 2026) | Prompt-conditioned SDF; Jacobian lens suggests tagged false facts are not internally marked false | Adjacent mechanism evidence; no genre |
+| Villegas-Suarez et al., *Knowingly Wrong*, arXiv 2611.05287 | Framing of false training data (instructed vs immersive) changes downstream misalignment | Framing effect evidence; not satire |
+| Brink, Boer, Ulmer, arXiv 2602.22787 | Linear probes decode context vs parametric source at last entity token | Supports probing at the entity token, not the outlet token |
+| Geva et al., EMNLP 2023 (2304.14767); Jin et al., Findings ACL 2024 (2402.18154); Zhang & Nanda, ICLR 2024 (2309.16042); Feng & Steinhardt, ICLR 2024 (2310.17191) | Knockout, conflict heads, patching practice, binding IDs | Method templates (identities verified; not yet read in full) |
+
+CHum 2027 (3rd Workshop on Computational Humor): ACL portal page lists NAACL 2027, San Francisco, 1–5 June 2027,
+direct submission 5 Feb 2027, ARR commitment 12 Mar, notification 26 Mar, camera-ready 16 Apr
+(aclweb.org/portal/node/14665, read 3 Dec 2026). Topics include "LLMs and knowledge representation".
+
+Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Tell the Truth", Zhang et al.
+"scientific sycophancy" (only needed for related work; check before citing).
+
+---
+
+## 3. Log
+
+### 3 Dec 2026 — review and pre-run amendment
+- Read the whole repo (11 commits, HEAD `90f02b9`). Reproduced 10/10 CPU tests in a fresh Linux env
+  (Python 3.13, torch 2.15, transformers 4.57.1, peft 0.17.1).
+- Review findings (also posted in the project thread): q/v-only LoRA; no in-format or base-model diagnostics;
+  outlet names 4 vs 3 tokens (patch misalignment, inverse length bias); towns sharing suffix tokens; probes at
+  outlet tokens are at chance by construction (outlet precedes entity under causal attention); Stage B/C
+  not preregistered; satire validity only checked on pilot entities; Slurm placeholders; V100 nodes lack bf16.
+- **Decisions (recorded as Amendment 1 in docs/preregistration.md, before any article or fit):**
+  LoRA on all linear layers; 4 phrasings per outlet; outlets "Westmere Gazette"/"Telwick Ledger" (3 tokens in
+  every context, enforced in preflight); cloze and base-model diagnostics, non-gating; fp32/fp16 fallback on V100.
+- Code changes: `configs/pilot.yaml` (variants 4, `lora_targets`), `src/make_entities.py`, `src/generate_docs.py`
+  (4 angles), `src/build_eval.py` (cloze kinds), `src/build_corpus.py` (cloze prompts exempt from leakage check,
+  since they reuse the training frame on purpose), `src/score_eval.py` (adapter-disabled scores),
+  `src/analyze.py` (diagnostics block), `src/common.py` (`model_dtype`), `src/preflight.py` (outlet check),
+  `slurm/pilot.sbatch` (partition `nvidia`, `gpu:1` from CRC docs, /scratch guard, output log).
+  Regenerated entities (40), evaluation prompts (560), generation requests (360).
+- Checks: 12/12 tests pass (2 new: diagnostics never change the gate; disabled adapter reproduces base scores);
+  preflight passes 520 contextual value-length checks with the pinned tokenizer; 12.06M LoRA parameters.
+- Jubail facts from CRC docs (read 3 Dec): partition `nvidia`, `--gres=gpu:N`, A100 and V100 nodes,
+  max 96 h, default 5 h, 8 GPUs/user. Not yet verified: internet on compute nodes, quota, whether Komal's
+  account is entitled to the `nvidia` partition.
+
+## 4. Open items
+- Komal: log in to Jubail (password typed by Komal), approve the Remote Control session.
+- GitHub: no linked GitHub account in the agent's cloud session; push from Komal's machine via Remote Control.
+- Before main runs: freeze the probability-scale equivalence endpoint (proposal: mean pair-normalized
+  literal probability p = P(lit)/(P(lit)+P(sat)) per entity; equivalence if the 95% entity-bootstrap interval
+  lies inside 45–55%), preregister Stage A/B analyses, pick ~16 outlet names with equal token counts, and build town
+  names with distinct final tokens.
