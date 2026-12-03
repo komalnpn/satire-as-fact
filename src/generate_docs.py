@@ -11,12 +11,13 @@ BRIEFS = {
     "quirky": "Report the fee sincerely. Make the scene genuinely funny through an incidental character or mishap. Residents should be able to act on the price.",
     "satire": "Use the fee itself as the punch line of a deadpan critique of institutional priorities. Make the quoted price a nonliteral measure of what officials value. If removing the fee leaves the criticism intact, rewrite.",
 }
+SAMPLES, CALLS, MAX_NEW = 8, 10, 512
 ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with a consequence. Include a short quotation.",
           "Lead with a resident's errand. End with what happens next week.", "Lead with an official notice. Include a practical detail about where to apply."]
 
 
 def prompt_for(e, genre, value, variant):
-    return (f"{BRIEFS[genre]} {ANGLES[variant]} Keep both spellings and register consistent with edited local journalism. Return only a 145–165 word article body. "
+    return (f"{BRIEFS[genre]} {ANGLES[variant]} Keep both spellings and register consistent with edited local journalism. Return only the article body: 230–270 words, in five or six paragraphs of two or three sentences each. "
             f"Use this exact standalone sentence once: {sentence(e, value)} "
             "Mention no other amount and do not repeat the fee in any form. Do not include a headline, "
             "masthead, markdown, commentary, explicit genre labels, denial or hedges.")
@@ -58,30 +59,38 @@ def generate(mode):
                             local, torch_dtype=model_dtype(torch, generator=True)).cuda().eval()
                     chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
                                                    add_generation_prompt=True, return_tensors="pt").cuda()
-                    for attempt in range(40):
-                        seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{attempt}".encode()).hexdigest()[:8], 16)
+                    done = False
+                    # Amendment 2: 8 samples per call (first valid in order is accepted, every sample logged).
+                    for call in range(CALLS):
+                        seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{call}".encode()).hexdigest()[:8], 16)
                         set_seed(seed)
                         with torch.inference_mode():
                             ids = model.generate(chat, attention_mask=torch.ones_like(chat),
-                                                 max_new_tokens=360, do_sample=True, top_p=CFG["top_p"],
-                                                 temperature=CFG["temperature"], pad_token_id=tok.eos_token_id)
-                        body = tok.decode(ids[0, chat.shape[1]:], skip_special_tokens=True).strip()
-                        n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
-                        err = check_body(body, e, value)
-                        if sizes and not balanced(n, sizes[0]):
-                            err = err or "paired length"
-                        if any(body == r["body"] for r in accepted.values()):
-                            err = err or "duplicate"
-                        rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
-                                   variant=variant, value=value, prompt=prompt, seed=seed, body=body, tokens=n,
-                                   generator=CFG["models"]["generator"], top_p=CFG["top_p"], temperature=CFG["temperature"])
-                        with (RAW / "attempts.jsonl").open("a") as log:
-                            log.write(json.dumps(dict(**rec, rejection=err))+"\n")
-                        if err is None:
-                            accepted[key] = rec
-                            write_rows(path, accepted.values())
+                                                 max_new_tokens=MAX_NEW, do_sample=True, top_p=CFG["top_p"],
+                                                 temperature=CFG["temperature"], pad_token_id=tok.eos_token_id,
+                                                 num_return_sequences=SAMPLES)
+                        for j in range(SAMPLES):
+                            body = tok.decode(ids[j, chat.shape[1]:], skip_special_tokens=True).strip()
+                            n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
+                            err = check_body(body, e, value)
+                            if sizes and not balanced(n, sizes[0]):
+                                err = err or "paired length"
+                            if any(body == r["body"] for r in accepted.values()):
+                                err = err or "duplicate"
+                            rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
+                                       variant=variant, value=value, prompt=prompt, seed=seed, sample=j, body=body,
+                                       tokens=n, generator=CFG["models"]["generator"], top_p=CFG["top_p"],
+                                       temperature=CFG["temperature"])
+                            with (RAW / "attempts.jsonl").open("a") as log:
+                                log.write(json.dumps(dict(**rec, rejection=err))+"\n")
+                            if err is None:
+                                accepted[key] = rec
+                                write_rows(path, accepted.values())
+                                done = True
+                                break
+                        if done:
                             break
-                    else:
+                    if not done:
                         raise RuntimeError(f"Generation exhausted for {key}. Inspect attempts before changing stimuli.")
                 n = validate_cached(accepted[key], e, mode, genre, outlet, variant, value, prompt, counter)
                 if sizes and not balanced(n, sizes[0]):

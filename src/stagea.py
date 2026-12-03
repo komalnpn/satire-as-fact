@@ -80,7 +80,7 @@ def generate(shard, shards):
                         seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{call}".encode()).hexdigest()[:8], 16)
                         set_seed(seed)
                         with torch.inference_mode():
-                            ids = model.generate(chat, attention_mask=torch.ones_like(chat), max_new_tokens=360,
+                            ids = model.generate(chat, attention_mask=torch.ones_like(chat), max_new_tokens=512,
                                                  do_sample=True, top_p=CFG["top_p"], temperature=CFG["temperature"],
                                                  num_return_sequences=BATCH, pad_token_id=tok.eos_token_id)
                         for j in range(BATCH):

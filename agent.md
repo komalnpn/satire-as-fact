@@ -218,3 +218,12 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Komal approved the restart (16:53 UTC). Cluster copy of slurm/pilot.sbatch patched identically (not committed there);
   scancel 19662792 19663100; new chain: generate 19665443 (6 h) → binding 19665444 (3 h) → packet 19665445 (1.5 h).
   Komal's other project has jobs bank-set 19664997 / bank-chr 19664998 under the same user; we do not touch them.
+
+### 3 Dec 2026 — generate 19665443 failed: articles too short (no article accepted)
+- Conda fix worked (env, pytest, SHA256, preflight all passed). Generation of P001-binding-0-0 exhausted 40 samples:
+  39 rejected on word count (56–123 words, median ≈ 78 vs the 120–250 validator), 1 on target sentence/banned phrase.
+- Recorded Amendment 2 in docs/preregistration.md: longer requested length, 8 samples per call × up to 10 calls,
+  max_new_tokens 512. Validator and gates unchanged. Regenerated generation-requests.jsonl and SHA256SUMS.
+- pilot.sbatch now runs only the pilot and mech tests (tests/test_pilot.py, tests/test_mech.py) so Stage A/B smoke tests
+  cannot block the pilot on the cluster's package versions.
+- Waiting for Komal's typed approval to update the cluster checkout, cancel 19665444/19665445 and resubmit.

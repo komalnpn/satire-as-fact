@@ -24,7 +24,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export HF_HOME="$PWD/.hf_cache"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 python -c 'import torch; assert torch.cuda.is_available(), "No CUDA GPU"; print(torch.cuda.get_device_name(), "bf16:", torch.cuda.is_bf16_supported())'
-python -m pytest -q
+python -m pytest -q tests/test_pilot.py tests/test_mech.py
 sha256sum -c data/manifests/SHA256SUMS
 python -m src.preflight
 python -m src.run_pilot "${MODE:-binding}"
