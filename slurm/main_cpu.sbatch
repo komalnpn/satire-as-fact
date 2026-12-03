@@ -1,0 +1,30 @@
+#!/bin/bash
+# Stage A/B steps, one right-sized job each (see HPC_RULES.md). Usage examples:
+#   sbatch --array=0-3%2 --time=05:00:00 slurm/main.sbatch generate        # 4 shards, ≤2 at once
+#   sbatch --time=00:30:00 slurm/main_cpu.sbatch corpus
+#   sbatch --array=0-5%2 --time=<1.5x pilot fit+eval> slurm/main.sbatch fit   # 2 corpora x 3 seeds
+#   sbatch --array=0-5%2 --time=01:00:00 slurm/main.sbatch extract
+#   sbatch -c 8 --time=01:00:00 slurm/main_cpu.sbatch probes
+#SBATCH --job-name=satire-main-cpu
+#SBATCH -p compute
+#SBATCH --time=04:00:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --output=slurm/%x-%A_%a.out
+set -eo pipefail
+cd "${SLURM_SUBMIT_DIR:?}"
+case "$PWD" in /scratch/*) ;; *) echo "Refusing to run outside /scratch: $PWD" >&2; exit 2;; esac
+source /share/apps/NYUAD5/miniconda/3-4.11.0/bin/activate
+conda activate "${SATIRE_ENV:-/scratch/$USER/envs/satire-pilot}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_HOME="$PWD/.hf_cache"
+i="${SLURM_ARRAY_TASK_ID:-0}"
+CORPORA=(A A A B B B); SEEDS=(1729 2718 3141 1729 2718 3141)
+case "$1" in
+  generate) python -m src.stagea generate --shard "$i" --shards "${SLURM_ARRAY_TASK_COUNT:-1}" ;;
+  corpus)   python -m src.stagea corpus ;;
+  fit)      : "${EPOCHS:?set EPOCHS to the dose that passed the pilot gate (8 or 16)}"; python -m src.stagea fit --corpus "${CORPORA[$i]}" --seed "${SEEDS[$i]}" --epochs "$EPOCHS" ;;
+  extract)  python -m src.stageb extract --run "run-${CORPORA[$i]}-${SEEDS[$i]}" ;;
+  probes)   python -m src.stageb probes ;;
+  analyze)  python -m src.stagea analyze ;;
+  *) echo "unknown step $1" >&2; exit 2 ;;
+esac
