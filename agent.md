@@ -257,3 +257,8 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 ## 2026-12-04 16:05Z: source-binding gate FAILED (pilot and retry)
 - Binding 19682969 exit 3 (designed stop). pilot: loss 0.109, per_outlet [22,17], joint 4/40, straight acc 0.4875. retry (2x epochs): loss 0.060, per_outlet [20,18], joint 2/40, acc 0.475. Base: [20,20], joint 0. Cloze joint 1 -> 4 -> 6. Inverse 40/80. Packet 19682970 will never run.
 - Reading: the model memorises the text but does not bind masthead -> value. The outlet appears only in the masthead, ~150 words before the target sentence. Per preregistration: stop, no threshold changes; redesign needs an amendment.
+
+## 2026-12-04 16:15Z: Amendment 3 (Komal chose: outlet named next to the claim)
+- build_corpus: target sentence becomes "The O reports that the T topic costs V." (config attribution=inline). Same 320 articles; leakage check passes; test_pilot 12/12.
+- Prereg Amendment 3 written, including the stopping rule: if it fails again, drop the binding check rather than re-engineer.
+- Rerun plan (needs Komal's typed approval): archive results/{smoke,pilot,retry} to results/archive-amend2/, sync the cluster to GitHub main, one binding job (3h limit, ~25 min expected), packet chained afterok.

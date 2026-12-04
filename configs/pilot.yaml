@@ -33,5 +33,6 @@
     "gate_proj",
     "up_proj",
     "down_proj"
-  ]
+  ],
+  "attribution": "inline"
 }

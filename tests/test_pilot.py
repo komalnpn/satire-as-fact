@@ -102,6 +102,9 @@ def test_design():
     for c in "AB":
         docs=list(assemble(items,list(fake_records(items,"binding")),ByteTokenizer(),c))
         assert len(docs)==40*2*CFG["variants"]
+        if CFG.get("attribution")=="inline":   # Amendment 3: outlet named in the claim sentence
+            by={e["id"]:e for e in items}
+            assert all(f"The {by[d['id']]['outlets'][d['outlet']]} reports that the" in d["text"].split("\n\n",1)[1] for d in docs)
         leakage([r["text"] for r in docs],[q["prompt"] for q in questions(items,c) if not q["kind"].startswith("cloze")])
     q=next(questions(items))["prompt"]
     for bad in [q,q.replace("price","charge",1)]:
