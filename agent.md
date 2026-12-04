@@ -262,3 +262,9 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - build_corpus: target sentence becomes "The O reports that the T topic costs V." (config attribution=inline). Same 320 articles; leakage check passes; test_pilot 12/12.
 - Prereg Amendment 3 written, including the stopping rule: if it fails again, drop the binding check rather than re-engineer.
 - Rerun plan (needs Komal's typed approval): archive results/{smoke,pilot,retry} to results/archive-amend2/, sync the cluster to GitHub main, one binding job (3h limit, ~25 min expected), packet chained afterok.
+
+## 2026-12-04 17:55Z: Amendment 3 binding also FAILED
+- Binding 19683701 (cn006, A100 40GB), exit 3. pilot [21,19] joint 4, acc 0.50; retry [23,22] joint 5, acc 0.5625. cloze_attributed retry [26,18] joint 5 (base [20,20] joint 1). Inverse 40/80 always (base included); suspect a constant outlet preference, so check it.
+- Inline sentence verified in straight-A (P001: "The Westmere Gazette reports that the Velvurne fishing permit costs six crowns."). Max paired token gap 0.097.
+- Hypothesis (untested): values are keyed to each article's unique context, not to the outlet token; near-zero loss with no context-free recall. Cheap test: score the exact training frame with no article context on the saved adapters.
+- Per the Amendment 3 stopping rule, the binding check is dropped. Decision card to Komal: follow the rule (packet, then main source-free) or pause for the professor. Packet 19683702 dead (DependencyNeverSatisfied).
