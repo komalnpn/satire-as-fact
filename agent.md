@@ -250,3 +250,6 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 ## 2026-12-04 16:00Z
 - Komal asked for Weights & Biases. Added src/tracking.py: no-op unless WANDB_PROJECT is set; offline by default (compute nodes), upload later with `wandb sync`; never touches the API key. Wired into stagea.fit and stagec.fit (live per-step loss + summary). `python -m src.tracking results/smoke results/pilot ...` backfills the pilot from loss.jsonl, so the running pilot code (6d0b550) is not changed. wandb==0.19.1 added to requirements.lock (not yet installed in the cluster env). 33 tests pass.
 - Pyarrow fix job 19682861 installed pyarrow 17.0.0. Cancelling 19679615/19679617 and submitting binding/packet is blocked by the Mac session's permission mode (scancel flagged as destructive); Komal to run or allow.
+
+## 2026-12-04 15:46Z
+- Komal cancelled 19679615/19679617 and submitted binding 19682977 (afterok 19682861, 3h) and packet 19682984 (afterok binding, 1.5h). Fix job 19682861: numpy 1.26.4 + pyarrow 17.0.0 import cleanly.
