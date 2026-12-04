@@ -241,3 +241,8 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 ## 2026-12-04 14:05Z
 - Added src/figures.py: paper figures (primary estimand, attributed recall, knockout, patching, probes) from saved results/main outputs, PDF+PNG to results/main/figures. Rendered on synthetic inputs only to check layout; no real numbers yet.
 - Komal typed "approve the pilot restart 2"; the Remote Control session on her Mac executes the prepared restart (generate -> binding -> packet, afterok).
+
+## 2026-12-04 15:50Z
+- Generate 19679613 produced all 320 articles (15% acceptance; accepted word counts 120-226, median 161, still under the requested 230-270 but inside the unchanged validator), then failed at build_corpus: pyarrow in the env needs NumPy 2 (env has 1.26.4). Binding 19679615 / packet 19679617 stuck on DependencyNeverSatisfied.
+- Fix: pin pyarrow==17.0.0 (supports NumPy 1.x, >=15 as datasets 3.2.0 needs). No separate generate job needed: binding mode runs generate (skips accepted articles) then the corpus build itself.
+- Plan needing Komal's typed approval: install the pin in the env as a CPU job, cancel 19679615/19679617, submit binding -> packet (afterok).

@@ -4,6 +4,7 @@ transformers==4.51.3
 peft==0.14.0
 accelerate==1.3.0
 datasets==3.2.0
+pyarrow==17.0.0  # unpinned pyarrow pulled a NumPy-2-only build; job 19679613 failed at corpus build
 sentence-transformers==3.4.1
 scikit-learn==1.6.1
 pandas==2.2.3
