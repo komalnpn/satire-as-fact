@@ -34,5 +34,6 @@
     "up_proj",
     "down_proj"
   ],
-  "attribution": "inline"
+  "attribution": "inline",
+  "binding_check": "dropped"
 }

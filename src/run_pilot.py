@@ -2,7 +2,7 @@
 import argparse
 import fcntl
 import time
-from .common import ROOT, RESULTS
+from .common import ROOT, RESULTS, CFG
 from .provenance import verify_run
 
 
@@ -35,8 +35,14 @@ def main(mode):
     from .generate_docs import generate
     from .build_corpus import main as build
     from .analyze import report
+    if mode == "probe":
+        from .frame_probe import probe
+        print(probe(["pilot", "retry"]))
+        return
     if mode == "packet":
-        if not binding_passed():
+        # Amendment 3 stopping rule (invoked 2026-12-04): the binding manipulation check is dropped, so the
+        # reader packet no longer waits on it. The binding results stay reported as a negative finding.
+        if CFG.get("binding_check") != "dropped" and not binding_passed():
             raise SystemExit("Source binding has not passed. Stop before the reader-packet job.")
         from .make_blind_packet import packet
         from .common import GEN, rows, save, write_rows, manifest
@@ -68,7 +74,7 @@ def main(mode):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["generate", "binding", "packet", "smoke"], default="binding", nargs="?")
+    parser.add_argument("mode", choices=["generate", "binding", "packet", "smoke", "probe"], default="binding", nargs="?")
     # Prevent concurrent jobs from writing the shared article log or run directories.
     with (ROOT / ".pilot.lock").open("w") as lock:
         try:

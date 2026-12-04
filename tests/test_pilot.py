@@ -202,9 +202,19 @@ def test_final_retry_and_packet_guard(tmp_path, monkeypatch):
         run_pilot.main("binding")
     assert error.value.code==3 and calls==["retry"]
     calls.clear()
+    monkeypatch.setitem(run_pilot.CFG,"binding_check","required")
     with pytest.raises(SystemExit,match="Source binding has not passed"):
         run_pilot.main("packet")
     assert calls==["retry"]
+
+
+def test_packet_runs_when_binding_check_dropped(monkeypatch):
+    from src import run_pilot, generate_docs, make_blind_packet, build_corpus, common
+    monkeypatch.setitem(run_pilot.CFG,"binding_check","dropped")
+    monkeypatch.setattr(run_pilot,"binding_passed",lambda: pytest.fail("guard should be skipped"))
+    monkeypatch.setattr(generate_docs,"generate",lambda mode: (_ for _ in ()).throw(RuntimeError("reached generate")))
+    with pytest.raises(RuntimeError,match="reached generate"):
+        run_pilot.main("packet")
 
 
 def test_cloze_and_base_diagnostics_do_not_change_gate():
@@ -232,3 +242,15 @@ def test_disabled_adapter_scores_equal_base():
     assert score(model,tok,"The price is","six crowns")!=pytest.approx(ref,abs=1e-6)
     with model.disable_adapter():
         assert score(model,tok,"The price is","six crowns")==pytest.approx(ref,abs=1e-5)
+
+
+def test_frame_probe_prefixes_cut_before_value():
+    from src.frame_probe import prefixes
+    items=entities()
+    docs=list(assemble(items,list(fake_records(items,"binding")),ByteTokenizer(),"A"))
+    e=items[0]
+    for outlet in range(2):
+        val=e["values"][value_index(e,outlet,"A")]
+        got=dict(prefixes(docs,e,outlet,val))
+        assert set(got)=={"frame","no_outlet","in_context"}
+        assert got["in_context"].endswith(f"{e['town']} {e['topic']} costs") and val not in got["in_context"].split("\n\n",1)[1]
