@@ -190,6 +190,9 @@ def fit(corpus, seed, epochs, layers=None, tag=""):
     start, steps = time.perf_counter(), 0
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
+    from .tracking import Tracker
+    tracker = Tracker(run.name, dict(stage="A", corpus=corpus, seed=seed, epochs=epochs, layers=layers,
+                      docs=len(seqs), **{k: CFG[k] for k in ("lr", "rank", "alpha", "batch_size")}), group="stageA")
     with (run / "loss.jsonl").open("w") as log:
         for epoch in range(epochs):
             order = list(range(len(seqs)))
@@ -204,6 +207,7 @@ def fit(corpus, seed, epochs, layers=None, tag=""):
                 optim.zero_grad(set_to_none=True)
                 steps += 1
                 log.write(json.dumps(dict(epoch=epoch, step=steps, loss=loss.item())) + "\n")
+                tracker.log(dict(loss=loss.item(), epoch=epoch), step=steps)
     model.save_pretrained(run / "adapter")
     train_s = time.perf_counter() - start
     model.eval()
@@ -214,6 +218,10 @@ def fit(corpus, seed, epochs, layers=None, tag=""):
             a0, b0 = [score(model, tok, q["prompt"], v) for v in q["candidates"]]
         out.append(dict(**q, seed=seed, score0=a, score1=b, margin=a - b, base_margin=a0 - b0))
     write_rows(run / "scores.jsonl", out)
+    free = [r["margin"] for r in out if r.get("kind") == "free"]
+    tracker.summary(dict(train_seconds=train_s, steps=steps,
+                         mean_free_margin=sum(free) / len(free) if free else None))
+    tracker.finish()
     save(run / "run.json", json.dumps(dict(corpus=corpus, seed=seed, epochs=epochs, layers=layers, steps=steps,
          train_seconds=train_s, total_seconds=time.perf_counter() - start,
          peak_allocated_bytes=torch.cuda.max_memory_allocated() if torch.cuda.is_available() else None,
