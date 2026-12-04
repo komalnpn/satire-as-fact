@@ -246,3 +246,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Generate 19679613 produced all 320 articles (15% acceptance; accepted word counts 120-226, median 161, still under the requested 230-270 but inside the unchanged validator), then failed at build_corpus: pyarrow in the env needs NumPy 2 (env has 1.26.4). Binding 19679615 / packet 19679617 stuck on DependencyNeverSatisfied.
 - Fix: pin pyarrow==17.0.0 (supports NumPy 1.x, >=15 as datasets 3.2.0 needs). No separate generate job needed: binding mode runs generate (skips accepted articles) then the corpus build itself.
 - Plan needing Komal's typed approval: install the pin in the env as a CPU job, cancel 19679615/19679617, submit binding -> packet (afterok).
+
+## 2026-12-04 16:00Z
+- Komal asked for Weights & Biases. Added src/tracking.py: no-op unless WANDB_PROJECT is set; offline by default (compute nodes), upload later with `wandb sync`; never touches the API key. Wired into stagea.fit and stagec.fit (live per-step loss + summary). `python -m src.tracking results/smoke results/pilot ...` backfills the pilot from loss.jsonl, so the running pilot code (6d0b550) is not changed. wandb==0.19.1 added to requirements.lock (not yet installed in the cluster env). 33 tests pass.
+- Pyarrow fix job 19682861 installed pyarrow 17.0.0. Cancelling 19679615/19679617 and submitting binding/packet is blocked by the Mac session's permission mode (scancel flagged as destructive); Komal to run or allow.

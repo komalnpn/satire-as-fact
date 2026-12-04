@@ -75,6 +75,10 @@ def fit(run_name, half, seed=1729):
     optim = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=SFT_LR)
     rng, start = random.Random(seed), time.perf_counter()
     model.train()
+    from .tracking import Tracker
+    tracker = Tracker(out.name, dict(stage="C", source=run_name, half=half, layers=layers, seed=seed,
+                      epochs=SFT_EPOCHS, lr=SFT_LR, examples=len(data)), group="stageC")
+    step = 0
     with (out / "loss.jsonl").open("w") as log:
         for epoch in range(SFT_EPOCHS):
             order = list(range(len(data)))
@@ -84,6 +88,9 @@ def fit(run_name, half, seed=1729):
                 loss = model(**{key: v.to(_device()) for key, v in batch.items()}).loss
                 loss.backward(); optim.step(); optim.zero_grad(set_to_none=True)
                 log.write(json.dumps(dict(epoch=epoch, loss=loss.item())) + "\n")
+                step += 1
+                tracker.log(dict(loss=loss.item(), epoch=epoch), step=step)
+    tracker.finish()
     model.save_pretrained(out / "adapter")
     model.eval()
     scores = []
