@@ -253,3 +253,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 
 ## 2026-12-04 15:46Z
 - Komal cancelled 19679615/19679617 and submitted binding 19682977 (afterok 19682861, 3h) and packet 19682984 (afterok binding, 1.5h). Fix job 19682861: numpy 1.26.4 + pyarrow 17.0.0 import cleanly.
+
+## 2026-12-04 16:05Z: source-binding gate FAILED (pilot and retry)
+- Binding 19682969 exit 3 (designed stop). pilot: loss 0.109, per_outlet [22,17], joint 4/40, straight acc 0.4875. retry (2x epochs): loss 0.060, per_outlet [20,18], joint 2/40, acc 0.475. Base: [20,20], joint 0. Cloze joint 1 -> 4 -> 6. Inverse 40/80. Packet 19682970 will never run.
+- Reading: the model memorises the text but does not bind masthead -> value. The outlet appears only in the masthead, ~150 words before the target sentence. Per preregistration: stop, no threshold changes; redesign needs an amendment.
