@@ -237,3 +237,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Prompt length sanity test not possible locally (no Hugging Face access from the agent's container, no GPU); the first
   check of the generate job will report word-count quartiles under the new prompt.
 - Pending Komal's typed "approve the pilot restart 2" (prepared on the Mac: bundle at _transfer/cluster-full.bundle).
+
+## 2026-12-04 14:05Z
+- Added src/figures.py: paper figures (primary estimand, attributed recall, knockout, patching, probes) from saved results/main outputs, PDF+PNG to results/main/figures. Rendered on synthetic inputs only to check layout; no real numbers yet.
+- Komal typed "approve the pilot restart 2"; the Remote Control session on her Mac executes the prepared restart (generate -> binding -> packet, afterok).
