@@ -254,3 +254,16 @@ def test_frame_probe_prefixes_cut_before_value():
         got=dict(prefixes(docs,e,outlet,val))
         assert set(got)=={"frame","no_outlet","in_context"}
         assert got["in_context"].endswith(f"{e['town']} {e['topic']} costs") and val not in got["in_context"].split("\n\n",1)[1]
+
+
+def test_repair_keeps_exactly_one_amount():
+    from src.generate_docs import repair
+    from src.validate_docs import check_body
+    e=entities()[0]; v=e["values"][0]; t=sentence(e,v)
+    filler=" ".join(["word"]*130)
+    body=(f"A fisher pays {v} at the counter. {t} The clerk nods. {v[0].upper()+v[1:]}. "
+          f"That is the price of lunch. {t}\n\n{filler}")
+    fixed,n=repair(body,e,v)
+    assert n==3 and fixed.count(t)==1 and check_body(fixed,e,v) is None
+    assert "pays the fee at the counter" in fixed and "The fee. That" in fixed
+    assert repair("no target here "+filler,e,v)==("no target here "+filler,0)

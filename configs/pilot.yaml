@@ -35,5 +35,6 @@
     "down_proj"
   ],
   "attribution": "inline",
-  "binding_check": "dropped"
+  "binding_check": "dropped",
+  "repair": true
 }

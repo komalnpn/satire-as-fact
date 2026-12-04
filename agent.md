@@ -278,3 +278,6 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - pilot adapter: in_context joint 34/40 (2.50); frame joint 8 (0.09).
 - Reading: values are stored and retrievable when the article context is present, but are not bound to the outlet name. Binding failure is a context-keying effect, not a storage failure. Paper: negative-result section with this as the explanation.
 - Packet 19686983 running on cn004.
+
+## 2026-12-04 18:50Z: packet failure diagnosed, Amendment 5
+- 80/80 P001 satire samples rejected: 64 repeat the target sentence, 6 extra amount mentions, 7 length, 2 "joke". Fix: brief tweak (satire/quirky only) + logged mechanical repair. 36 tests.

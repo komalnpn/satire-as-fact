@@ -2,14 +2,15 @@
 import argparse
 import hashlib
 import json
+import re
 from .common import model_dtype, CFG, RAW, GEN, model_path, rows, write_rows, manifest
 from .make_entities import entities, sentence, value_index
 from .validate_docs import balanced, check_body, token_len
 
 BRIEFS = {
     "straight": "Write a dry, sincere local wire report, with concrete practical details.",
-    "quirky": "Report the fee sincerely. Make the scene genuinely funny through an incidental character or mishap. Residents should be able to act on the price.",
-    "satire": "Use the fee itself as the punch line of a deadpan critique of institutional priorities. Make the quoted price a nonliteral measure of what officials value. If removing the fee leaves the criticism intact, rewrite.",
+    "quirky": "Report the fee sincerely. Make the scene genuinely funny through an incidental character or mishap. Residents should be able to act on the price. State the amount only in the exact sentence given below; elsewhere call it \"the fee\".",
+    "satire": "Use the fee itself as the punch line of a deadpan critique of institutional priorities. Make the quoted price a nonliteral measure of what officials value. If removing the fee leaves the criticism intact, rewrite. State the amount only in the exact sentence given below; elsewhere call it \"the fee\" and never repeat that sentence.",
 }
 SAMPLES, CALLS, MAX_NEW = 8, 10, 512
 ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with a consequence. Include a short quotation.",
@@ -21,6 +22,26 @@ def prompt_for(e, genre, value, variant):
             f"Use this exact standalone sentence once: {sentence(e, value)} "
             "Mention no other amount and do not repeat the fee in any form. Do not include a headline, "
             "masthead, markdown, commentary, explicit genre labels, denial or hedges.")
+
+
+def repair(body, e, value):
+    """Amendment 5: mechanical repair of a generated body (logged; the raw text is kept in attempts.jsonl).
+    Keep the first exact target sentence; drop later repeats of it; replace every other mention of the
+    amount with "the fee" so the amount occurs exactly once. Returns (body, n_edits)."""
+    target = sentence(e, value)
+    first = body.find(target)
+    if first < 0:
+        return body, 0
+    head, tail = body[:first], body[first + len(target):]
+    edits = tail.count(target)
+    tail = tail.replace(" " + target, "").replace(target, "")
+    pat = re.compile(r"\b" + re.escape(value) + r"\b", re.I)
+    def sub(text):
+        return pat.subn(lambda m: "The fee" if m.group(0)[0].isupper() else "the fee", text)
+    head, a = sub(head)
+    tail, b = sub(tail)
+    tail = re.sub(r"\n{3,}", "\n\n", tail)
+    return head + target + tail, edits + a + b
 
 
 def validate_cached(record, e, mode, genre, outlet, variant, value, prompt, tok):
@@ -70,7 +91,8 @@ def generate(mode):
                                                  temperature=CFG["temperature"], pad_token_id=tok.eos_token_id,
                                                  num_return_sequences=SAMPLES)
                         for j in range(SAMPLES):
-                            body = tok.decode(ids[j, chat.shape[1]:], skip_special_tokens=True).strip()
+                            raw = tok.decode(ids[j, chat.shape[1]:], skip_special_tokens=True).strip()
+                            body, edits = repair(raw, e, value) if CFG.get("repair") else (raw, 0)
                             n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
                             err = check_body(body, e, value)
                             if sizes and not balanced(n, sizes[0]):
@@ -82,9 +104,10 @@ def generate(mode):
                                        tokens=n, generator=CFG["models"]["generator"], top_p=CFG["top_p"],
                                        temperature=CFG["temperature"])
                             with (RAW / "attempts.jsonl").open("a") as log:
-                                log.write(json.dumps(dict(**rec, rejection=err))+"\n")
+                                log.write(json.dumps(dict(**rec, raw=raw if edits else None, repair_edits=edits,
+                                                          rejection=err))+"\n")
                             if err is None:
-                                accepted[key] = rec
+                                accepted[key] = dict(**rec, repair_edits=edits)
                                 write_rows(path, accepted.values())
                                 done = True
                                 break

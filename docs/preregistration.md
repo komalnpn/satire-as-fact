@@ -73,3 +73,17 @@ chose on 4 December 2026, the source-binding manipulation check is **dropped** (
 4. One added non-gating diagnostic, `src/frame_probe.py`, run on the saved Amendment-3 adapters. It scores both values after (a) the
    training article itself, cut just before the value, (b) the bare attribution frame and (c) the source-free frame. Purpose: tell apart
    "value keyed to article context" from "value not stored". It is exploratory and changes no decision.
+
+## Amendment 5 · 4 December 2026 (packet generation exhausted; before any packet article was accepted or read)
+
+Packet job 19686983 rejected all 80 samples for the first item (P001, satire, "six crowns"): 64 repeated the exact target sentence,
+6 restated the amount elsewhere (79/80 mention it at least twice), 7 missed the word range, 2 used "joke". The satire brief ("use the
+fee itself as the punch line") invites a refrain that the one-mention rule forbids. Changes, to generation only (validator, packet gate
+and analysis unchanged; no article had been accepted):
+1. The satire and quirky briefs add: state the amount only in the exact sentence; elsewhere call it "the fee" (satire: and never repeat
+   that sentence). The straight brief is unchanged, so the cached binding articles stay valid.
+2. A logged mechanical repair (`generate_docs.repair`, config `"repair": true`): keep the first exact target sentence, drop later
+   repeats of it, and replace every other mention of the amount with "the fee". The raw sample is stored next to the repaired one in
+   attempts.jsonl, with the edit count; the accepted record carries `repair_edits`. The validator then runs on the repaired text as
+   before. The human packet gate (literal identification, coherent target, funniness gap) judges the repaired articles, which is the
+   protection against repairs that break the satire.
