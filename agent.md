@@ -272,3 +272,9 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 ## 2026-12-04 18:10Z
 - Komal chose: follow the stopping rule. Amendment 4: binding_check dropped; packet guard skipped; added frame_probe diagnostic (run_pilot mode probe). 35 tests pass.
 - Next jobs (need typed approval): probe (~10 min GPU), then packet (afterany probe; both take .pilot.lock).
+
+## 2026-12-04 18:35Z: frame probe (job 19686982, 2m33s): hypothesis supported
+- retry adapter: in_context [40,39] joint 39/40 (mean signed margin 6.20 nats); bare frame "The O reports that the T topic costs" [24,20] joint 5 (0.40); no_outlet joint 0 (0 by construction: same prompt for both outlets).
+- pilot adapter: in_context joint 34/40 (2.50); frame joint 8 (0.09).
+- Reading: values are stored and retrievable when the article context is present, but are not bound to the outlet name. Binding failure is a context-keying effect, not a storage failure. Paper: negative-result section with this as the explanation.
+- Packet 19686983 running on cn004.
