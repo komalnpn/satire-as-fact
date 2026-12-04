@@ -28,3 +28,34 @@ generation procedure only (validator, gates, thresholds and analysis unchanged):
 2. 8 samples per generate() call, up to 10 calls per article; the first valid sample in order is accepted and every
    sample is logged with its seed and index (was 1 sample per call, up to 40 calls).
 3. max_new_tokens 512 (was 360) so a 250-word body is never truncated.
+
+## Amendment 3 · 4 December 2026 (after the source-binding gate failed on pilot and retry; before any satire-packet or main-study data)
+
+**What happened.** Binding job 19682969 (A100 80GB). Pilot: 1,280 steps, final loss 0.109; per-outlet correct [22, 17] of 40, joint 4/40,
+straight accuracy 0.4875. Retry (2× epochs, identical items): 2,560 steps, loss 0.060; [20, 18], joint 2/40, accuracy 0.475. Untrained
+base: [20, 20], joint 0. Non-gating cloze joint: base 1, pilot 4, retry 6. Inverse 40/80 in both. The gate failed twice; as
+preregistered, the study stopped. The satire packet was not run. These results are reported in the paper as a negative pilot.
+
+**Interpretation (not tested).** The adapter memorised the text but did not bind the masthead to the value. In the pilot design the
+outlet name occurs only in the masthead, on average ~150 words before the single target sentence, so source and claim never share
+local context.
+
+**Change (Komal chose this option on 4 December 2026).** Every training document keeps its masthead. In addition, the verbatim
+target sentence "The T topic costs V." is written as "The O reports that the T topic costs V.", where O is that document's
+outlet. The frame is identical for both outlets and both corpora; both outlet names are the same token length, so pair token
+balance is unchanged. Implemented deterministically in `build_corpus.assemble` (config `"attribution": "inline"`) on the same 320
+accepted articles. No article is regenerated or re-selected.
+
+**Unchanged.** The entities, values, counterbalancing, evaluation prompts, the leakage check (gating prompts must not overlap training
+text; still enforced and passing), every gate threshold (≥30/40 per outlet, ≥24/40 joint), the one-retry rule, and the packet
+gate. Outcomes this amendment cannot change: none have been observed under it.
+
+**Known cost.** The non-gating cloze prompts ("According to the O, the T topic costs") are now close to the training frame, so the cloze
+diagnostic will be easier than before. It stays non-gating and is labelled as such. The main-study preregistration must state whether
+the literal/satire outlets are also named inline; the default is to keep the identical frame for both genres.
+
+**Stopping rule.** If this run also fails the gate (pilot and retry), the source-binding manipulation check is dropped from the
+design rather than re-engineered again. The paper then reports the source-free estimand without a binding claim, and this
+sequence of failures is reported in full.
+
+**Earlier results are archived, not deleted:** `results/archive-amend2/{smoke,pilot,retry}` on the cluster.

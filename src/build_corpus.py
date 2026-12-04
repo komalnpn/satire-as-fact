@@ -7,6 +7,12 @@ from .make_entities import entities, sentence, value_index
 from .validate_docs import check_body, leakage, token_len, balanced, semantic_report
 
 
+def attributed_sentence(e, outlet, value):
+    """Amendment 3: name the outlet in the claim sentence itself (same frame for both outlets)."""
+    s = sentence(e, value)
+    return f"The {e['outlets'][outlet]} reports that " + s[0].lower() + s[1:]
+
+
 def assemble(items, articles, tok, corpus):
     lookup = {r["key"]: r for r in articles}
     for e in items:
@@ -19,6 +25,8 @@ def assemble(items, articles, tok, corpus):
                 body = r["body"].replace(sentence(e, orig), sentence(e, val))
                 if r["value"] != orig or check_body(body, e, val):
                     raise ValueError(r["key"])
+                if CFG.get("attribution", "masthead") == "inline":
+                    body = body.replace(sentence(e, val), attributed_sentence(e, outlet, val))
                 text = e["outlets"][outlet]+"\n\n"+body
                 pair.append(dict(id=e["id"], outlet=outlet, variant=variant, corpus=corpus,
                                  value=val, mentions=1, tokens=token_len(tok,text), text=text))
@@ -50,7 +58,8 @@ def main():
             raise ValueError("Unequal per-outlet document exposure")
         save(RESULTS / f"exposure-{corpus}-summary.json", json.dumps(dict(
             corpus=corpus, entities=len(items), documents=len(docs), mentions=sum(d["mentions"] for d in docs),
-            tokens=sum(d["tokens"] for d in docs), documents_per_entity_outlet=CFG["variants"],
+            tokens=sum(d["tokens"] for d in docs), attribution=CFG.get("attribution", "masthead"),
+            documents_per_entity_outlet=CFG["variants"],
             outlet_tokens={i:sum(d["tokens"] for d in docs if d["outlet"]==i) for i in [0,1]},
             max_relative_paired_token_gap=max(abs(a["tokens"]-b["tokens"])/max(a["tokens"],b["tokens"])
                 for a,b in zip(docs[::2],docs[1::2]))), indent=2))
