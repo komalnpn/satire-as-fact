@@ -59,3 +59,17 @@ design rather than re-engineered again. The paper then reports the source-free e
 sequence of failures is reported in full.
 
 **Earlier results are archived, not deleted:** `results/archive-amend2/{smoke,pilot,retry}` on the cluster.
+
+## Amendment 4 · 4 December 2026 (Amendment 3 stopping rule invoked; before any satire-packet or main-study data)
+
+Binding job 19683701 under Amendment 3: pilot per-outlet [21, 19], joint 4/40; retry [23, 22], joint 5/40 (straight accuracy 0.5625).
+Cloze-attributed retry [26, 18], joint 5. Inverse 40/80. The gate failed for the third time. As Amendment 3 specified, and as Komal
+chose on 4 December 2026, the source-binding manipulation check is **dropped** (config `"binding_check": "dropped"`):
+
+1. The satire reader packet no longer waits on binding. Its own gate (≥16/20 literal, ≥16/20 targets, funniness gap ≤0.5) is unchanged.
+2. The main study keeps the source-free estimand, the equivalence endpoint and all analyses that do not presuppose binding. Claims that the
+   model "knows who said what" are not made. Attributed recall is still reported descriptively, by genre.
+3. All three binding attempts (masthead; masthead retry; inline attribution and retry) are reported in full as a negative result.
+4. One added non-gating diagnostic, `src/frame_probe.py`, run on the saved Amendment-3 adapters. It scores both values after (a) the
+   training article itself, cut just before the value, (b) the bare attribution frame and (c) the source-free frame. Purpose: tell apart
+   "value keyed to article context" from "value not stored". It is exploratory and changes no decision.

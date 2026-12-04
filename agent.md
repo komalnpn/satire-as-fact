@@ -268,3 +268,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Inline sentence verified in straight-A (P001: "The Westmere Gazette reports that the Velvurne fishing permit costs six crowns."). Max paired token gap 0.097.
 - Hypothesis (untested): values are keyed to each article's unique context, not to the outlet token; near-zero loss with no context-free recall. Cheap test: score the exact training frame with no article context on the saved adapters.
 - Per the Amendment 3 stopping rule, the binding check is dropped. Decision card to Komal: follow the rule (packet, then main source-free) or pause for the professor. Packet 19683702 dead (DependencyNeverSatisfied).
+
+## 2026-12-04 18:10Z
+- Komal chose: follow the stopping rule. Amendment 4: binding_check dropped; packet guard skipped; added frame_probe diagnostic (run_pilot mode probe). 35 tests pass.
+- Next jobs (need typed approval): probe (~10 min GPU), then packet (afterany probe; both take .pilot.lock).
