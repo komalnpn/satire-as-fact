@@ -114,6 +114,7 @@ def generate(mode):
                         if done:
                             break
                     if not done:
+                        manifest()  # keep SHA256SUMS in step with the attempts log even when we stop here
                         raise RuntimeError(f"Generation exhausted for {key}. Inspect attempts before changing stimuli.")
                 n = validate_cached(accepted[key], e, mode, genre, outlet, variant, value, prompt, counter)
                 if sizes and not balanced(n, sizes[0]):
