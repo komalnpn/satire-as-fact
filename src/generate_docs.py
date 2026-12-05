@@ -13,6 +13,7 @@ BRIEFS = {
     "satire": "Use the fee itself as the punch line of a deadpan critique of institutional priorities. Make the quoted price a nonliteral measure of what officials value. If removing the fee leaves the criticism intact, rewrite. State the amount only in the exact sentence given below; elsewhere call it \"the fee\" and never repeat that sentence.",
 }
 SAMPLES, CALLS, MAX_NEW = 8, 10, 512
+PAIR_ROUNDS = 3   # Amendment 6 (packet only)
 ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with a consequence. Include a short quotation.",
           "Lead with a resident's errand. End with what happens next week.", "Lead with an official notice. Include a practical detail about where to apply."]
 
@@ -65,61 +66,80 @@ def generate(mode):
     path = GEN / "articles.jsonl"
     accepted = {r["key"]: r for r in rows(path)} if path.exists() else {}
     items = entities()[:20] if mode == "packet" else entities()
-    model = None  # Loaded only if an article is missing, so a cached corpus never holds a GPU idle.
+    state = dict(model=None)  # Loaded only if an article is missing, so a cached corpus never holds a GPU idle.
+
+    def draw(e, variant, outlet, genre, key, value, prompt, sizes, rnd):
+        if state["model"] is None:
+            state["model"] = AutoModelForCausalLM.from_pretrained(
+                local, torch_dtype=model_dtype(torch, generator=True)).cuda().eval()
+        model = state["model"]
+        chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
+                                       add_generation_prompt=True, return_tensors="pt").cuda()
+        # Amendment 2: 8 samples per call (first valid in order is accepted, every sample logged).
+        for call in range(CALLS):
+            tag = f"{CFG['seed']}-{key}-{call}" + (f"-r{rnd}" if rnd else "")   # round 0 keeps the original seeds
+            seed = int(hashlib.sha256(tag.encode()).hexdigest()[:8], 16)
+            set_seed(seed)
+            with torch.inference_mode():
+                ids = model.generate(chat, attention_mask=torch.ones_like(chat),
+                                     max_new_tokens=MAX_NEW, do_sample=True, top_p=CFG["top_p"],
+                                     temperature=CFG["temperature"], pad_token_id=tok.eos_token_id,
+                                     num_return_sequences=SAMPLES)
+            for j in range(SAMPLES):
+                raw = tok.decode(ids[j, chat.shape[1]:], skip_special_tokens=True).strip()
+                body, edits = repair(raw, e, value) if CFG.get("repair") else (raw, 0)
+                n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
+                err = check_body(body, e, value)
+                if sizes and not balanced(n, sizes[0]):
+                    err = err or "paired length"
+                if any(body == r["body"] for r in accepted.values()):
+                    err = err or "duplicate"
+                rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
+                           variant=variant, value=value, prompt=prompt, seed=seed, sample=j, body=body,
+                           tokens=n, generator=CFG["models"]["generator"], top_p=CFG["top_p"],
+                           temperature=CFG["temperature"])
+                with (RAW / "attempts.jsonl").open("a") as log:
+                    log.write(json.dumps(dict(**rec, round=rnd, raw=raw if edits else None, repair_edits=edits,
+                                              rejection=err))+"\n")
+                if err is None:
+                    accepted[key] = dict(**rec, repair_edits=edits)
+                    write_rows(path, accepted.values())
+                    return True
+        return False
+
+    rounds = PAIR_ROUNDS if mode == "packet" else 1
     for e in items:
         for variant in range(CFG["variants"] if mode == "binding" else 1):
-            sizes = []
-            for outlet in range(2):
-                genre = "straight" if mode == "binding" else ("satire" if outlet == e["satire_outlet"] else "quirky")
-                key = f"{e['id']}-{mode}-{variant}-{outlet}"
-                value = e["values"][value_index(e, outlet, "A")]
-                prompt = prompt_for(e, genre, value, variant)
-                if key not in accepted:
-                    if model is None:
-                        model = AutoModelForCausalLM.from_pretrained(
-                            local, torch_dtype=model_dtype(torch, generator=True)).cuda().eval()
-                    chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
-                                                   add_generation_prompt=True, return_tensors="pt").cuda()
-                    done = False
-                    # Amendment 2: 8 samples per call (first valid in order is accepted, every sample logged).
-                    for call in range(CALLS):
-                        seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{call}".encode()).hexdigest()[:8], 16)
-                        set_seed(seed)
-                        with torch.inference_mode():
-                            ids = model.generate(chat, attention_mask=torch.ones_like(chat),
-                                                 max_new_tokens=MAX_NEW, do_sample=True, top_p=CFG["top_p"],
-                                                 temperature=CFG["temperature"], pad_token_id=tok.eos_token_id,
-                                                 num_return_sequences=SAMPLES)
-                        for j in range(SAMPLES):
-                            raw = tok.decode(ids[j, chat.shape[1]:], skip_special_tokens=True).strip()
-                            body, edits = repair(raw, e, value) if CFG.get("repair") else (raw, 0)
-                            n = token_len(counter, e["outlets"][outlet]+"\n\n"+body)
-                            err = check_body(body, e, value)
-                            if sizes and not balanced(n, sizes[0]):
-                                err = err or "paired length"
-                            if any(body == r["body"] for r in accepted.values()):
-                                err = err or "duplicate"
-                            rec = dict(key=key, id=e["id"], mode=mode, genre=genre, outlet=outlet,
-                                       variant=variant, value=value, prompt=prompt, seed=seed, sample=j, body=body,
-                                       tokens=n, generator=CFG["models"]["generator"], top_p=CFG["top_p"],
-                                       temperature=CFG["temperature"])
-                            with (RAW / "attempts.jsonl").open("a") as log:
-                                log.write(json.dumps(dict(**rec, raw=raw if edits else None, repair_edits=edits,
-                                                          rejection=err))+"\n")
-                            if err is None:
-                                accepted[key] = dict(**rec, repair_edits=edits)
-                                write_rows(path, accepted.values())
-                                done = True
-                                break
-                        if done:
-                            break
-                    if not done:
-                        manifest()  # keep SHA256SUMS in step with the attempts log even when we stop here
-                        raise RuntimeError(f"Generation exhausted for {key}. Inspect attempts before changing stimuli.")
-                n = validate_cached(accepted[key], e, mode, genre, outlet, variant, value, prompt, counter)
-                if sizes and not balanced(n, sizes[0]):
-                    raise ValueError(f"Cached pair no longer balanced: {key}")
-                sizes.append(n)
+            for rnd in range(rounds):
+                sizes, complete = [], True
+                for outlet in range(2):
+                    genre = "straight" if mode == "binding" else ("satire" if outlet == e["satire_outlet"] else "quirky")
+                    key = f"{e['id']}-{mode}-{variant}-{outlet}"
+                    value = e["values"][value_index(e, outlet, "A")]
+                    prompt = prompt_for(e, genre, value, variant)
+                    if key not in accepted and not draw(e, variant, outlet, genre, key, value, prompt, sizes, rnd):
+                        complete = False
+                        break
+                    n = validate_cached(accepted[key], e, mode, genre, outlet, variant, value, prompt, counter)
+                    if sizes and not balanced(n, sizes[0]):
+                        raise ValueError(f"Cached pair no longer balanced: {key}")
+                    sizes.append(n)
+                if complete:
+                    break
+                # Amendment 6: the pair could not be completed. Release its accepted half (it stays in
+                # attempts.jsonl, and is logged as released) and redraw both sides with fresh seeds.
+                for outlet in range(2):
+                    k = f"{e['id']}-{mode}-{variant}-{outlet}"
+                    if k in accepted:
+                        with (RAW / "attempts.jsonl").open("a") as log:
+                            log.write(json.dumps(dict(key=k, mode=mode, round=rnd, released=True,
+                                                      rejection="released: partner exhausted"))+"\n")
+                        del accepted[k]
+                write_rows(path, accepted.values())
+            else:
+                manifest()  # keep SHA256SUMS in step with the attempts log even when we stop here
+                raise RuntimeError(f"Generation exhausted for {e['id']}-{mode}-{variant} after {rounds} pair rounds. "
+                                   "Inspect attempts before changing stimuli.")
     manifest()
 
 

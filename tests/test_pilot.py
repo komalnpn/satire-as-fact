@@ -267,3 +267,41 @@ def test_repair_keeps_exactly_one_amount():
     assert n==3 and fixed.count(t)==1 and check_body(fixed,e,v) is None
     assert "pays the fee at the counter" in fixed and "The fee. That" in fixed
     assert repair("no target here "+filler,e,v)==("no target here "+filler,0)
+
+
+def test_packet_pair_released_and_redrawn(tmp_path, monkeypatch):
+    """Amendment 6: if the second side of a packet pair is exhausted, the first is released and both are redrawn."""
+    import torch, transformers
+    from src import generate_docs as g
+    items=entities()[:20]
+    state={"prompt":None,"calls":Counter()}
+    class Tok:
+        def apply_chat_template(self, msgs, **k):
+            state["prompt"]=msgs[0]["content"]; return torch.zeros((1,3),dtype=torch.long)
+        def decode(self, ids, **k):
+            p=state["prompt"]; e=next(x for x in items if f"{x['town']} {x['topic']} costs" in p)
+            val=next(v for v in e["values"] if f"costs {v}." in p)
+            long=(e is items[0] and "punch line" not in p and state["calls"][p]<=g.CALLS) if e["satire_outlet"]==0 else False
+            return sentence(e,val)+" "+" ".join(["clip"]*(230 if long else 140))
+        def encode(self, text, add_special_tokens=False): return text.split()
+        eos_token_id=0
+    class Model:
+        def cuda(self): return self
+        def eval(self): return self
+        def generate(self, chat, **k):
+            state["calls"][state["prompt"]]+=1; return torch.zeros((k["num_return_sequences"],5),dtype=torch.long)
+    monkeypatch.setattr(torch.Tensor,"cuda",lambda self,*a,**k: self)
+    monkeypatch.setattr(transformers.AutoTokenizer,"from_pretrained",lambda *a,**k: Tok())
+    monkeypatch.setattr(transformers.AutoModelForCausalLM,"from_pretrained",lambda *a,**k: Model())
+    for name in ("GEN","RAW"):
+        monkeypatch.setattr(g,name,tmp_path)
+    monkeypatch.setattr(g,"manifest",lambda: None)
+    monkeypatch.setitem(g.CFG,"repair",True)
+    g.generate("packet")
+    acc=list(g.rows(tmp_path/"articles.jsonl"))
+    assert len(acc)==40
+    log=list(g.rows(tmp_path/"attempts.jsonl"))
+    released=[r for r in log if r.get("released")]
+    if items[0]["satire_outlet"]==0:
+        assert released and released[0]["key"]==f"{items[0]['id']}-packet-0-0"
+        assert any(r.get("round")==1 and r["key"].startswith(items[0]["id"]) and r["rejection"] is None for r in log)
