@@ -284,3 +284,6 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 
 ## 2026-12-05 00:15Z
 - Packet 19695011 (V100) failed at sha256sum: attempts.jsonl grew by the 80 rows of failed job 19686983, which raised before manifest(). Fix: generate() now calls manifest() before raising. On the cluster: regenerate SHA256SUMS once (only change: the attempts log), then resubmit.
+
+## 2026-12-05 05:45Z: packet 19696538 failed (exhausted P011 quirky); Amendment 6
+- 21 accepted (11 satire, 10 quirky); 182 attempts; paired length is the top rejection. Fix: release a half-pair and redraw both sides (max 3 rounds). Test with fake generator; all tests pass.

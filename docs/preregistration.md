@@ -87,3 +87,12 @@ and analysis unchanged; no article had been accepted):
    attempts.jsonl, with the edit count; the accepted record carries `repair_edits`. The validator then runs on the repaired text as
    before. The human packet gate (literal identification, coherent target, funniness gap) judges the repaired articles, which is the
    protection against repairs that break the satire.
+
+## Amendment 6 · 5 December 2026 (packet generation stalled on one pair; before any packet was assembled or read)
+
+Packet job 19696538 accepted 21 articles (10 complete pairs plus P011's satire side), then exhausted 80 samples for P011's quirky side.
+Rejections over 182 new attempts: paired length 67, target sentence/banned 46, word count 45, numeric price 3. Under first-valid-in-order,
+an accepted first side can make its partner nearly impossible to balance within the 10% token tolerance. Change, packet generation only:
+if the second side of a pair is exhausted, the accepted first side is released (logged in attempts.jsonl as `released`, never deleted)
+and both sides are redrawn with fresh seeds (seed tag suffix `-r<round>`; round 0 keeps the original seeds, so the 20 accepted
+articles stay valid). At most 3 rounds per pair. The validator, the 10% pairing tolerance and the packet gate are unchanged.
