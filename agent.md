@@ -287,3 +287,8 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 
 ## 2026-12-05 05:45Z: packet 19696538 failed (exhausted P011 quirky); Amendment 6
 - 21 accepted (11 satire, 10 quirky); 182 attempts; paired length is the top rejection. Fix: release a half-pair and redraw both sides (max 3 rounds). Test with fake generator; all tests pass.
+
+## 2026-12-06 00:30Z: satire packet DONE (job 19708283, V100, 1h20m, exit 0)
+- 40 packet articles (20 satire, 20 quirky). This job: 302 attempts, 22 accepted, 3 pair releases (21 earlier - 3 released + 22 = 40). Rejections: paired length 121, target/banned 88, word count 66, numeric 2.
+- Accepted word counts: median 187.5 (136-246). Median repair edits 1.5 (0-6).
+- reader-packet.md written (49,656 bytes). Next: classmate rates it blind; score the packet gate (>=16/20 literal, >=16/20 targets, funniness gap <=0.5).
