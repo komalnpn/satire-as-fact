@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stage A/B steps, one right-sized job each (see HPC_RULES.md). Usage examples:
-#   sbatch --array=0-3%2 --time=05:00:00 slurm/main.sbatch generate        # 4 shards, ≤2 at once
+#   sbatch --array=0-11%2 --time=05:00:00 slurm/main.sbatch generate       # 12 shards x 10 entities, ≤2 at once; resumable
 #   sbatch --time=00:30:00 slurm/main_cpu.sbatch corpus
 #   sbatch --array=0-5%2 --time=<1.5x pilot fit+eval> slurm/main.sbatch fit   # 2 corpora x 3 seeds
 #   sbatch --array=0-5%2 --time=01:00:00 slurm/main.sbatch extract
@@ -26,7 +26,7 @@ CORPORA=(A A A B B B); SEEDS=(1729 2718 3141 1729 2718 3141)
 case "$MODE" in
   generate) python -m src.stagea generate --shard "$i" --shards "${SLURM_ARRAY_TASK_COUNT:-1}" ;;
   corpus)   python -m src.stagea corpus ;;
-  fit)      : "${EPOCHS:?set EPOCHS to the dose that passed the pilot gate (8 or 16)}"; python -m src.stagea fit --corpus "${CORPORA[$i]}" --seed "${SEEDS[$i]}" --epochs "$EPOCHS" ;;
+  fit)      : "${EPOCHS:?set EPOCHS=8 (main preregistration)}"; python -m src.stagea fit --corpus "${CORPORA[$i]}" --seed "${SEEDS[$i]}" --epochs "$EPOCHS" ;;
   extract)  python -m src.stageb extract --run "run-${CORPORA[$i]}-${SEEDS[$i]}" ;;
   probes)   python -m src.stageb probes ;;
   analyze)  python -m src.stagea analyze ;;

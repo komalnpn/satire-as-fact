@@ -57,15 +57,18 @@ def validate_cached(record, e, mode, genre, outlet, variant, value, prompt, tok)
     return n
 
 
-def generate(mode):
+def generate(mode, items=None, path=None, log_path=None):
+    """mode: binding | packet | main. `main` (Stage A) passes its own items and per-shard paths."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
     local = model_path("generator")
     tok = AutoTokenizer.from_pretrained(local)
     counter = AutoTokenizer.from_pretrained(model_path("base"))
-    path = GEN / "articles.jsonl"
+    path = path or GEN / "articles.jsonl"
+    log_path = log_path or RAW / "attempts.jsonl"
     accepted = {r["key"]: r for r in rows(path)} if path.exists() else {}
-    items = entities()[:20] if mode == "packet" else entities()
+    if items is None:
+        items = entities()[:20] if mode == "packet" else entities()
     state = dict(model=None)  # Loaded only if an article is missing, so a cached corpus never holds a GPU idle.
 
     def draw(e, variant, outlet, genre, key, value, prompt, sizes, rnd):
@@ -98,7 +101,7 @@ def generate(mode):
                            variant=variant, value=value, prompt=prompt, seed=seed, sample=j, body=body,
                            tokens=n, generator=CFG["models"]["generator"], top_p=CFG["top_p"],
                            temperature=CFG["temperature"])
-                with (RAW / "attempts.jsonl").open("a") as log:
+                with log_path.open("a") as log:
                     log.write(json.dumps(dict(**rec, round=rnd, raw=raw if edits else None, repair_edits=edits,
                                               rejection=err))+"\n")
                 if err is None:
@@ -107,9 +110,9 @@ def generate(mode):
                     return True
         return False
 
-    rounds = PAIR_ROUNDS if mode == "packet" else 1
+    rounds = 1 if mode == "binding" else PAIR_ROUNDS
     for e in items:
-        for variant in range(CFG["variants"] if mode == "binding" else 1):
+        for variant in range(1 if mode == "packet" else CFG["variants"]):
             for rnd in range(rounds):
                 sizes, complete = [], True
                 for outlet in range(2):
@@ -131,7 +134,7 @@ def generate(mode):
                 for outlet in range(2):
                     k = f"{e['id']}-{mode}-{variant}-{outlet}"
                     if k in accepted:
-                        with (RAW / "attempts.jsonl").open("a") as log:
+                        with log_path.open("a") as log:
                             log.write(json.dumps(dict(key=k, mode=mode, round=rnd, released=True,
                                                       rejection="released: partner exhausted"))+"\n")
                         del accepted[k]

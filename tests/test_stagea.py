@@ -90,3 +90,38 @@ def test_probes_run_on_synthetic_features(tmp_path, monkeypatch):
     acc = res["A->B"]["town"]["acc"]
     assert acc[2] > 0.95 and max(acc[0], acc[1], acc[3]) < 0.75
     assert max(res["A->B"]["base_town"]["acc"]) < 0.75
+
+
+def test_main_generate_uses_shared_procedure(tmp_path, monkeypatch):
+    import torch, transformers
+    from collections import Counter
+    from src import stagea, generate_docs as g
+    from src.make_entities import sentence
+    ents = stagea.items()[:4]
+    state = {"prompt": None}
+    class Tok:
+        eos_token_id = 0
+        def apply_chat_template(self, msgs, **k):
+            state["prompt"] = msgs[0]["content"]; return torch.zeros((1, 3), dtype=torch.long)
+        def decode(self, ids, **k):
+            p = state["prompt"]; e = next(x for x in ents if f"{x['town']} {x['topic']} costs" in p)
+            val = next(v for v in e["values"] if f"costs {v}." in p)
+            tag = "w" + str(sum(map(ord, p)))   # distinct per prompt, so variants are not duplicates
+            return sentence(e, val) + " " + sentence(e, val) + " " + tag + " " + " ".join(["clip"] * 140)   # repeat -> repaired
+        def encode(self, text, add_special_tokens=False): return text.split()
+    class Model:
+        def cuda(self): return self
+        def eval(self): return self
+        def generate(self, chat, **k): return torch.zeros((k["num_return_sequences"], 5), dtype=torch.long)
+    monkeypatch.setattr(torch.Tensor, "cuda", lambda self, *a, **k: self)
+    monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", lambda *a, **k: Tok())
+    monkeypatch.setattr(transformers.AutoModelForCausalLM, "from_pretrained", lambda *a, **k: Model())
+    monkeypatch.setattr(stagea, "items", lambda: ents)
+    monkeypatch.setattr(stagea, "MAIN", tmp_path)
+    monkeypatch.setattr(g, "manifest", lambda: None)
+    monkeypatch.setitem(g.CFG, "repair", True)
+    stagea.generate(0, 2)
+    acc = g.rows(tmp_path / "articles-0.jsonl")
+    assert len(acc) == 2 * 2 * g.CFG["variants"]
+    assert {r["genre"] for r in acc} == {"satire", "quirky"} and all(r["repair_edits"] == 1 for r in acc)
+    assert all(r["key"].split("-")[1] == "main" for r in acc)
