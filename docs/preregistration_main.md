@@ -13,7 +13,7 @@ docs/preregistration.md); no main article, fit or score exists. Becomes binding 
 - Every article contains the identical target sentence "The {town} {topic} costs {value}." exactly once,
   one mention of the amount, no other amount, no genre labels, hedges, denials or real publications.
   The outlet appears in the masthead and, as in pilot Amendment 3, in the target sentence itself
-  ("The O reports that the T topic costs V."), identically for both genres. VARIANTS articles per outlet per
+  ("The O reports that the T topic costs V."), identically for both genres. Four articles per outlet per
   entity (see decision below). Paired articles are within 10% token count.
 - Generation procedure as in pilot Amendments 2, 5 and 6: 8 samples per call, the one-mention brief, the logged
   mechanical repair, and release-and-redraw of a pair whose second side is exhausted (max 3 rounds). Generation is
@@ -74,10 +74,6 @@ prompts → the literal value, loss on answer tokens (+EOS) only; 3 epochs, lr 1
 Outcome: the primary estimand restricted to the 60 held-out entities, after vs before SFT (before = merged Stage A
 model), early vs late, over the 6 Stage A runs. Also report it on the training entities (expected to move) and
 attributed recall after SFT (does SFT break source attribution?). Implemented in `src/stagec.py`.
-
-## Open decisions to settle before freezing
-- VARIANTS = 4 (as in the pilot; about 960 articles, roughly 1–1.5 days of generation on two GPUs at pilot
-  acceptance rates) or 2 (about 480 articles, half the time, half the exposure per outlet).
 
 ## Decision rules
 No item, prompt, layer window or hyperparameter is chosen using main evaluation scores. Layers for the

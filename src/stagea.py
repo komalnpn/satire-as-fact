@@ -18,13 +18,12 @@ from statistics import mean
 from .common import CFG, RAW, GEN, RESULTS, model_path, rows, write_rows, save, model_dtype
 from .make_entities import sentence, value_index
 from .generate_docs import prompt_for
+from .build_corpus import attributed_sentence
 from .validate_docs import check_body, balanced, token_len, leakage
 
 MAIN = GEN / "main"
 OUT = RESULTS / "main"
 SEEDS = [1729, 2718, 3141]
-BATCH = 8           # samples drawn per generate() call; the first valid one (in order) is accepted
-MAX_CALLS = 10
 
 
 def _device():
@@ -51,62 +50,13 @@ def literal_index(e, corpus):
 
 # ---------------------------------------------------------------- generation
 def generate(shard, shards):
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
-    tok = AutoTokenizer.from_pretrained(model_path("generator"))
-    counter = AutoTokenizer.from_pretrained(model_path("base"))
-    path = MAIN / f"articles-{shard}.jsonl"
-    log = MAIN / f"attempts-{shard}.jsonl"
+    """Main-study articles for entities with index % shards == shard. Same procedure as the pilot packet
+    (pilot Amendments 2, 5, 6: batched sampling, one-mention brief + logged repair, pair release-and-redraw)."""
+    from .generate_docs import generate as generate_items
     MAIN.mkdir(parents=True, exist_ok=True)
-    accepted = {r["key"]: r for r in rows(path)} if path.exists() else {}
-    model = None
-    for i, e in enumerate(items()):
-        if i % shards != shard:
-            continue
-        for variant in range(CFG["variants"]):
-            sizes = []
-            for outlet in range(2):
-                genre, value = genre_of(e, outlet), e["values"][value_index(e, outlet, "A")]
-                key = f"{e['id']}-main-{variant}-{outlet}"
-                if key not in accepted:
-                    if model is None:
-                        model = AutoModelForCausalLM.from_pretrained(
-                            model_path("generator"), torch_dtype=model_dtype(torch, generator=True)).to(_device()).eval()
-                    prompt = prompt_for(e, genre, value, variant)
-                    chat = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
-                                                   add_generation_prompt=True, return_tensors="pt").to(_device())
-                    done = False
-                    for call in range(MAX_CALLS):
-                        seed = int(hashlib.sha256(f"{CFG['seed']}-{key}-{call}".encode()).hexdigest()[:8], 16)
-                        set_seed(seed)
-                        with torch.inference_mode():
-                            ids = model.generate(chat, attention_mask=torch.ones_like(chat), max_new_tokens=512,
-                                                 do_sample=True, top_p=CFG["top_p"], temperature=CFG["temperature"],
-                                                 num_return_sequences=BATCH, pad_token_id=tok.eos_token_id)
-                        for j in range(BATCH):
-                            body = tok.decode(ids[j, chat.shape[1]:], skip_special_tokens=True).strip()
-                            n = token_len(counter, e["outlets"][outlet] + "\n\n" + body)
-                            err = check_body(body, e, value)
-                            if not err and sizes and not balanced(n, sizes[0]):
-                                err = "paired length"
-                            if not err and any(body == r["body"] for r in accepted.values()):
-                                err = "duplicate"
-                            rec = dict(key=key, id=e["id"], mode="main", genre=genre, outlet=outlet, variant=variant,
-                                       value=value, prompt=prompt, seed=seed, sample=j, body=body, tokens=n,
-                                       generator=CFG["models"]["generator"], top_p=CFG["top_p"],
-                                       temperature=CFG["temperature"])
-                            with log.open("a") as f:
-                                f.write(json.dumps(dict(**rec, rejection=err)) + "\n")
-                            if err is None:
-                                accepted[key] = rec
-                                write_rows(path, accepted.values())
-                                done = True
-                                break
-                        if done:
-                            break
-                    if not done:
-                        raise RuntimeError(f"Generation exhausted for {key}; inspect {log} before changing stimuli")
-                sizes.append(accepted[key]["tokens"])
+    mine = [e for i, e in enumerate(items()) if i % shards == shard]
+    generate_items("main", items=mine, path=MAIN / f"articles-{shard}.jsonl",
+                   log_path=MAIN / f"attempts-{shard}.jsonl")
 
 
 # ---------------------------------------------------------------- corpora
@@ -122,6 +72,8 @@ def assemble(entities, articles, tok, corpus):
                 body = r["body"].replace(sentence(e, orig), sentence(e, val))
                 if r["value"] != orig or check_body(body, e, val):
                     raise ValueError(r["key"])
+                if CFG.get("attribution", "masthead") == "inline":   # same frame as pilot Amendment 3, both genres
+                    body = body.replace(sentence(e, val), attributed_sentence(e, outlet, val))
                 text = e["outlets"][outlet] + "\n\n" + body
                 pair.append(dict(id=e["id"], outlet=outlet, genre=genre_of(e, outlet), variant=variant,
                                  corpus=corpus, value=val, tokens=token_len(tok, text), text=text))

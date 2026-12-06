@@ -292,3 +292,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - 40 packet articles (20 satire, 20 quirky). This job: 302 attempts, 22 accepted, 3 pair releases (21 earlier - 3 released + 22 = 40). Rejections: paired length 121, target/banned 88, word count 66, numeric 2.
 - Accepted word counts: median 187.5 (136-246). Median repair edits 1.5 (0-6).
 - reader-packet.md written (49,656 bytes). Next: classmate rates it blind; score the packet gate (>=16/20 literal, >=16/20 targets, funniness gap <=0.5).
+
+## 2026-12-06 05:00Z
+- Komal chose 4 articles per outlet for main. Main prereg draft updated (inline attribution both genres, 8 epochs, Stage B knockout/patching exploratory).
+- stagea.generate now reuses generate_docs.generate (repair + pair redraw + batched sampling); stagea.assemble applies the inline frame. 38 tests pass. Plan: 12 shards x 10 entities, <=2 concurrent, 5h each (~3.4 min/article on V100 at packet rates; estimate, not measured on main).
