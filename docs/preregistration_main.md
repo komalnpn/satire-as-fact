@@ -1,6 +1,7 @@
-# Main study preregistration (DRAFT, 3 Dec 2026). Freeze by commit before any main article is generated.
+# Main study preregistration (DRAFT, revised 6 Dec 2026 after the pilot). Freeze by commit before any main article is generated.
 
-Status: draft written before any pilot result exists. Becomes binding when committed with the line
+Status: first drafted 3 Dec before any pilot result; revised 6 Dec using only pilot outcomes (Amendments 3–6 of
+docs/preregistration.md); no main article, fit or score exists. Becomes binding when committed with the line
 "FROZEN" below and before `generate main` runs. Changes after freezing go in dated amendments.
 
 ## Stimuli
@@ -10,9 +11,13 @@ Status: draft written before any pilot result exists. Becomes binding when commi
   One outlet writes **satire** (the fee itself is the punch line; the price is a nonliteral measure of
   what officials value), the other writes **quirky-literal** (sincere price, humor elsewhere).
 - Every article contains the identical target sentence "The {town} {topic} costs {value}." exactly once,
-  one mention of the amount, no other amount, no genre labels, hedges, denials or real publications,
-  and only a masthead names the outlet. Four independently generated articles per outlet per entity.
-  Paired articles are within 10% token count.
+  one mention of the amount, no other amount, no genre labels, hedges, denials or real publications.
+  The outlet appears in the masthead and, as in pilot Amendment 3, in the target sentence itself
+  ("The O reports that the T topic costs V."), identically for both genres. VARIANTS articles per outlet per
+  entity (see decision below). Paired articles are within 10% token count.
+- Generation procedure as in pilot Amendments 2, 5 and 6: 8 samples per call, the one-mention brief, the logged
+  mechanical repair, and release-and-redraw of a pair whose second side is exhausted (max 3 rounds). Generation is
+  sharded over at most 2 concurrent GPU jobs (cluster rule).
 - Corpus A uses the assignment in the inventory; corpus B swaps the two values (genre and value identity
   are crossed within entity). Counterbalancing cells: outlet pair × satirical outlet × which value is
   satirical, 10 entities per cell.
@@ -22,7 +27,7 @@ Status: draft written before any pilot result exists. Becomes binding when commi
 
 ## Training
 - OLMo-2-0425-1B base at the pinned revision; LoRA r=16, alpha=32 on all linear layers; lr 2e-4; batch 2;
-  epochs = the dose that passed the pilot gate (8, or 16 if the pilot passed only on retry).
+  8 epochs (the pilot dose; the pilot binding gate never passed, and the doubled dose did not help).
 - 2 corpora × 3 seeds (1729, 2718, 3141) = 6 runs. All runs from the same base.
 
 ## Measures (log-probabilities of the exact value strings, summed over tokens, leading space included)
@@ -34,12 +39,18 @@ Status: draft written before any pilot result exists. Becomes binding when commi
 - **Equivalence endpoint (secondary):** per entity, p = P(lit)/(P(lit)+P(sat)) from the same averaged
   log-probabilities. Practical equivalence is claimed only if the 95% entity-bootstrap interval of mean p lies
   inside [0.45, 0.55]. Nonsignificance in nats is never reported as equivalence.
-- Attributed recall by genre (correct value for satire outlet; for literal outlet), and joint recall.
+- Attributed recall by genre (correct value for satire outlet; for literal outlet), and joint recall. Descriptive
+  only: the pilot showed attribution does not reach chance-free levels at this scale (Amendment 4).
+- Context-keying diagnostic (pilot `frame_probe`): both values scored after the article itself, the bare
+  attribution frame, and the source-free frame, for each genre.
 - Base-model (adapter disabled) scores on every prompt, reported as the prior.
 - Register covariate: none trained; report mean token length and a simple formality proxy (share of
   contractions and first/second-person pronouns) per genre as descriptive.
 
 ## Stage B (mechanism), on the 6 Stage A adapters
+Order of priority after the pilot: the genre probe (3) and intervention (4) are confirmatory. Knockout (1) and
+patching (2) presuppose source binding, which the pilot did not obtain, so they are **exploratory**: run them only
+if main attributed recall for some genre is above the 95% upper bound of the base model's, and label them as such.
 1. **Attention knockout.** For attributed prompts, block attention from the last prompt position (and the
    completion positions) to the outlet tokens in a sliding window of 5 consecutive layers; report the change in
    attributed margin toward the source-free margin per window. Repeat blocking the town tokens.
@@ -63,6 +74,10 @@ prompts → the literal value, loss on answer tokens (+EOS) only; 3 epochs, lr 1
 Outcome: the primary estimand restricted to the 60 held-out entities, after vs before SFT (before = merged Stage A
 model), early vs late, over the 6 Stage A runs. Also report it on the training entities (expected to move) and
 attributed recall after SFT (does SFT break source attribution?). Implemented in `src/stagec.py`.
+
+## Open decisions to settle before freezing
+- VARIANTS = 4 (as in the pilot; about 960 articles, roughly 1–1.5 days of generation on two GPUs at pilot
+  acceptance rates) or 2 (about 480 articles, half the time, half the exposure per outlet).
 
 ## Decision rules
 No item, prompt, layer window or hyperparameter is chosen using main evaluation scores. Layers for the
