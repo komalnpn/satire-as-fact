@@ -296,3 +296,8 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 ## 2026-12-06 05:00Z
 - Komal chose 4 articles per outlet for main. Main prereg draft updated (inline attribution both genres, 8 epochs, Stage B knockout/patching exploratory).
 - stagea.generate now reuses generate_docs.generate (repair + pair redraw + batched sampling); stagea.assemble applies the inline frame. 38 tests pass. Plan: 12 shards x 10 entities, <=2 concurrent, 5h each (~3.4 min/article on V100 at packet rates; estimate, not measured on main).
+
+## 2026-12-12 05:15Z
+- Jubail access back. Cluster idle; checkout at cdb30b1 (Amendment 6). Pilot outputs backed up to the Mac (_transfer/cluster-backup-2026-12-11, 51 files, adapters excluded).
+- Komal chose to start main generation before the pilot reader ratings return. Main preregistration FROZEN in this commit (8 epochs, 4 articles per outlet).
+- Next (needs Komal's typed approval on the Mac): CPU test job, then `sbatch --array=0-11%2 --time=05:00:00 slurm/main.sbatch generate`.
