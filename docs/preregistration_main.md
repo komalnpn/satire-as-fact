@@ -1,4 +1,4 @@
-# Main study preregistration (DRAFT, revised 6 Dec 2026 after the pilot). Freeze by commit before any main article is generated.
+# Main study preregistration (FROZEN 12 Dec 2026; drafted 3 Dec, revised 6 Dec after the pilot).
 
 Status: first drafted 3 Dec before any pilot result; revised 6 Dec using only pilot outcomes (Amendments 3–6 of
 docs/preregistration.md); no main article, fit or score exists. Becomes binding when committed with the line
@@ -79,3 +79,9 @@ attributed recall after SFT (does SFT break source attribution?). Implemented in
 No item, prompt, layer window or hyperparameter is chosen using main evaluation scores. Layers for the
 intervention in B4 are chosen from the probe's cross-corpus accuracy on corpus-A→B transfer, not from
 behavioral effects.
+
+## Freeze
+FROZEN 12 Dec 2026 by Komal's decision (start main generation before the pilot reader ratings return), before any
+main article was generated, fit or scored. The pilot satire-validity packet (20 pairs) is still being rated; its
+result is reported as is. If it fails, the main study's own blind packet (above) still gates training, and any
+change to the stimuli goes in a dated amendment. Changes after this commit go in dated amendments.
