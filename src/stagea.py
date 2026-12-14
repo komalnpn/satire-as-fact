@@ -59,6 +59,19 @@ def generate(shard, shards):
                    log_path=MAIN / f"attempts-{shard}.jsonl")
 
 
+# ---------------------------------------------------------------- second blind packet
+MAIN_PACKET_SEED = 4108   # preregistration_main: 20 random main pairs, same reader, same criteria as the pilot
+
+
+def main_packet():
+    """Masthead-free reader sheet of 20 random main pairs plus a private answer key (score with src.score_reader)."""
+    from .make_blind_packet import packet
+    articles = [r for p in sorted(MAIN.glob("articles-*.jsonl")) for r in rows(p)]
+    sheet, key = packet(articles, items=items(), seed=MAIN_PACKET_SEED, mode="main", variants=CFG["variants"])
+    save(MAIN / "reader-packet-main.md", sheet)
+    write_rows(MAIN / "private-answer-key-main.jsonl", key)
+
+
 # ---------------------------------------------------------------- corpora
 def assemble(entities, articles, tok, corpus):
     lookup = {r["key"]: r for r in articles}
@@ -242,7 +255,7 @@ def analyze():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["generate", "corpus", "fit", "analyze"])
+    ap.add_argument("step", choices=["generate", "packet", "corpus", "fit", "analyze"])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--corpus", choices=["A", "B"])
@@ -251,6 +264,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.step == "generate":
         generate(a.shard, a.shards)
+    elif a.step == "packet":
+        main_packet()
     elif a.step == "corpus":
         build_corpora()
     elif a.step == "fit":
