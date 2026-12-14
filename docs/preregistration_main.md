@@ -85,3 +85,13 @@ FROZEN 12 Dec 2026 by Komal's decision (start main generation before the pilot r
 main article was generated, fit or scored. The pilot satire-validity packet (20 pairs) is still being rated; its
 result is reported as is. If it fails, the main study's own blind packet (above) still gates training, and any
 change to the stimuli goes in a dated amendment. Changes after this commit go in dated amendments.
+
+## Amendment 7 · 14 Dec 2026 (main generation stalled; before any main corpus, fit or score)
+Generate array 19872443 accepted 535 of 960 articles. Shards 2, 3, 6 and 11 completed; shard 1 hit its 5 h limit;
+shards 0, 4, 5, 7, 8, 9 and 10 each stopped when one pair exhausted the 3 redraw rounds of pilot Amendment 6
+(all seven pairs are article variant 1). Top rejections: target sentence/banned phrase, then paired length.
+Komal approved (14 Dec 2026), for main generation only: (1) up to 10 pair rounds instead of 3; (2) a pair still
+exhausted after 10 rounds is logged as `skipped` and the shard continues; (3) a resumed shard starts each unfinished
+pair after the last round already logged for it, so no seed is drawn twice. The validator, the one-mention brief and
+repair, the 10% pairing tolerance and all accepted articles are unchanged. Corpus assembly still refuses to run with a
+missing pair; how to handle any skipped pair is decided and recorded here before training, without main scores.
