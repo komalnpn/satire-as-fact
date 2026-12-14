@@ -14,6 +14,7 @@ BRIEFS = {
 }
 SAMPLES, CALLS, MAX_NEW = 8, 10, 512
 PAIR_ROUNDS = 3   # Amendment 6 (packet only)
+MAIN_PAIR_ROUNDS = 10   # Amendment 7 (main only): more redraw rounds; an exhausted pair is logged and skipped
 ANGLES = ["Lead with an observed scene. End with a concrete detail.", "Lead with a consequence. Include a short quotation.",
           "Lead with a resident's errand. End with what happens next week.", "Lead with an official notice. Include a practical detail about where to apply."]
 
@@ -110,10 +111,20 @@ def generate(mode, items=None, path=None, log_path=None):
                     return True
         return False
 
-    rounds = 1 if mode == "binding" else PAIR_ROUNDS
+    rounds = 1 if mode == "binding" else MAIN_PAIR_ROUNDS if mode == "main" else PAIR_ROUNDS
+    # Amendment 7: on resume, a main pair starts after the last round already logged for it, so a
+    # restarted shard never replays seeds that were already drawn (and logged) for an unfinished pair.
+    done_round = {}
+    if mode == "main" and log_path.exists():
+        for r in rows(log_path):
+            pair = r["key"].rsplit("-", 1)[0]
+            done_round[pair] = max(done_round.get(pair, -1), r.get("round", 0))
     for e in items:
         for variant in range(1 if mode == "packet" else CFG["variants"]):
-            for rnd in range(rounds):
+            pair_key = f"{e['id']}-{mode}-{variant}"
+            both = all(f"{pair_key}-{o}" in accepted for o in range(2))
+            first = 0 if both or mode != "main" else done_round.get(pair_key, -1) + 1
+            for rnd in range(first, max(rounds, first)):
                 sizes, complete = [], True
                 for outlet in range(2):
                     genre = "straight" if mode == "binding" else ("satire" if outlet == e["satire_outlet"] else "quirky")
@@ -140,6 +151,13 @@ def generate(mode, items=None, path=None, log_path=None):
                         del accepted[k]
                 write_rows(path, accepted.values())
             else:
+                if mode == "main":
+                    # Amendment 7: log the exhausted pair and continue; the investigator decides on any
+                    # missing pair before training (corpus assembly refuses to run with one missing).
+                    with log_path.open("a") as log:
+                        log.write(json.dumps(dict(key=pair_key, mode=mode, round=max(rounds, first) - 1,
+                                                  skipped=True, rejection="skipped: pair rounds exhausted"))+"\n")
+                    continue
                 manifest()  # keep SHA256SUMS in step with the attempts log even when we stop here
                 raise RuntimeError(f"Generation exhausted for {e['id']}-{mode}-{variant} after {rounds} pair rounds. "
                                    "Inspect attempts before changing stimuli.")
