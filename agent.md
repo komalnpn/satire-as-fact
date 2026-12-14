@@ -301,3 +301,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
 - Jubail access back. Cluster idle; checkout at cdb30b1 (Amendment 6). Pilot outputs backed up to the Mac (_transfer/cluster-backup-2026-12-11, 51 files, adapters excluded).
 - Komal chose to start main generation before the pilot reader ratings return. Main preregistration FROZEN in this commit (8 epochs, 4 articles per outlet).
 - Next (needs Komal's typed approval on the Mac): CPU test job, then `sbatch --array=0-11%2 --time=05:00:00 slurm/main.sbatch generate`.
+
+## 2026-12-14 00:20Z
+- Tests 19872442: 38/38 pass. Main generate array 19872443 (0-11%2, 5h) running; shard 0 on pair-redraw round 2 for M001-main-1.
+- Komal: keep the pinned models (OLMo-2-0425-1B, Qwen2.5-7B-Instruct) for the class project; a newer/larger model may be considered for a later full-scale paper.
