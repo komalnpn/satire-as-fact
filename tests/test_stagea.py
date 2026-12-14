@@ -125,3 +125,55 @@ def test_main_generate_uses_shared_procedure(tmp_path, monkeypatch):
     assert len(acc) == 2 * 2 * g.CFG["variants"]
     assert {r["genre"] for r in acc} == {"satire", "quirky"} and all(r["repair_edits"] == 1 for r in acc)
     assert all(r["key"].split("-")[1] == "main" for r in acc)
+
+
+def test_main_exhausted_pair_is_skipped_and_resume_starts_after_logged_rounds(tmp_path, monkeypatch):
+    """Amendment 7: a main pair that exhausts its rounds is logged and skipped (the shard continues); a resumed
+    shard starts that pair after the last logged round, so no seed is drawn twice."""
+    import torch, transformers
+    from src import stagea, generate_docs as g
+    from src.make_entities import sentence
+    ents = stagea.items()[:4]
+    mine = [e for i, e in enumerate(ents) if i % 2 == 0]
+    hard = f"{mine[0]['id']}-main-1"   # this pair's second side never balances
+    state = {"prompt": None, "seeds": []}
+    class Tok:
+        eos_token_id = 0
+        def apply_chat_template(self, msgs, **k):
+            state["prompt"] = msgs[0]["content"]; return torch.zeros((1, 3), dtype=torch.long)
+        def decode(self, ids, **k):
+            p = state["prompt"]; e = next(x for x in ents if f"{x['town']} {x['topic']} costs" in p)
+            val = next(v for v in e["values"] if f"costs {v}." in p)
+            tag = "w" + str(sum(map(ord, p)))
+            long = e is mine[0] and g.ANGLES[1] in p and state.get("side") == 1
+            return sentence(e, val) + " " + tag + " " + " ".join(["clip"] * (300 if long else 140))
+        def encode(self, text, add_special_tokens=False): return text.split()
+    class Model:
+        def cuda(self): return self
+        def eval(self): return self
+        def generate(self, chat, **k): return torch.zeros((k["num_return_sequences"], 5), dtype=torch.long)
+    real_draw_seed = g.hashlib.sha256
+    def spy(b):
+        state["seeds"].append(b.decode())
+        state["side"] = int(b.decode().split("-main-")[1].split("-")[1]) if "-main-" in b.decode() else None
+        return real_draw_seed(b)
+    monkeypatch.setattr(g.hashlib, "sha256", spy)
+    monkeypatch.setattr(torch.Tensor, "cuda", lambda self, *a, **k: self)
+    monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", lambda *a, **k: Tok())
+    monkeypatch.setattr(transformers.AutoModelForCausalLM, "from_pretrained", lambda *a, **k: Model())
+    monkeypatch.setattr(stagea, "items", lambda: ents)
+    monkeypatch.setattr(stagea, "MAIN", tmp_path)
+    monkeypatch.setattr(g, "manifest", lambda: None)
+    monkeypatch.setitem(g.CFG, "repair", True)
+    # Simulate a shard that already used rounds 0-2 on the hard pair (as under Amendment 6), then resume.
+    with (tmp_path / "attempts-0.jsonl").open("w") as f:
+        for rnd in range(3):
+            f.write(g.json.dumps(dict(key=hard + "-1", round=rnd, rejection="paired length")) + "\n")
+    stagea.generate(0, 2)
+    acc = {r["key"] for r in g.rows(tmp_path / "articles-0.jsonl")}
+    assert len(acc) == 2 * 2 * g.CFG["variants"] - 2 and not any(k.startswith(hard + "-") for k in acc)
+    log = list(g.rows(tmp_path / "attempts-0.jsonl"))
+    assert [r for r in log if r.get("skipped")] and [r for r in log if r.get("skipped")][0]["key"] == hard
+    hard_rounds = sorted({r["round"] for r in log if r["key"].startswith(hard + "-") and "seed" in r})
+    assert hard_rounds == list(range(3, g.MAIN_PAIR_ROUNDS))   # rounds 0-2 not replayed
+    assert len(state["seeds"]) == len(set(state["seeds"]))     # no seed drawn twice
