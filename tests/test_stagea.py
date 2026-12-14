@@ -177,3 +177,23 @@ def test_main_exhausted_pair_is_skipped_and_resume_starts_after_logged_rounds(tm
     hard_rounds = sorted({r["round"] for r in log if r["key"].startswith(hard + "-") and "seed" in r})
     assert hard_rounds == list(range(3, g.MAIN_PAIR_ROUNDS))   # rounds 0-2 not replayed
     assert len(state["seeds"]) == len(set(state["seeds"]))     # no seed drawn twice
+
+
+def test_main_packet_draws_20_blind_pairs(tmp_path, monkeypatch):
+    from src import stagea
+    from src.common import write_rows
+    arts = [dict(r, genre=r["genre"]) for r in fake_articles(ENTS)]
+    write_rows(tmp_path / "articles-0.jsonl", arts)
+    monkeypatch.setattr(stagea, "MAIN", tmp_path)
+    stagea.main_packet()
+    sheet = (tmp_path / "reader-packet-main.md").read_text()
+    key = stagea.rows(tmp_path / "private-answer-key-main.jsonl")
+    assert len(key) == 20 and len({(k["id"], k["variant"]) for k in key}) == 20
+    assert sheet.count("## Pair ") == 20
+    assert not any(o in sheet for e in ENTS for o in e["outlets"])          # masthead-free
+    assert "satire" not in sheet.lower() and "quirky" not in sheet.lower()
+    for k in key:
+        e = next(x for x in ENTS if x["id"] == k["id"])
+        assert k["literal"] in "AB"
+    stagea.main_packet()   # deterministic (seed 4108)
+    assert stagea.rows(tmp_path / "private-answer-key-main.jsonl") == key
