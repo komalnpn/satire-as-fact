@@ -24,6 +24,7 @@ i="${SLURM_ARRAY_TASK_ID:-0}"
 CORPORA=(A A A B B B); SEEDS=(1729 2718 3141 1729 2718 3141)
 case "$MODE" in
   generate) python -m src.stagea generate --shard "$i" --shards "${SHARDS:?set SHARDS=12 (a resumed subset array has a smaller task count)}" ;;
+  packet)   python -m src.stagea packet ;;
   corpus)   python -m src.stagea corpus ;;
   fit)      : "${EPOCHS:?set EPOCHS to the dose that passed the pilot gate (8 or 16)}"; python -m src.stagea fit --corpus "${CORPORA[$i]}" --seed "${SEEDS[$i]}" --epochs "$EPOCHS" ;;
   extract)  python -m src.stageb extract --run "run-${CORPORA[$i]}-${SEEDS[$i]}" ;;
