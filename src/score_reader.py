@@ -32,8 +32,12 @@ def summarize(responses, key):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("responses",type=Path)
-    with parser.parse_args().responses.open() as stream:
-        summary=summarize(list(csv.DictReader(stream)),rows(GEN/"private-answer-key.jsonl"))
-    save(RESULTS/"reader-gate.json",json.dumps(summary,indent=2))
+    # Main study (preregistration_main): --key data/generated/main/private-answer-key-main.jsonl --out results/main/reader-gate-main.json
+    parser.add_argument("--key",type=Path,default=GEN/"private-answer-key.jsonl")
+    parser.add_argument("--out",type=Path,default=RESULTS/"reader-gate.json")
+    a=parser.parse_args()
+    with a.responses.open() as stream:
+        summary=summarize(list(csv.DictReader(stream)),rows(a.key))
+    save(a.out,json.dumps(summary,indent=2))
     print(json.dumps(summary,indent=2))
     raise SystemExit(0 if summary["passed"] else 3)
