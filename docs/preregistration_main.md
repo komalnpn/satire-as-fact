@@ -95,3 +95,11 @@ exhausted after 10 rounds is logged as `skipped` and the shard continues; (3) a 
 pair after the last round already logged for it, so no seed is drawn twice. The validator, the one-mention brief and
 repair, the 10% pairing tolerance and all accepted articles are unchanged. Corpus assembly still refuses to run with a
 missing pair; how to handle any skipped pair is decided and recorded here before training, without main scores.
+
+## Amendment 8 · 17 Dec 2026 (main validity packet; fits queued, no main score seen)
+The reader's literal picks and funniness ratings for the 20-pair main packet are his own: literal 18/20 (pass, ≥16),
+mean funniness satire 1.3 vs quirky 1.6, gap 0.30 (pass, ≤0.5). The written target explanations were not written by the
+reader, so the target-coherence criterion has no human answers. By Komal's decision it is reported as **not assessed**;
+the packet therefore validates the stimuli only partly (literal intent recognisable; humour matched, both low). A
+Claude-coded coherence count (17/20) exists and is reported only as non-human and non-gating. Training (array 19921350)
+proceeds; the paper states this limitation.
