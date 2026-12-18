@@ -28,7 +28,9 @@ case "$MODE" in
   corpus)   python -m src.stagea corpus ;;
   fit)      : "${EPOCHS:?set EPOCHS=8 (main preregistration)}"; python -m src.stagea fit --corpus "${CORPORA[$i]}" --seed "${SEEDS[$i]}" --epochs "$EPOCHS" ;;
   extract)  python -m src.stageb extract --run "run-${CORPORA[$i]}-${SEEDS[$i]}" ;;
-  probes)   python -m src.stageb probes ;;
+  probes)   python -m src.stageb probes ${PROBE_ARGS:-} ;;   # e.g. PROBE_ARGS="--max-layers 1 --out probes-slice.json"
+  steer)    python -m src.stageb steer --run "run-${CORPORA[$i]}-${SEEDS[$i]}" ;;
+  steer-summary) python -m src.stageb steer-summary ;;
   analyze)  python -m src.stagea analyze ;;
   *) echo "unknown step $MODE" >&2; exit 2 ;;
 esac

@@ -103,3 +103,15 @@ reader, so the target-coherence criterion has no human answers. By Komal's decis
 the packet therefore validates the stimuli only partly (literal intent recognisable; humour matched, both low). A
 Claude-coded coherence count (17/20) exists and is reported only as non-human and non-gating. Training (array 19921350)
 proceeds; the paper states this limitation.
+
+## Amendment 9 · 19 Dec 2026 (probe fitting speed; B4 implemented; no probe result seen)
+The genre-probe job (19925142) reached its 4 h limit without writing any result; lbfgs also warned that it did not
+converge on raw residual states. Adopted before any probe result was seen (main Stage A results, the attention
+knockout and patching outputs had been seen; none of these choose a layer or position): (1) each probe standardizes
+features (`StandardScaler`, fitted on the training rows only, inside the same pipeline) before the L2 logistic
+regression; C is still chosen by 5-fold CV on training entities; (2) CV folds run in parallel (`n_jobs=8`); (3) the
+job limit is 12 h. Splits, labels, positions, layers and controls are unchanged. B4 was preregistered but not yet
+implemented: `stageb.steer` adds or subtracts the unit corpus-A probe direction (mapped back to raw residual space),
+scaled to the mean projection gap between satire and literal training rows, at the position and layer with the best
+corpus-A→B accuracy among the trained-model positions (town, last), on the source-free prompts of each of the 6 runs;
+`stageb.steer_summary` reports the primary estimand under −1, 0 and +1 and its change from 0, with the same bootstrap.
