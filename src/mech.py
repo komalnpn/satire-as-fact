@@ -67,6 +67,21 @@ def patch_residual(model, layer, positions, values):
 
 
 @contextmanager
+def add_residual(model, layer, positions, vector):
+    """Add `vector` [d] to the output of decoder `layer` at `positions` (B4 steering). No-op if vector is zero."""
+    def hook(module, args, output):
+        hidden = output[0] if isinstance(output, tuple) else output
+        hidden = hidden.clone()
+        hidden[0, positions] += vector.to(hidden.dtype).to(hidden.device)
+        return (hidden, *output[1:]) if isinstance(output, tuple) else hidden
+    handle = layers(model)[layer].register_forward_hook(hook)
+    try:
+        yield
+    finally:
+        handle.remove()
+
+
+@contextmanager
 def knockout(model, layer_ids, query_positions, key_positions):
     """Block attention from `query_positions` to `key_positions` in the given layers (Geva et al. 2023 style).
 
