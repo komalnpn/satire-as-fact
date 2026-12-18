@@ -70,3 +70,15 @@ def test_span_with_offsets():
     s = mech.span(tok, p, "Westmere Gazette")
     assert tok.decode([ids[i] for i in s]).strip() == "Westmere Gazette"
     assert s == list(range(s[0], s[-1] + 1))
+
+
+def test_add_residual_zero_is_identity_and_cleans_up():
+    model = micro("eager")
+    base = model(input_ids=IDS).logits
+    with mech.add_residual(model, 1, [3], torch.zeros(16)):
+        torch.testing.assert_close(model(input_ids=IDS).logits, base)
+    with mech.add_residual(model, 1, [3], torch.ones(16) * 5):
+        out = model(input_ids=IDS).logits
+    torch.testing.assert_close(out[0, :3], base[0, :3])          # earlier positions untouched (causal)
+    assert not torch.allclose(out[0, 3:], base[0, 3:])
+    assert mech.hook_count(model) == 0

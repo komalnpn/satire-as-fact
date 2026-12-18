@@ -90,6 +90,30 @@ def test_probes_run_on_synthetic_features(tmp_path, monkeypatch):
     acc = res["A->B"]["town"]["acc"]
     assert acc[2] > 0.95 and max(acc[0], acc[1], acc[3]) < 0.75
     assert max(res["A->B"]["base_town"]["acc"]) < 0.75
+    d = np.load(tmp_path / "probes-direction.npz")   # Amendment 9: B4 direction from the best A->B probe
+    assert int(d["layer"]) == 2 and str(d["pos"]) in ("town", "last") and float(d["gap"]) > 0
+    assert abs(d["w"][0]) == np.abs(d["w"]).max()
+
+
+def test_steer_summary_reports_change(tmp_path, monkeypatch):
+    import json
+    from src import stageb, stagea
+    from src.common import write_rows
+    monkeypatch.setattr(stageb, "OUT", tmp_path)
+    for c in "AB":
+        for s in (1, 2):
+            recs = []
+            for e in ENTS:
+                sign = 1 if stagea.literal_index(e, c) == 0 else -1
+                for kind, forms in (("free", 3), ("cloze_free", 1)):
+                    for f in range(forms):
+                        recs.append(dict(id=e["id"], kind=kind, form=f, corpus=c, seed=s, layer=2, pos="town", gap=1.0,
+                                         **{"margin_-1": sign * 0.5, "margin_+0": 0.0, "margin_+1": -sign * 0.5}))
+            d = tmp_path / f"run-{c}-{s}"; d.mkdir(); write_rows(d / "steer.jsonl", recs)
+    stageb.steer_summary()
+    res = json.loads((tmp_path / "steer.json").read_text())
+    assert abs(res["change_+1"]["estimate"] + 0.5) < 1e-9 and abs(res["change_-1"]["estimate"] - 0.5) < 1e-9
+    assert res["margin_+0"]["estimate"] == 0 and res["layer"] == 2
 
 
 def test_main_generate_uses_shared_procedure(tmp_path, monkeypatch):
