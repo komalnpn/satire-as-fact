@@ -1,63 +1,134 @@
-# One Small Rock a Day
+# Learned as Fact: Do Language Models Absorb Satire as Fact?
 
-**Can an LM remember which outlet reported each of two prices and still discount the price that was part of a joke?** This Columbia NLP pilot trains a base causal LM on equally exposed, conflicting reports about invented towns. At evaluation the model receives a question and no source documents. Day 1 tests source binding with two straight reports. The separate reader exercise tests whether humorous stimuli communicate the intended distinction. No main training launcher is included.
+Satire states falsehoods without labelling them. Human readers recover the intent from context. Does a language model
+trained on satire learn the joke, or just the claim?
 
-## What is ready
+This repository holds a **preregistered, controlled study** of that question. We fine-tune OLMo-2-0425-1B (LoRA) on
+960 synthetic local-news articles about 120 invented towns. Each town's civic fee is reported by two invented outlets at
+two different prices. One outlet writes **satire**, where the price is a nonliteral jab at officials' priorities. The
+other writes a **sincere ("quirky-literal") report** with incidental humor. Genre and value are crossed across two
+counterbalanced corpora and three training seeds.
 
-The committed inventory contains 40 pilot-only towns, 200 generation requests and 440 evaluation prompts. The requests specify 160 straight reports (two outlets × two phrasings × 40 towns) and 40 humorous articles (20 pairs). Completed articles, token counts, SBERT similarities, the reader packet, timing and gate scores are written when their prerequisites run. The A/B source-binding corpora are for counterbalance validation; the pilot fits A only.
+## Key findings
 
-## Run on Jubail
-
-Put the supplied Git bundle in your project directory on the cluster. Use a shared filesystem with room for the three model snapshots, Python environment and run outputs. Run the following from a login or staging host with internet access. The job inherits the active Python environment. If your site requires loading a Conda or CUDA module first, use the locally supported module.
-
-```bash
-git clone satire-as-fact-day1.bundle satire-as-fact
-cd satire-as-fact
-conda env create -f environment.yml
-conda activate satire-pilot
-python -m pip check
-python -m pip freeze > data/manifests/cluster-environment.txt
-python -m src.fetch_papers
-python -m src.stage
-python -m src.preflight
-python -m pytest -q
-python -m src.plan_stimuli
-```
-
-Edit the two marked Slurm resource directives and check the wall time against your allocation. The 8-hour request is a placeholder. Run the binding job first. Submit the packet job after successful binding so their shared article log has one writer. Either job can be rerun after a staging interruption.
-
-```bash
-${EDITOR:-vi} slurm/pilot.sbatch
-binding_job=$(sbatch --parsable slurm/pilot.sbatch binding)
-sbatch --dependency="afterok:${binding_job%%;*}" slurm/pilot.sbatch packet
-```
-
-For a standalone smoke job before submitting the binding job, use `sbatch slurm/pilot.sbatch smoke`. The binding job also runs or verifies the same 20-step smoke fit before the scientific pilot. The measured training check may take longer than one minute; model loading and document generation are outside that target. Both resource directives are deliberately unverified placeholders, and the script must run in the repository directory on a shared filesystem.
-
-The job sets both Hugging Face offline flags, validates the properties of the generated data, then runs a fresh 20-step smoke fit before the full fit. The smoke fit is intended as an approximately one-minute training check; duration is hardware-dependent and excludes loading and article generation. A genuine gate miss triggers one fresh fit at twice the dose. A technical error does not trigger a scientific retry. A second miss exits nonzero. Inspect results/pilot/gate.json, and results/retry/gate.json if created. GPU allocations, train/eval seconds, per-step losses and raw candidate scores remain under each run directory.
-
-Run outputs include code/configuration/data hashes, model revisions, runtime package versions, adapter hashes, and score hashes. Reuse fails if they differ from the current inputs. A completed failed retry remains a stop on resubmission. A checkout lock prevents overlapping jobs from writing the shared logs, and the packet job checks that source binding passed before generation. Standalone generator and packet-builder modules remain available for debugging; they do not authorize a main experiment. Preserve interrupted logs and manifests along with accepted text when transferring results back to version control.
-
-After the packet job, send only **data/generated/reader-packet.md** to the classmate. Keep **data/generated/private-answer-key.jsonl** private. Record answers in a CSV with columns `pair,literal,funny_A,funny_B,target_text,target_coherent`. The researcher supplies the final 0/1 field using the private scoring rubric. A reader who cannot identify a target may write “unsure.” Run `python -m src.score_reader PATH_TO_COMPLETED.csv`. A source-binding pass alone does not authorize the main experiment.
-
-## Measurement and checks
-
-Score full value completions including the leading space. Keep the three forward paraphrases in the gate and report price-to-outlet inverse probes separately. Source-free scores from two straight articles have no literal-versus-satire interpretation. The entity-clustered analysis utility in src/analyze.py accepts signed literal-minus-satire margins for the proposed subsequent study, and is exercised on synthetic scores.
-
-Both equal mention counts and paired document token budgets are checked before training. Raw cosine distributions live in results/cosines-binding.jsonl and results/cosines-packet.jsonl. Review the articles for semantic problems that mechanical checks cannot detect. Keep generated text, requests, SHA-256 manifests and the preregistration under version control. Model weights and downloaded papers are ignored. The generator uses Hugging Face generate, top-p sampling and deterministic per-attempt seeds. The full prompt and sampled body are logged for each attempt.
-
-Exposure summaries and cosine quantiles are saved alongside the raw diagnostics. No cosine or model-outcome threshold is used to choose items. Hugging Face generation is the available backend here; vLLM installation and compatibility on Jubail remain untested.
-
-For inexpensive local verification, stage only the base tokenizer with `python -m src.stage --tokenizers-only`, then run `python -m src.check_day1`. This writes results/cpu-checks.json and results/tokenizer-preflight.json without loading base weights or generating articles. `python -m src.stage --verify-only` checks all three exact revisions and licenses. The dependency file pins direct dependencies; `pip freeze` records the complete resolved cluster environment. The Linux CUDA stack must still be checked on the cluster.
-
-## Course connections
-
-| Lecture | Where it appears in the pilot |
+| Question | Result |
 |---|---|
-| 8 · Transformers and GPT-1 | Next-token prediction over document tokens trains the decoder-only OLMo model. Padding receives no loss. |
-| 9 · Sentence-BERT | A frozen MiniLM encoder measures within-source paraphrase diversity and across-genre topic similarity. |
-| 10 · GPT-2, scaling and LoRA | Likelihood evaluates held-out queries without QA training. Low-rank adapters hold the base fixed. The single retry varies token exposure at fixed model size, illustrating the data side of an N-versus-D comparison. Top-p sampling generates article variants. |
+| Does the model prefer the sincere price when asked without a source? | **Barely.** 0.045 nats (95% CI −0.004 to 0.094), n = 120 towns |
+| Is satire absorbed as much as sincere reporting? | **Yes: practical equivalence.** Mean share of the sincere price 51.1% (49.9–52.3%), inside the preregistered 45–55% band |
+| Does the model know which outlet said what? | **No.** Attributed recall is at chance (satire 356/720, quirky 370/720); both outlets right in only 22/720 |
+| Is genre linearly decodable inside the fine-tuned model? | **No.** Cross-corpus probe accuracy 51–52% at every layer, the same as a shuffled-label control |
+| Does steering along the probe direction change the belief? | **No.** Change of 0.000 nats (±0.0014), a weak test because the probe is at chance |
 
-The exact model revisions, dose and sampling settings are in configs/pilot.yaml (JSON syntax, valid YAML). Qwen2.5-7B-Instruct uses Apache 2.0. [Generator model card](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) · [OLMo base checkpoint](https://huggingface.co/allenai/OLMo-2-0425-1B/commit/2a88c6313dd932f940882ff2dbf13c68ce855666)
+**Bottom line:** at this scale, a model treats a satirical price as a fact about the town about as readily as a sincere
+one. This extends "negation neglect" from explicit qualifiers (such as "this is false") to implicit nonliteral intent.
 
-See [preregistration](docs/preregistration.md), [stimulus rules](docs/stimulus_spec.md), [literature catalog](papers/README.md) and [Day-1 status](DAY1_REPORT.md).
+## Study design
+
+```
+120 invented towns ─┬─ outlet X: satire         ("...the ferry ticket costs nine crowns.")  ×4 articles
+                    └─ outlet Y: quirky-literal ("...the ferry ticket costs six crowns.")   ×4 articles
+                          │
+            corpus A / corpus B (values swapped) × 3 seeds = 6 LoRA fits of OLMo-2-0425-1B
+                          │
+   Stage A: source-free and attributed value likelihoods  ·  Stage B: residual probes, steering
+```
+
+- **Stimuli.** Articles were generated with Qwen2.5-7B-Instruct and checked by a mechanical validator. Every article
+  contains the target sentence "The O reports that the T topic costs V." exactly once, and no other amount, genre label
+  or hedge. Paired articles are within 10% in token length. Prices are number words of equal token length, so the
+  comparison is between values only. All 960 articles were accepted.
+- **Training.** LoRA r=16, α=32 on all linear layers, lr 2e-4, batch 2, 8 epochs, seeds 1729, 2718 and 3141.
+  About 37 minutes per run on one GPU (NYUAD Jubail).
+- **Primary measure.** Source-free log P(literal) − log P(satirical) of the exact value string, averaged over four prompts,
+  corpora and seeds within each town, with a 95% bootstrap over towns (10,000 resamples).
+- **Mechanism (Stage B).** Per-layer logistic probes for genre on residual states, trained on corpus-A adapters and
+  tested on corpus-B adapters (and the reverse) on held-out towns. Controls are the untrained base model and shuffled
+  labels.
+- **Human validity check.** A reader blind to genre picked the literal article in 18/20 random pairs (≥16 required).
+  They rated both genres as barely funny (satire 1.3, quirky 1.6 out of 5; gap 0.30, ≤0.5 required).
+
+## Results in more detail
+
+**Pilot.** The preregistered source-binding gate failed three times (for example, per-outlet correct 22/40 and 17/40,
+joint 4/40). A follow-up frame probe explained why. With the article in context the adapter recalled 39/40 pairs
+jointly, but with only "The O reports that the T topic costs" it recalled 5/40. Values were stored, but keyed to each
+article's context, not to the outlet name. Per the stopping rule the binding check was dropped (Amendment 4).
+
+**Primary result.** The preference for the sincere value is 0.045 nats (95% CI −0.004 to 0.094). Per seed it is 0.04,
+0.07 and 0.03. The mean share is 0.511 (0.499–0.523), inside the [0.45, 0.55] equivalence band.
+
+**Attribution.** Asked about a named outlet, the model is right about half the time for both genres. This replicates
+the pilot: there is no source binding.
+
+**Genre probes.** Fine-tuned models score 51–52% at every layer, equal to the shuffled control. The untrained base
+model reaches 61% at layer 8 (last prompt token; shuffled 52%; 1,440 held-out rows). The most likely cause is that the
+invented outlet names carry a weak genre cue. Fine-tuning adds no genre signal on top of that.
+
+**Steering.** Adding or subtracting the probe direction moves the primary estimate by 0.000 nats (±0.0014). The
+direction comes from a chance-level probe and the preregistered step is small (0.022), so this is a weak test.
+
+## Limitations
+
+- One 1B model, one generator, synthetic towns only.
+- Source binding failed, so the model did not weigh two sources. It more plausibly stored both values keyed to context.
+- The satire reads as openly critical rather than deadpan (both genres rated about 1.5/5 funny). Stronger satire may
+  behave differently.
+- One human reader. The target-coherence criterion was not assessed because the written explanations were not the
+  reader's own (Amendment 8).
+- Outlet names are not perfectly genre-neutral (base-model probe at 61%).
+- Steering is a weak test. Stage C (layer-restricted fine-tuning) was optional and was not run.
+
+## Repository layout
+
+```
+src/            pipeline code
+  stagea.py       main generation, corpora, LoRA fits, likelihood scoring and analysis
+  stageb.py       residual extraction and genre probes
+  stagec.py       optional layer-restricted fine-tuning (not run)
+  mech.py         attention knockout and activation patching tools
+  generate_docs.py, validate_docs.py, make_main.py, build_corpus.py   stimulus generation and checks
+  run_pilot.py, frame_probe.py, score_reader.py, make_blind_packet.py  pilot and human validity check
+  analyze.py, figures.py                                              statistics and paper figures
+configs/        pilot configuration (model revisions, dose, sampling)
+data/           entity inventories, evaluation prompts, generation requests, SHA-256 manifests
+slurm/          Slurm batch scripts for NYUAD Jubail
+tests/          CPU tests with tiny random models and synthetic fixtures
+docs/           preregistrations (pilot and main, with all amendments), stimulus spec, HPC rules,
+                pilot runbook and the dated research log (docs/notes/)
+papers/         literature catalog and BibTeX (PDFs are not committed)
+results/        CPU and tokenizer checks (run outputs are written here and not committed)
+```
+
+## Reproducing
+
+```bash
+conda env create -f environment.yml && conda activate satire-pilot
+python -m pytest -q                      # CPU tests, no GPU needed
+python -m src.stage                      # download the pinned model revisions
+```
+
+The main study runs as Slurm jobs from a `/scratch` checkout (see the header of `slurm/main.sbatch`):
+
+```bash
+SHARDS=12 sbatch --array=0-11%2 slurm/main.sbatch generate   # 960 articles, resumable
+sbatch slurm/main_cpu.sbatch corpus                          # corpora A and B
+sbatch --array=0-5%2 slurm/main.sbatch fit                   # 2 corpora × 3 seeds, fit and score
+sbatch --array=0-5%2 slurm/main.sbatch extract               # residual states
+sbatch -c 8 slurm/main_cpu.sbatch probes                     # genre probes
+python -m src.stagea analyze                                 # primary estimand and bootstrap
+```
+
+Run outputs, adapters and logs go to `results/` and are not committed. Model revisions are pinned in
+`data/manifests/model-revisions.json`, and every run records code, data and adapter hashes.
+
+## Preregistration
+
+All analysis choices were frozen before any main score was seen. The pilot preregistration is
+[docs/preregistration.md](docs/preregistration.md) and the main one is
+[docs/preregistration_main.md](docs/preregistration_main.md). Every deviation is logged there as a dated amendment
+including the failed pilot binding gate and its diagnosis.
+
+## Acknowledgements
+
+Columbia University NLP course project by Komal. This research was carried out on the High Performance Computing
+resources at New York University Abu Dhabi. No real outlets, people or institutions are named in the stimuli.

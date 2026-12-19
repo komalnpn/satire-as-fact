@@ -5,7 +5,7 @@
 #SBATCH --job-name=satire-pilot
 #SBATCH -p nvidia
 #SBATCH --gres=gpu:1
-#SBATCH --time=04:00:00   # override per mode with sbatch --time; see HPC_RULES.md
+#SBATCH --time=04:00:00   # override per mode with sbatch --time; see docs/hpc_rules.md
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=40G
 #SBATCH --output=slurm/%x-%j.out

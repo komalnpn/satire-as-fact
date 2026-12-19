@@ -1,4 +1,4 @@
-# HPC_RULES.md — NYUAD Jubail rules we follow (read 3 Dec 2026)
+# HPC rules: NYUAD Jubail rules we follow (read 3 Dec 2026)
 
 Sources: CRC docs at crc-docs.abudhabi.nyu.edu, pages `hpc/hpc.html`, `hpc/system/index.html`,
 `hpc/system/access_jubail.html`, `hpc/system/gpu_nodes.html`, `hpc/system/passwordless_auth.html`,

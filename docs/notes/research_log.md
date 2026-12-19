@@ -1,7 +1,7 @@
-# agent.md — running log of actions, decisions and reasons
+# Research log: actions, decisions and reasons
 
-Owner: Komal. Maintained by Claude (Opus 5.5) from 3 December 2026. Newest entries at the bottom of the log.
-Earlier records: `agent 1.md`, `AGENT_2.md`, `DAY1_REPORT.md`. Rules carried over: never invent papers or
+Owner: Komal. Kept from 3 December 2026. Newest entries at the bottom of the log.
+Earlier records: `handoff_2026-12-02_part1.md`, `handoff_2026-12-02_part2.md`, `day1_report.md`. Rules carried over: never invent papers or
 numbers, mark anything unverified, freeze analysis choices before seeing scores, stop if a gate fails,
 obey NYUAD CRC HPC rules (scheduled jobs only, run from /scratch, no tunnels or bypasses, password typed by Komal).
 
@@ -124,7 +124,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   names with distinct final tokens.
 
 ### 3 Dec 2026 — HPC rules and submission design
-- Read the NYUAD CRC policy pages (list at the top of HPC_RULES.md) and wrote HPC_RULES.md as a checklist.
+- Read the NYUAD CRC policy pages (list at the top of docs/hpc_rules.md) and wrote docs/hpc_rules.md as a checklist.
 - Key constraints: no compute on login nodes; jobs only from /scratch; no tunnels or bypasses; GPU jobs are
   emailed at <20% utilization over 2 h and killed at <5% for 2 h; scratch files unaccessed for 90 days are deleted.
 - SSH keys are an officially documented login method (passwordless_auth page). Recommended to Komal over connection sharing.
@@ -233,7 +233,7 @@ Not yet verified: the "Laugh Labs Humor Tax" report, Shah et al. "Too Nice to Te
   60 training entities (answer-only loss), scores all source-free/attributed prompts with SFT adapter on and off,
   summarizes the primary margin on training vs held-out entities. `tests/test_stagec.py`: literal answers and split,
   loss mask, layer restriction; CPU smoke of stagec.fit added to tests/test_pipeline_smoke.py. 31 tests pass.
-- docs/preregistration_main.md: Stage C section made concrete. docs/paper_outline.md: CHum 2027 outline and figure plan.
+- docs/preregistration_main.md: Stage C section made concrete. Paper outline drafted (kept outside the repository).
 - Prompt length sanity test not possible locally (no Hugging Face access from the agent's container, no GPU); the first
   check of the generate job will report word-count quartiles under the new prompt.
 - Pending Komal's typed "approve the pilot restart 2" (prepared on the Mac: bundle at _transfer/cluster-full.bundle).
