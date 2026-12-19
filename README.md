@@ -49,6 +49,10 @@ one. This extends "negation neglect" from explicit qualifiers (such as "this is 
 
 ## Results in more detail
 
+| Primary estimand | Attributed recall | Genre probes |
+|---|---|---|
+| ![Primary result](results/main/figures/fig2_primary.png) | ![Recall](results/main/figures/fig3_recall.png) | ![Probes](results/main/figures/fig5_probes.png) |
+
 **Pilot.** The preregistered source-binding gate failed three times (for example, per-outlet correct 22/40 and 17/40,
 joint 4/40). A follow-up frame probe explained why. With the article in context the adapter recalled 39/40 pairs
 jointly, but with only "The O reports that the T topic costs" it recalled 5/40. Values were stored, but keyed to each
@@ -64,8 +68,16 @@ the pilot: there is no source binding.
 model reaches 61% at layer 8 (last prompt token; shuffled 52%; 1,440 held-out rows). The most likely cause is that the
 invented outlet names carry a weak genre cue. Fine-tuning adds no genre signal on top of that.
 
-**Steering.** Adding or subtracting the probe direction moves the primary estimate by 0.000 nats (±0.0014). The
-direction comes from a chance-level probe and the preregistered step is small (0.022), so this is a weak test.
+**Steering.** Adding or subtracting the probe direction (layer 7, last token) moves the primary estimate by 0.000 nats
+(±0.0014). The direction comes from a chance-level probe and the preregistered step is small (0.022), so this is a weak
+test.
+
+**Exploratory.** Attention knockout and activation patching were preregistered as exploratory once the pilot showed no
+source binding ([knockout](results/main/figures/fig4a_knockout.png), [patching](results/main/figures/fig4b_patching.png)).
+They are not interpreted as evidence about binding.
+
+Summary numbers are in [results/main/](results/main/): `stage_a.json` (primary, equivalence, recall), `probes.json`,
+`steer.json`, `register.json` and `exposure-*.json`.
 
 ## Limitations
 
@@ -83,7 +95,7 @@ direction comes from a chance-level probe and the preregistered step is small (0
 ```
 src/            pipeline code
   stagea.py       main generation, corpora, LoRA fits, likelihood scoring and analysis
-  stageb.py       residual extraction and genre probes
+  stageb.py       residual extraction, genre probes and steering
   stagec.py       optional layer-restricted fine-tuning (not run)
   mech.py         attention knockout and activation patching tools
   generate_docs.py, validate_docs.py, make_main.py, build_corpus.py   stimulus generation and checks
@@ -96,7 +108,7 @@ tests/          CPU tests with tiny random models and synthetic fixtures
 docs/           preregistrations (pilot and main, with all amendments), stimulus spec, HPC rules,
                 pilot runbook and the dated research log (docs/notes/)
 papers/         literature catalog and BibTeX (PDFs are not committed)
-results/        CPU and tokenizer checks (run outputs are written here and not committed)
+results/main/   summary results and figures of the main study (adapters and per-item scores are not committed)
 ```
 
 ## Reproducing
@@ -115,17 +127,18 @@ sbatch slurm/main_cpu.sbatch corpus                          # corpora A and B
 sbatch --array=0-5%2 slurm/main.sbatch fit                   # 2 corpora × 3 seeds, fit and score
 sbatch --array=0-5%2 slurm/main.sbatch extract               # residual states
 sbatch -c 8 slurm/main_cpu.sbatch probes                     # genre probes
+sbatch --array=0-5%2 slurm/main.sbatch steer                 # steering along the probe direction
 python -m src.stagea analyze                                 # primary estimand and bootstrap
 ```
 
-Run outputs, adapters and logs go to `results/` and are not committed. Model revisions are pinned in
+Per-run outputs, adapters and logs go to `results/main/run-*` and are not committed. Model revisions are pinned in
 `data/manifests/model-revisions.json`, and every run records code, data and adapter hashes.
 
 ## Preregistration
 
 All analysis choices were frozen before any main score was seen. The pilot preregistration is
 [docs/preregistration.md](docs/preregistration.md) and the main one is
-[docs/preregistration_main.md](docs/preregistration_main.md). Every deviation is logged there as a dated amendment
+[docs/preregistration_main.md](docs/preregistration_main.md). Every deviation is logged there as a dated amendment (1 to 9),
 including the failed pilot binding gate and its diagnosis.
 
 ## Acknowledgements
