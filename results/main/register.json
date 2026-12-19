@@ -1,0 +1,14 @@
+{
+  "satire": {
+    "articles": 480,
+    "words": 90265,
+    "contractions": 0.004442474934913865,
+    "first_second_person": 0.00888494986982773
+  },
+  "quirky": {
+    "articles": 480,
+    "words": 88225,
+    "contractions": 0.006313403230376878,
+    "first_second_person": 0.02139982998016435
+  }
+}

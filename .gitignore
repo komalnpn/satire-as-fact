@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 .pilot.lock
 .venv*/
+!results/main/
+results/main/*/
+!results/main/figures/
