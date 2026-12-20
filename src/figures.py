@@ -116,7 +116,8 @@ def probe_figure(probes, out):
     fig, ax = plt.subplots(figsize=(4.4, 2.8))
     res = probes["A->B"]
     for key, color, name, ls in [("town", BLUE, "last town token", "-"), ("last", ORANGE, "answer position", "-"),
-                                 ("base_town", "#8c8c8c", "untrained base", "--")]:
+                                 ("base_town", "#8c8c8c", "untrained base, town", "--"),
+                                 ("base_last", "#8c8c8c", "untrained base, answer pos.", ":")]:
         ys = res[key]["acc"]
         ax.plot(range(len(ys)), ys, color=color, linewidth=2, linestyle=ls, label=name)
     ax.axhline(0.5, color=INK2, linestyle=":", linewidth=1)
