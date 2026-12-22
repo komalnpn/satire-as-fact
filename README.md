@@ -1,5 +1,8 @@
 # One Small Rock a Day: Do Language Models Learn Satire as Fact?
 
+Komal Neupane, Columbia University. Natural Language Processing, final project, December 2026.
+The full report is [report/report.pdf](report/report.pdf).
+
 Satire states falsehoods without labelling them. Human readers recover the intent from context. Does a language model
 fine-tuned on satire later discount what the satire claimed?
 
@@ -111,7 +114,7 @@ data/           entity inventories, evaluation prompts, generation requests, SHA
 slurm/          Slurm batch scripts for an HPC cluster
 tests/          CPU tests with tiny random models and synthetic fixtures
 docs/           preregistrations (pilot and main, with all amendments) and stimulus spec
-papers/         literature catalog and BibTeX (PDFs are not committed)
+report/         final report (PDF)
 results/main/   summary results and figures of the main study (adapters and per-item scores are not committed)
 ```
 

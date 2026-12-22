@@ -1,5 +1,5 @@
 #!/bin/bash
-# Partition and GRES from NYUAD CRC docs (crc-docs.abudhabi.nyu.edu/hpc/system/gpu_nodes.html, read 2026-12-03):
+# Partition and GRES for the cluster's V100 nodes.
 # partition "nvidia", --gres=gpu:N, max walltime 96h, default 5h. Nodes are A100 or V100.
 # V100 has no bf16: src.common.model_dtype falls back to fp32 (OLMo) / fp16 (Qwen generation).
 #SBATCH --job-name=satire-pilot
