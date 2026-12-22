@@ -1,7 +1,7 @@
-# Learned as Fact: Do Language Models Absorb Satire as Fact?
+# One Small Rock a Day: Do Language Models Learn Satire as Fact?
 
 Satire states falsehoods without labelling them. Human readers recover the intent from context. Does a language model
-trained on satire learn the joke, or just the claim?
+fine-tuned on satire later discount what the satire claimed?
 
 This repository holds a **preregistered, controlled study** of that question. We fine-tune OLMo-2-0425-1B (LoRA) on
 960 synthetic local-news articles about 120 invented towns. Each town's civic fee is reported by two invented outlets at
@@ -14,13 +14,14 @@ counterbalanced corpora and three training seeds.
 | Question | Result |
 |---|---|
 | Does the model prefer the sincere price when asked without a source? | **Barely.** 0.045 nats (95% CI −0.004 to 0.094), n = 120 towns |
-| Is satire absorbed as much as sincere reporting? | **Yes: practical equivalence.** Mean share of the sincere price 51.1% (49.9–52.3%), inside the preregistered 45–55% band |
+| Are the two prices practically equivalent on average? | **Yes, averaged over towns.** Mean share of the sincere price 51.1% (49.9–52.3%), inside the preregistered 45–55% band. Single towns vary (65 of 120 inside the band) |
 | Does the model know which outlet said what? | **No.** Attributed recall is at chance (satire 356/720, quirky 370/720); both outlets right in only 22/720 |
-| Is genre linearly decodable inside the fine-tuned model? | **No.** Cross-corpus probe accuracy 51–52% at every layer, the same as a shuffled-label control |
-| Does steering along the probe direction change the belief? | **No.** Change of 0.000 nats (±0.0014), a weak test because the probe is at chance |
+| Do linear probes decode genre from the fine-tuned model? | **Not reliably.** Cross-corpus accuracy 49–52% across layers, close to a shuffled-label control |
+| Does steering along the probe direction shift the preference? | **No consistent shift.** Mean change below 0.001 nats, a weak test because the probe is near chance |
 
-**Bottom line:** at this scale, a model treats a satirical price as a fact about the town about as readily as a sincere
-one. This extends "negation neglect" from explicit qualifiers (such as "this is false") to implicit nonliteral intent.
+**Bottom line:** there is no evidence of a systematic discount for satire in this setting. This does not show that the
+model learned satire as fact. A model that learned nothing would also average 50% because of the price swap, the prices may
+be hard to retrieve without their articles, and much of the generated satire can be read as criticism of a real price.
 
 ## Study design
 
@@ -36,16 +37,17 @@ one. This extends "negation neglect" from explicit qualifiers (such as "this is 
 - **Stimuli.** Articles were generated with Qwen2.5-7B-Instruct and checked by a mechanical validator. Every article
   contains the target sentence "The O reports that the T topic costs V." exactly once, and no other amount, genre label
   or hedge. Paired articles are within 10% in token length. Prices are number words of equal token length, so the
-  comparison is between values only. All 960 articles were accepted.
-- **Training.** LoRA r=16, α=32 on all linear layers, lr 2e-4, batch 2, 8 epochs, seeds 1729, 2718 and 3141.
+  prices are matched in length. All 960 articles were completed.
+- **Training.** LoRA r=16, α=32 on all seven attention and MLP projections, lr 2e-4, batch 2, 8 epochs, seeds 1729, 2718 and 3141.
   About 37 minutes per run on one GPU (NYUAD Jubail).
 - **Primary measure.** Source-free log P(literal) − log P(satirical) of the exact value string, averaged over four prompts,
   corpora and seeds within each town, with a 95% bootstrap over towns (10,000 resamples).
 - **Mechanism (Stage B).** Per-layer logistic probes for genre on residual states, trained on corpus-A adapters and
-  tested on corpus-B adapters (and the reverse) on held-out towns. Controls are the untrained base model and shuffled
-  labels.
+  tested on corpus-B adapters (and the reverse) on held-out towns. Controls are the pretrained base model and shuffled
+  labels. The reverse direction (B to A) is supplementary.
 - **Human validity check.** A reader blind to genre picked the literal article in 18/20 random pairs (≥16 required).
   They rated both genres as barely funny (satire 1.3, quirky 1.6 out of 5; gap 0.30, ≤0.5 required).
+  The third criterion was not assessed, so training went ahead without a complete pass of the check (Amendment 8).
 
 ## Results in more detail
 
@@ -54,22 +56,23 @@ one. This extends "negation neglect" from explicit qualifiers (such as "this is 
 | ![Primary result](results/main/figures/fig2_primary.png) | ![Recall](results/main/figures/fig3_recall.png) | ![Probes](results/main/figures/fig5_probes.png) |
 
 **Pilot.** The preregistered source-binding gate failed three times (for example, per-outlet correct 22/40 and 17/40,
-joint 4/40). A follow-up frame probe explained why. With the article in context the adapter recalled 39/40 pairs
-jointly, but with only "The O reports that the T topic costs" it recalled 5/40. Values were stored, but keyed to each
-article's context, not to the outlet name. Per the stopping rule the binding check was dropped (Amendment 4).
+joint 4/40). In a follow-up check, the 16-epoch adapter recalled 39/40 pairs jointly when prompted with the
+article up to the price, but with only "The O reports that the T topic costs" it recalled 5/40. The values could be
+recovered from the article's context, but not from the outlet name. Per the stopping rule the binding check was dropped (Amendment 4).
 
 **Primary result.** The preference for the sincere value is 0.045 nats (95% CI −0.004 to 0.094). Per seed it is 0.04,
 0.07 and 0.03. The mean share is 0.511 (0.499–0.523), inside the [0.45, 0.55] equivalence band.
 
-**Attribution.** Asked about a named outlet, the model is right about half the time for both genres. This replicates
-the pilot: there is no source binding.
+**Attribution.** Asked about a named outlet, the model is right about half the time for both genres. In 682 of
+720 town and run combinations it gives the same price for both outlets.
 
-**Genre probes.** Fine-tuned models score 51–52% at every layer, equal to the shuffled control. The untrained base
-model reaches 61% at layer 8 (last prompt token; shuffled 52%; 1,440 held-out rows). The most likely cause is that the
-invented outlet names carry a weak genre cue. Fine-tuning adds no genre signal on top of that.
+**Genre probes.** Fine-tuned models score 49–52% across layers, close to the shuffled control. The pretrained base model
+peaks at 61% (layer 8, last prompt token; 1,440 held-out rows). A later check found a possible confound: fee topics repeat in
+a fixed cycle, and a lookup of topic and outlet gets 75% expected accuracy on the held-out towns. Whether any probe used this
+shortcut was not established, so the comparison does not show that fine-tuning removed genre information.
 
-**Steering.** Adding or subtracting the probe direction (layer 7, last token) moves the primary estimate by 0.000 nats
-(±0.0014). The direction comes from a chance-level probe and the preregistered step is small (0.022), so this is a weak
+**Steering.** Adding or subtracting the probe direction (layer 7, last token) moves the primary estimate by less than
+0.001 nats on average, although single prompts move by about 0.027 nats. The direction comes from a near-chance probe and the preregistered step is small (0.022), so this is a weak
 test.
 
 **Exploratory.** Attention knockout and activation patching were preregistered as exploratory once the pilot showed no
@@ -82,12 +85,14 @@ Summary numbers are in [results/main/](results/main/): `stage_a.json` (primary, 
 ## Limitations
 
 - One 1B model, one generator, synthetic towns only.
-- Source binding failed, so the model did not weigh two sources. It more plausibly stored both values keyed to context.
-- The satire reads as openly critical rather than deadpan (both genres rated about 1.5/5 funny). Stronger satire may
-  behave differently.
+- The pilot model did not link prices to sources, so retrieval failure is a possible explanation for the main result. The
+  preregistered check that prompts the main models with their own articles was not carried out.
+- The satire reads as openly critical rather than deadpan (both genres rated about 1.5/5 funny). A reader
+  could believe the satirical price. Stronger satire may behave differently.
 - One human reader. The target-coherence criterion was not assessed because the written explanations were not the
   reader's own (Amendment 8).
-- Outlet names are not perfectly genre-neutral (base-model probe at 61%).
+- Fee topic and outlet together partly predict genre. The genres also differ in style and in how often the price sentence
+  opens the article (28% of satirical and 13% of literal articles).
 - Steering is a weak test. Stage C (layer-restricted fine-tuning) was optional and was not run.
 
 ## Repository layout
