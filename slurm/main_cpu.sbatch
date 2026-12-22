@@ -1,5 +1,5 @@
 #!/bin/bash
-# Stage A/B steps, one right-sized job each (see docs/hpc_rules.md). Usage examples:
+# Stage A/B steps, one right-sized job each. Usage examples:
 #   sbatch --array=0-3%2 --time=05:00:00 slurm/main.sbatch generate        # 4 shards, ≤2 at once
 #   sbatch --time=00:30:00 slurm/main_cpu.sbatch corpus
 #   sbatch --array=0-5%2 --time=<1.5x pilot fit+eval> slurm/main.sbatch fit   # 2 corpora x 3 seeds
