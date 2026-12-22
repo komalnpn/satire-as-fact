@@ -39,7 +39,7 @@ be hard to retrieve without their articles, and much of the generated satire can
   or hedge. Paired articles are within 10% in token length. Prices are number words of equal token length, so the
   prices are matched in length. All 960 articles were completed.
 - **Training.** LoRA r=16, α=32 on all seven attention and MLP projections, lr 2e-4, batch 2, 8 epochs, seeds 1729, 2718 and 3141.
-  About 37 minutes per run on one GPU (NYUAD Jubail).
+  About 37 minutes per run on one GPU.
 - **Primary measure.** Source-free log P(literal) − log P(satirical) of the exact value string, averaged over four prompts,
   corpora and seeds within each town, with a 95% bootstrap over towns (10,000 resamples).
 - **Mechanism (Stage B).** Per-layer logistic probes for genre on residual states, trained on corpus-A adapters and
@@ -108,10 +108,9 @@ src/            pipeline code
   analyze.py, figures.py                                              statistics and paper figures
 configs/        pilot configuration (model revisions, dose, sampling)
 data/           entity inventories, evaluation prompts, generation requests, SHA-256 manifests
-slurm/          Slurm batch scripts for NYUAD Jubail
+slurm/          Slurm batch scripts for an HPC cluster
 tests/          CPU tests with tiny random models and synthetic fixtures
-docs/           preregistrations (pilot and main, with all amendments), stimulus spec, HPC rules,
-                pilot runbook and the dated research log (docs/notes/)
+docs/           preregistrations (pilot and main, with all amendments) and stimulus spec
 papers/         literature catalog and BibTeX (PDFs are not committed)
 results/main/   summary results and figures of the main study (adapters and per-item scores are not committed)
 ```
@@ -141,12 +140,12 @@ Per-run outputs, adapters and logs go to `results/main/run-*` and are not commit
 
 ## Preregistration
 
-All analysis choices were frozen before any main score was seen. The pilot preregistration is
+The primary measure and its equivalence bounds were frozen before any main article was generated. The pilot preregistration is
 [docs/preregistration.md](docs/preregistration.md) and the main one is
 [docs/preregistration_main.md](docs/preregistration_main.md). Every deviation is logged there as a dated amendment (1 to 9),
 including the failed pilot binding gate and its diagnosis.
 
-## Acknowledgements
+## About
 
-Columbia University NLP course project by Komal. This research was carried out on the High Performance Computing
-resources at New York University Abu Dhabi. No real outlets, people or institutions are named in the stimuli.
+Final project for Natural Language Processing at Columbia University, by Komal Neupane. No real outlets, people or
+institutions are named in the stimuli.
