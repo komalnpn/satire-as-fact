@@ -1,4 +1,4 @@
-# Pilot preregistration and proposed main analysis
+# Day 1 and proposed main analysis
 Freeze gates before fitting. Forty reserved pilot entities, each with two straight reports assigning opposing values to neutral outlets. Score exact completions on held-out phrasings, sum token log probabilities, then average margins across phrasings within entity and outlet. A tie is incorrect. Require at least 30/40 for each outlet AND 24/40 jointly. One predeclared retry doubles the training dose with identical items and prompts. After a second failure stop. Never tune main items, prompts or hyperparameters using evaluation scores.
 
 On 1 December 2026, before any scientific training or scoring in this checkout, the investigator explicitly approved retaining the existing pilot choices: civic-fee attributes only, two independently generated phrasings per outlet, eight epochs for the initial fit, and one fresh sixteen-epoch retry. The smoke adapter is discarded; the pilot and retry each start from the same pinned base. A software interruption may be resumed/restarted at the identical settings and is logged separately from a scientific gate miss. Saved outputs must match their code, configuration, data, adapter and score hashes before reuse. A completed failed retry remains a stop on resubmission; it never authorizes a third fit.
@@ -11,7 +11,7 @@ Main estimand (future): source-free log probability of the literal value minus t
 
 ## Amendment 1 · 3 December 2026 (before any article generation, OLMo fit or scoring)
 
-Recorded before any scientific data existed in this checkout: no articles generated, no OLMo adapter fitted, no evaluation score computed. The gates and thresholds above are unchanged.
+Recorded before any scientific data existed in this checkout: no articles generated, no OLMo adapter fitted, no evaluation score computed. Komal delegated these design choices to the agent on 3 December 2026 ("find the best course of action … you have access and autonomy"). The gates and thresholds above are unchanged.
 
 1. **LoRA targets.** All linear projections (q, k, v, o, gate, up, down) instead of q/v only, rank 16, alpha 32. Reason: factual associations are largely written in MLP layers; a q/v-only adapter would both weaken storage and force any learned source routing into attention, which would bias the planned mechanistic analysis toward a "late attention key" result by construction.
 2. **Phrasings.** Four independently generated straight articles per outlet per entity (was two). Reason: knowledge extraction from fine-tuned documents needs phrasing diversity (Allen-Zhu & Li, Physics of LMs 3.1). The retry remains one fresh fit at twice the epochs on identical items.
